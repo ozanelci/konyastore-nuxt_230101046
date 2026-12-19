@@ -53,6 +53,8 @@ const cityOptions = CITIES.map((c) => ({ value: c, label: c }))
       <FormField v-slot="f" label="Posta kodu" required :error="errors.postalCode"><AppInput :id="f.id" v-model="values.postalCode" inputmode="numeric" maxlength="5" autocomplete="postal-code" :invalid="f.invalid" :described-by="f.describedBy" /></FormField>
       <FormField label=" "><AppCheckbox v-model="values.isDefault" small>Varsayılan adresim olsun</AppCheckbox></FormField>
     </div>
+    <!-- Sayfaya özel ek seçenekler (ör. ödeme adımında "adres defterime kaydet") -->
+    <slot />
     <AppButton type="submit" :loading="props.busy">{{ props.submitLabel }}</AppButton>
   </form>
 </template>
