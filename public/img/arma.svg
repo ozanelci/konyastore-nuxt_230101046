@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Konya Store arması (projeye özgü, kurgusal)">
+  <path d="M50 4 88 16v30c0 24-16 40-38 50C28 86 12 70 12 46V16z" fill="#0f6f4a"/>
+  <path d="M50 11 81 21v25c0 20-13 34-31 43C32 80 19 66 19 46V21z" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M19 40h62" stroke="#fff" stroke-width="3"/>
+  <text x="50" y="34" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">KONYA</text>
+  <text x="50" y="66" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="24" fill="#fff">KS</text>
+</svg>

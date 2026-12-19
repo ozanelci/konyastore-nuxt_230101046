@@ -105,16 +105,7 @@
 .payments { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; opacity: .85; }
 
 /* ---------- Kimlik (auth) layout'u ---------- */
-.layout--auth { background: var(--bg-soft); }
-.auth-header { display: flex; justify-content: center; padding: 30px 16px 10px; }
-.auth-main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 20px 16px 60px; }
-.auth-card { width: 100%; max-width: 480px; background: #fff; padding: 40px; box-shadow: 0 4px 24px rgba(0, 0, 0, .06); }
-.auth-card__title { font: 600 28px/36px var(--font-title); margin-bottom: 20px; text-align: center; }
-.auth-card__switch { margin-top: 24px; text-align: center; font-size: 14px; }
 .auth-form .btn { min-width: 160px; }
-.auth-footer { padding: 20px 16px 30px; text-align: center; }
-.auth-footer a:hover { color: var(--primary); }
-@media (max-width: 575px) { .auth-card { padding: 28px 20px; } }
 
 /* ---------- Ödeme (checkout) layout'u ve adımlar ---------- */
 .checkout-header { border-bottom: 1px solid var(--border); background: #fff; }
@@ -238,7 +229,6 @@
 
 /* ---------- Hata sayfası ---------- */
 .not-found__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.not-found__search { max-width: 460px; margin: 30px auto 0; }
 
 /* Eski tasarımda beden kutusunun kapatma düğmesi gösterilmez (.close-btn kuralı bunu ezmesin) */
 .close-btn.size-filter__close { display: none; }
@@ -248,3 +238,14 @@
 .summary__price .price { font-size: inherit; line-height: inherit; }
 .summary__price .price--old { font-size: 20px; }
 .summary__price .badge { vertical-align: middle; }
+
+/* Üyelik sayfaları (auth layout): eski projedeki Hesabım misafir görünümü */
+.auth-notice { margin-top: 30px; }
+.auth-form__privacy { font-size: 14px; margin: 6px 0 16px; }
+.auth-columns .form-row { max-width: 450px; }
+.auth-back { margin: 20px 0 0; font-size: 14px; }
+.account-narrow .narrow-form { max-width: 450px; }
+/* Forma tasarla: FormField kullanıldığı için genel .field kuralları eski projedeki yuvarlak alan stilini eziyordu */
+.wjc-field.field input:not([type='checkbox']):not([type='radio']), .wjc-field.field select { height: 46px; padding: 0 14px; border: 1px solid #ccc; border-radius: 15px; background-color: #fff; }
+.wjc-field.field select { padding-right: 36px; }
+.wjc-field.field .is-invalid { border-color: var(--danger); }

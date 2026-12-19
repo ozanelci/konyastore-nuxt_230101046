@@ -46,7 +46,8 @@ const footerCategories = computed(() => catalog.menu.map((m) => ({ name: m.name,
             <small>Tüm Sorularınız İçin / {{ SITE.hours }}</small>
           </li>
         </ul>
-        <span class="footer-info__crest" aria-hidden="true"><AppIcon name="shield" :size="64" :stroke-width="1" /></span>
+        <!-- Projeye özgü kurgusal arma (hedef sitenin/kulübün logosu kullanılmaz) -->
+        <img src="/img/arma.svg" alt="" class="footer-info__crest" width="75" height="75" loading="lazy">
       </div>
     </div>
 

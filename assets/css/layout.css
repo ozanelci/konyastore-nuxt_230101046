@@ -145,7 +145,7 @@
 /* ===== Footer: #0F6F4A; başlık Plus Jakarta 16/500; link Poppins 14/20 ===== */
 /* Footer bloğu #f821e4f: #0F6F4A + konyastorebg.jpg katmanı (opaklık .12, konum 0 -91px, cover) */
 .footer-main { position: relative; background: var(--footer-bg); color: #fff; padding: 140px 0 146px; }
-.footer-main::before { content: ''; position: absolute; inset: 0; background: url('/img/arka-plan/footer.webp') 0 -91px / cover no-repeat; opacity: .12; pointer-events: none; }
+.footer-main::before { content: ''; position: absolute; inset: 0; background: url('/img/arka-plan/footer.webp') center / cover no-repeat; opacity: .12; pointer-events: none; }
 .footer-main > .container { position: relative; }
 .footer-main .container { padding-inline: 70px; }
 .footer-main__grid { display: grid; grid-template-columns: repeat(4, 198px) 331px 1fr; }
