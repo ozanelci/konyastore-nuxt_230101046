@@ -48,6 +48,9 @@ async function continueWithNew(address: AddressInput, email: string) {
     busy.value = false
   }
 }
+
+// Adım başlığı (kullanıcıya özel akış: arama motorlarına kapalı)
+useSeoMeta({ title: 'Ödeme - Teslimat Adresi', robots: 'noindex' })
 </script>
 
 <template>

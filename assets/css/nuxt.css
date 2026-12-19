@@ -112,6 +112,8 @@
 .checkout-header__inner { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 8px; }
 .checkout-header__secure { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--primary); }
 .checkout-main { flex: 1; }
+.checkout-progress { padding: 6px 0 4px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.checkout-footer { padding: 20px 16px 30px; text-align: center; }
 .checkout-layout > .checkout-step { min-width: 0; }
 .steps { display: flex; gap: 0; margin: 10px 0 18px; counter-reset: step; }
 .steps__item { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font-heading); color: var(--text-light); }

@@ -17,6 +17,9 @@ function next() {
   checkout.setShipping(m)
   navigateTo('/odeme/odeme')
 }
+
+// Adım başlığı (kullanıcıya özel akış: arama motorlarına kapalı)
+useSeoMeta({ title: 'Ödeme - Kargo Seçimi', robots: 'noindex' })
 </script>
 
 <template>

@@ -81,6 +81,9 @@ async function placeOrder() {
     busy.value = false
   }
 }
+
+// Adım başlığı (kullanıcıya özel akış: arama motorlarına kapalı)
+useSeoMeta({ title: 'Ödeme - Ödeme Bilgileri', robots: 'noindex' })
 </script>
 
 <template>
