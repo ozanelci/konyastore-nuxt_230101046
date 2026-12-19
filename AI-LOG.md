@@ -1,0 +1,120 @@
+# AI-LOG.md — Yapay zeka kullanım günlüğü
+
+**Kullanılan araç:** Claude Code (Anthropic, Claude Opus modeli) — kodlama ajanı olarak; kod yazma, test etme,
+tarayıcı otomasyonuyla (headless Chrome) ekran görüntüsü alma ve karşılaştırma için.
+**Görseller:** ChatGPT (GPT görüntü modeli) ve Google Gemini — ürün/banner görselleri (bkz. `GORSEL-LISTESI.md`).
+
+**Kurallar:** Ajana API anahtarı ve kişisel veri verilmedi; Firebase gerçek proje bilgileri yalnızca proje sahibinin
+`.env` dosyasında. Ajan yalnızca Firebase Emulator için demo değerleriyle (`demo-konyastore`) çalıştı.
+Her çıktı çalıştırılıp (tip denetimi, tarayıcı, test) doğrulandıktan sonra küçük commit'lerle eklendi.
+
+Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / sonradan yapılan düzeltme**
+
+---
+
+### 1. Gereksinim analizi ve yol haritası (plan önce)
+- **İstem:** "Gereksinim belgesini ve eski React projemi analiz et; farkları çıkar, en mantıklı sırayla yol haritası yap.
+  Hoca siteyi birebir yapmamızı istedi; aynı kalması gerekenleri koru."
+- **Çıktı:** Madde madde fark tablosu (React → Nuxt 3, JS → strict TS, tek API yerine Express + Firebase, Atomic Design,
+  render modları, 50 commit, AGENTS.md/AI-LOG.md) ve sıralı plan: tipler → veri/API → atomlar → sayfalar → Firebase → test → görseller.
+- **Değerlendirme:** Plan uygulandı. "Hoca fotoğraf almayı gerçekten yasaklamış mı?" sorusu üzerine Bölüm 3'teki cümle
+  aynen alıntılandı; eski projedeki gerçek site fotoğraflarının yeni projeye kopyalanmamasına ve görsellerin en sona bırakılmasına karar verildi.
+- **Düzeltme:** Yok.
+
+### 2. Kurgusal örnek veri üretici
+- **İstem:** "Hedef sitenin ürün adlarını kopyalamadan, menüdeki kategori yapısına uygun en az 100 ürün, 8 marka üret."
+- **Çıktı:** `scripts/generate-data.ts` — tohumlu rastgele sayı üreteci (her çalıştırmada aynı veri), 52 ürün şablonu × renkler, 8 kurgusal marka, 4 kampanya.
+- **Değerlendirme:** İlk sürümde görsel bütçesi için aynı şablonun tüm renkleri **tek görseli paylaşıyordu**: "Beyaz" ürünün
+  fotoğrafı yeşil forma olacaktı. Eski projeyle karşılaştırırken fark edildi ("fotoğraflar alakasız olmasın" isteğiyle çelişiyordu).
+- **Düzeltme:** Her ürüne kendi görseli verildi (dosya adı = ürün slug'ı), renk sayısı azaltılarak ürün sayısı 153 → 108'e indi
+  (≥100 şartı korunarak). Görsel gelene kadar ürün türü + rengine göre üretilen SVG yer tutucular eklendi (`generate-placeholders.ts`).
+
+### 3. Express API ve tutarlı hata kodları
+- **İstem:** "json-server kullanmadan Express ile katalog API'si yaz; filtre, sıralama, sayfalama ve tutarlı hata kodları olsun."
+- **Çıktı:** 23 GET ucu, `{ success, data, meta }` / `{ success: false, error: { code, message, details } }` biçimi, 400/404/500.
+- **Değerlendirme:** Son denetimde gereksinim "en az 2 uç filtre/sıralama/sayfalama" derken yalnızca `/products` ucunun
+  üçünü de desteklediği görüldü (kampanyalarda yalnızca filtre vardı).
+- **Düzeltme:** `/brands` ve `/campaigns` uçlarına sıralama + sayfalama eklendi, ortak `paginate` yardımcısı yazıldı, testlerle doğrulandı.
+
+### 4. Auto-import edilmeyen sabit (halüsinasyon benzeri hata)
+- **İstem:** "Filtre çekmecesini ve listeleme bileşenini yaz."
+- **Çıktı:** `FilterDrawer` ve `ProductListing`, `useProducts.ts` içindeki `PRICE_RANGES` sabitini içe aktarmadan kullanıyordu.
+- **Değerlendirme:** Ajan, Nuxt'ın composables klasöründeki her dışa aktarımı otomatik içe aktardığını varsaymıştı.
+  `vue-tsc` "Cannot find name" hatası verdi; çalışma zamanında sayfa çökerdi.
+- **Düzeltme:** `import { PRICE_RANGES } from '~/composables/useProducts'` açıkça yazıldı. Ders: her adımdan sonra tip denetimi.
+
+### 5. SSR hidrasyon uyuşmazlığı (footer)
+- **İstem:** "Bütün SSR sayfalarını tarayıcıda aç, konsolu kontrol et."
+- **Çıktı:** Ajan tarayıcı otomasyonuyla her sayfada "Hydration completed but contains mismatches" uyarısını yakaladı.
+- **Değerlendirme:** Footer'daki kategori listesi sunucuda boş, istemcide dolu çiziliyordu (menü verisi yalnızca header'da bekleniyordu).
+- **Düzeltme:** Footer da aynı `useAsyncData('navigation')` anahtarını bekliyor; tüm SSR sayfalarında konsol temiz.
+
+### 6. CSR sayfalarının boş kalması (middleware kilitlenmesi)
+- **İstem:** "Giriş ve hesap sayfaları açılmıyor, neden?"
+- **Çıktı:** Teşhis: `auth`/`guest` middleware'i oturumun hazır olmasını bekliyor; oturum dinleyicisi ise `app:mounted`
+  olayında başlıyordu. CSR sayfasında middleware uygulama mount olmadan önce çalıştığı için sonsuza dek bekliyordu.
+- **Değerlendirme:** Düzeltmeden sonra tüm CSR sayfaları (giriş, kayıt, sepet, hesabım) tarayıcıda yeniden açılarak doğrulandı.
+- **Düzeltme:** `plugins/auth.client.ts`: sunucuda çizilmemiş (CSR) sayfada dinleyici hemen başlar; SSR sayfasında hidrasyondan sonra başlar.
+
+### 7. Girişli kullanıcıda hidrasyon uyuşmazlığı (app:mounted → onNuxtReady)
+- **Çıktı/Değerlendirme:** Giriş yapılmışken ürün kartlarındaki favori kalbi, async bileşenler hidrasyonu bitirmeden doluyordu
+  (`app:mounted` async bileşenlerden önce tetikleniyor). Yalnızca girişli testte görünen bir hataydı.
+- **Düzeltme:** SSR sayfalarında oturum `onNuxtReady` ile (tam hidrasyondan sonra) başlatılıyor.
+
+### 8. Firestore güvenlik kuralları ve seed betiği
+- **İstem:** "Kullanıcı yalnızca kendi verisine erişsin; sipariş sonradan değiştirilemesin. Test kullanıcısı ve örnek veri yükleyen betik yaz."
+- **Çıktı:** `firestore.rules` + `scripts/seed-firebase.ts`.
+- **Değerlendirme:** Betik kurallara takıldı: (a) "teslim edildi" durumunda sipariş oluşturmak kurallarca yasak (doğru kural, yanlış betik),
+  (b) henüz olmayan belgeyi okumak `resource == null` yüzünden reddediliyordu.
+- **Düzeltme:** Örnek siparişler kurala uygun oluşturuldu (biri oluşturulup iptal edildi); okuma kuralına "kendisinin ya da henüz yok" eklendi.
+  Kurallar emülatörde reddedilmesi gereken isteklerle de denendi.
+
+### 9. Firebase Emulator sürüm sorunu
+- **Çıktı:** `firebase-tools@latest` Java 25 istedi; ortamda Java 21 var.
+- **Düzeltme:** `npm run emulators` komutu `firebase-tools@14`'e sabitlendi (README'de Java 11+ notu).
+  Ayrıca headless Chrome'da emülatöre tam sayfa yenilemeyle bağlanırken Firestore kanal hatası görüldü; uçtan uca test
+  uygulama içi gezinmeyle (router.push) yazıldı — gerçek tarayıcıda sorun yok.
+
+### 10. Paket boyutu ve Lighthouse performansı
+- **İstem:** "Build uyarılarını temizle; performansı ölç."
+- **Çıktı:** Firestore SDK'sı dinamik içe aktarmaya çevrildi (ana paket 874 kB → 591 kB). Lighthouse (mobil): 55-63.
+- **Değerlendirme:** Asıl darboğaz sıkıştırılmamış JS ve her HTML'e gömülen 77 kB CSS'ti.
+- **Düzeltme:** Nitro `compressPublicAssets` (gzip/brotli) + `features.inlineStyles: false` → performans 80-85.
+  `compressPublicAssets` Nuxt'ın tip tanımında olmadığı için tip hatası verdi; `nitro:config` hook'una taşındı.
+
+### 11. Build betiği kendi kendini öldürüyordu
+- **Çıktı:** `concurrently -k -s first "npm:api" "nuxt build"` — API zaten çalışıyorsa yeni API "port dolu" ile hemen çıkıyor,
+  `-k` yüzünden build de öldürülüyor ve komut **başarılı (0)** dönüyordu. Build hiç yapılmadığı halde başarılı görünüyordu.
+- **Değerlendirme:** Sessiz başarısızlık; çıktı loguna bakılarak yakalandı.
+- **Düzeltme:** `scripts/with-api.ts`: API çalışıyorsa onu kullanır, değilse geçici başlatıp sonra kapatır; API'de port doluysa açık Türkçe hata.
+
+### 12. Eski projeyle sayfa sayfa görsel karşılaştırma
+- **İstem:** "Eski projeyle birebir karşılaştır, farkları düzelt."
+- **Çıktı:** Ajan eski (Vite, 5173) ve yeni (Nuxt, 3000) siteyi 1440/768/390 genişliklerde tam sayfa çekip yan yana birleştirdi.
+- **Bulunan ve düzeltilen farklar:** footer sütunları, menü aktif çizgisi, sayfa başına 25 ürün, fazladan "N ürün" yazısı,
+  ürün detayında kare galeri + dikey paylaşım sütunu + 32px fiyat, yorum formu herkese açık, giriş/kayıt sayfası eski
+  "Hesabım" iki sütun düzenine çevrildi, Hakkımızda'ya ikon ayracı ve Instagram şeridi, SSS 9 soru (hepsi kapalı),
+  iletişimde mağaza e-postaları, 404 sadeleşti, arma ve footer arka plan kayması.
+- **Değerlendirme:** Ajan bir ara eski footer'a benzesin diye "Kullanım Koşulları" sayfasını kaldırdı; gereksinim belgesi
+  Bölüm 7 bu sayfayı zorunlu tuttuğu için denetimde geri eklendi. Benzerlik için gereksinimden ödün verilmemesi kural olarak AGENTS.md'ye yazıldı.
+
+### 13. "Beni hatırla" kutusu süs olarak kalmıştı
+- **Değerlendirme:** Giriş formundaki kutu işaretlense de işaretlenmese de oturum kalıcıydı (değer hiçbir yerde kullanılmıyordu).
+- **Düzeltme:** Firebase `setPersistence` ile işaretsizken oturum yalnızca sekme açıkken sürer.
+
+### 14. Atomic Design denetimi
+- **İstem:** "Katman kurallarını bir betikle denetle."
+- **Çıktı:** Atom/molecule dosyalarında üst katman bileşeni, store, API, Firestore kullanımı arayan betik — ihlal yok;
+  ancak `layouts/checkout.vue` checkout store'unu okuyordu (template veri içermez kuralı).
+- **Düzeltme:** Adım göstergesi ödeme akışının üst sayfasına (`pages/odeme.vue`) taşındı; layout yalnızca iskelet.
+
+### 15. Küçük ama görünür hatalar
+- `AccentTitle`: vurgulu kelimeden sonraki boşluk Vue şablon derleyicisinde siliniyordu ("İletişimeGeçin!") → açık `" "` ile birleştirildi.
+- Ürün özetindeki yorum sayısı API'deki örnek sayıdan geliyordu, aşağıdaki gerçek yorumlarla çelişiyordu ("3 Yorum" / 1 yorum)
+  → sayı Firestore'dan yüklenen gerçek yorumlardan geliyor.
+
+### 16. Birim testleri (bonus)
+- **İstem:** "Vitest ile yardımcı fonksiyonları ve API'yi test et."
+- **Çıktı:** 28 test; API testi için Express uygulaması `app.ts`'e ayrıldı, testte rastgele portta açılıyor.
+- **Değerlendirme:** Ajanın ilk yazdığı bir arama testi `|| true` ile her zaman geçiyordu (anlamsız test) — gözden geçirmede yakalandı,
+  büyük/küçük harf ve "İ" harfiyle gerçek karşılaştırma yapan teste çevrildi.
