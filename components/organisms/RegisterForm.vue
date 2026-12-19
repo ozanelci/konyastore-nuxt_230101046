@@ -9,8 +9,8 @@ const { values, errors, validate } = useFormValidation(
     lastName: [rules.required('Soyad gereklidir.'), rules.minLen(2), rules.lettersOnly()],
     email: [rules.required('E-posta adresi gereklidir.'), rules.email()],
     phone: [rules.required('Telefon gereklidir.'), rules.phoneTR()],
-    password: [rules.required('Şifre gereklidir.'), rules.password()],
-    password2: [rules.required('Şifreyi tekrar girin.'), rules.sameAs((): string => values.password)],
+    password: [rules.required('Parola gereklidir.'), rules.password()],
+    password2: [rules.required('Parolayı tekrar girin.'), rules.sameAs((): string => values.password)],
     terms: [rules.checked('Üyelik sözleşmesini kabul etmelisiniz.')],
   },
 )
@@ -52,10 +52,10 @@ async function submit() {
       <AppInput :id="f.id" v-model="values.phone" type="tel" placeholder="5xx xxx xx xx" autocomplete="tel" :invalid="f.invalid" :described-by="f.describedBy" />
     </FormField>
     <div class="form-row">
-      <FormField v-slot="f" label="Şifre" required :error="errors.password" hint="En az 8 karakter, harf ve rakam">
+      <FormField v-slot="f" label="Parola" required :error="errors.password" hint="En az 8 karakter, harf ve rakam">
         <AppInput :id="f.id" v-model="values.password" type="password" autocomplete="new-password" :invalid="f.invalid" :described-by="f.describedBy" />
       </FormField>
-      <FormField v-slot="f" label="Şifre (tekrar)" required :error="errors.password2">
+      <FormField v-slot="f" label="Parola (tekrar)" required :error="errors.password2">
         <AppInput :id="f.id" v-model="values.password2" type="password" autocomplete="new-password" :invalid="f.invalid" :described-by="f.describedBy" />
       </FormField>
     </div>
@@ -65,6 +65,7 @@ async function submit() {
         <NuxtLink to="/sayfa/gizlilik-politikasi" class="link-primary">gizlilik politikasını</NuxtLink> okudum, kabul ediyorum. <span class="req">*</span>
       </AppCheckbox>
     </FormField>
+    <p class="auth-form__privacy">Kişisel verileriniz bu web sitesindeki deneyiminizi desteklemek, hesabınıza erişimi yönetmek ve <NuxtLink to="/sayfa/gizlilik-politikasi" class="link-primary">gizlilik ilkesi</NuxtLink> açıklanan diğer amaçlar için kullanılacaktır.</p>
     <AppButton type="submit" :loading="busy">Üye Ol</AppButton>
   </form>
 </template>

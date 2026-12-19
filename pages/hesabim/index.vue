@@ -34,7 +34,7 @@ async function sendReset() {
   resetBusy.value = true
   try {
     await auth.resetPassword(auth.user.email)
-    toast.success('Şifre değiştirme bağlantısı e-posta adresinize gönderildi.')
+    toast.success('Parola değiştirme bağlantısı e-posta adresinize gönderildi.')
   } catch (e) {
     toast.error(firebaseMessage(e))
   } finally {
@@ -70,8 +70,8 @@ useSeoMeta({ title: 'Profilim' })
       <AppButton type="submit" :loading="busy">Değişiklikleri kaydet</AppButton>
     </form>
     <hr class="sep">
-    <h2 class="account-subtitle">Şifre</h2>
-    <p class="small muted">Güvenliğiniz için şifre değişikliği e-posta adresinize gönderilen bağlantıyla yapılır.</p>
-    <AppButton variant="outline" size="small" :loading="resetBusy" @click="sendReset">Şifre değiştirme bağlantısı gönder</AppButton>
+    <h2 class="account-subtitle">Parola</h2>
+    <p class="small muted">Güvenliğiniz için parola değişikliği e-posta adresinize gönderilen bağlantıyla yapılır.</p>
+    <AppButton variant="outline" size="small" :loading="resetBusy" @click="sendReset">Parola değiştirme bağlantısı gönder</AppButton>
   </section>
 </template>

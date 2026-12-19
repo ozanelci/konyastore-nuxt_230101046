@@ -5,8 +5,8 @@ const emit = defineEmits<{ done: [] }>()
 const auth = useAuthStore()
 const toast = useToast()
 const { values, errors, validate } = useFormValidation(
-  { email: '', password: '', remember: true },
-  { email: [rules.required('E-posta adresi gereklidir.'), rules.email()], password: [rules.required('Şifre alanı boş.')] },
+  { email: '', password: '', remember: false },
+  { email: [rules.required('E-posta adresi gereklidir.'), rules.email()], password: [rules.required('Parola alanı boş.')] },
 )
 const formError = ref('')
 const show = ref(false)
@@ -17,7 +17,7 @@ async function submit() {
   if (!validate()) return
   busy.value = true
   try {
-    await auth.login(values.email, values.password)
+    await auth.login(values.email, values.password, Boolean(values.remember))
     toast.success('Giriş yapıldı. Hoş geldiniz!')
     emit('done')
   } catch (e) {
@@ -35,16 +35,16 @@ async function submit() {
     <FormField v-slot="f" label="E-posta adresi" required :error="errors.email">
       <AppInput :id="f.id" v-model="values.email" type="email" autocomplete="username" :invalid="f.invalid" :described-by="f.describedBy" />
     </FormField>
-    <FormField v-slot="f" label="Şifre" required :error="errors.password">
+    <FormField v-slot="f" label="Parola" required :error="errors.password">
       <div class="input-with-btn">
         <AppInput :id="f.id" v-model="values.password" :type="show ? 'text' : 'password'" autocomplete="current-password" :invalid="f.invalid" :described-by="f.describedBy" />
-        <button type="button" :aria-label="show ? 'Şifreyi gizle' : 'Şifreyi göster'" @click="show = !show"><AppIcon :name="show ? 'eye' : 'eye-off'" :size="18" /></button>
+        <button type="button" :aria-label="show ? 'Parolayı gizle' : 'Parolayı göster'" @click="show = !show"><AppIcon :name="show ? 'eye' : 'eye-off'" :size="18" /></button>
       </div>
     </FormField>
     <div class="auth-form__row">
       <AppButton type="submit" :loading="busy">Giriş Yap</AppButton>
       <AppCheckbox v-model="values.remember" small>Beni hatırla</AppCheckbox>
     </div>
-    <NuxtLink to="/sifre-sifirlama" class="auth-form__lost" @click="emit('done')">Şifrenizi mi unuttunuz?</NuxtLink>
+    <NuxtLink to="/sifre-sifirlama" class="auth-form__lost" @click="emit('done')">Parolanızı mı unuttunuz?</NuxtLink>
   </form>
 </template>

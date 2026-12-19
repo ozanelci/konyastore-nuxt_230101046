@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import {
-  createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut,
+  browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail,
+  setPersistence, signInWithEmailAndPassword, signOut,
   updateProfile as updateAuthProfile,
 } from 'firebase/auth'
 import type { UserProfile } from '~/types'
@@ -53,7 +54,9 @@ export const useAuthStore = defineStore('auth', () => {
     return $firebase.auth
   }
 
-  async function login(email: string, password: string) {
+  /** remember=false: oturum yalnızca bu sekme/pencere açıkken sürer ("Beni hatırla" işaretsiz) */
+  async function login(email: string, password: string, remember = true) {
+    await setPersistence(auth(), remember ? browserLocalPersistence : browserSessionPersistence)
     await signInWithEmailAndPassword(auth(), email.trim(), password)
   }
 

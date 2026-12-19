@@ -15,9 +15,9 @@ export const rules = {
   postal: (msg = 'Posta kodu 5 haneli olmalıdır.'): ValidationRule => (v) => (/^\d{5}$/.test(str(v).trim()) ? '' : msg),
   lettersOnly: (msg = 'Yalnızca harf kullanılabilir.'): ValidationRule => (v) =>
     /^[a-zA-ZçğıöşüÇĞİÖŞÜ\s.'-]*$/.test(str(v)) ? '' : msg,
-  password: (msg = 'Şifre en az 8 karakter olmalı, harf ve rakam içermelidir.'): ValidationRule => (v) =>
+  password: (msg = 'Parola en az 8 karakter olmalı, harf ve rakam içermelidir.'): ValidationRule => (v) =>
     /^(?=.*[A-Za-zçğıöşüÇĞİÖŞÜ])(?=.*\d).{8,}$/.test(str(v)) ? '' : msg,
-  sameAs: (other: () => unknown, msg = 'Şifreler eşleşmiyor.'): ValidationRule => (v) => (str(v) === str(other()) ? '' : msg),
+  sameAs: (other: () => unknown, msg = 'Parolalar eşleşmiyor.'): ValidationRule => (v) => (str(v) === str(other()) ? '' : msg),
   checked: (msg = 'Devam etmek için onaylamalısınız.'): ValidationRule => (v) => (v === true ? '' : msg),
   cardNumber: (msg = 'Kart numarası 16 haneli olmalıdır.'): ValidationRule => (v) => (/^\d{16}$/.test(str(v).replace(/\s/g, '')) ? '' : msg),
   cardExpiry: (msg = 'Son kullanma tarihi AA/YY biçiminde ve ileri bir tarih olmalıdır.'): ValidationRule => (v) => {
