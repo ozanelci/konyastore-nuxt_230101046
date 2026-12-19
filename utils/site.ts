@@ -31,7 +31,7 @@ export const SITE = {
     { title: 'Kurumsal', links: [['Hakkımızda', '/hakkimizda'], ['İnsan Kaynakları', '/sayfa/insan-kaynaklari'], ['Mağazalarımız', '/magazalarimiz'], ['Bize Ulaşın', '/iletisim']] },
     { title: 'Sözleşmeler', links: [['Gizlilik Politikası', '/sayfa/gizlilik-politikasi'], ['Güvenli Alışveriş', '/sayfa/guvenli-alisveris'], ['Satış Sözleşmesi', '/sayfa/satis-sozlesmesi'], ['Üyelik Sözleşmesi', '/sayfa/uyelik-sozlesmesi']] },
     { title: 'Üyelik Hizmetleri', links: [['Üye Ol', '/kayit'], ['Üyelik Girişi', '/giris'], ['Hesabım', '/hesabim'], ['Siparişlerim', '/hesabim/siparislerim']] },
-    { title: 'Müşteri Hizmetleri', links: [['İptal / İade / Değişim Şartları', '/sayfa/iade-ve-degisim'], ['Kargom Nerede', '/hesabim/siparislerim'], ['Banka Hesaplarımız', '/sayfa/banka-hesap-bilgileri'], ['Yurt Dışı Kargo Bilgilendirme', '/sayfa/yurt-disi-kargo-gonderimi']] },
+    { title: 'Müşteri Hizmetleri', links: [['İptal / İade / Değişim Şartları', '/sayfa/iptal-iade-degisim'], ['Kargom Nerede', '/hesabim/siparislerim'], ['Banka Hesaplarımız', '/sayfa/banka-hesap-bilgileri'], ['Yurt Dışı Kargo Bilgilendirme', '/sayfa/yurt-disi-kargo-gonderimi']] },
   ] as Array<{ title: string; links: Array<[string, string]> }>,
 } as const
 

@@ -12,8 +12,8 @@
    "Verilerinizin silinmesini istiyorsanız Hesabım sayfasından hesabınızı kapatabilir veya iletişim sayfasından bize yazabilirsiniz."
   ]
  },
- "iade-ve-degisim": {
-  "title": "İade ve Değişim Koşulları",
+ "iptal-iade-degisim": {
+  "title": "İptal / İade / Değişim",
   "blocks": [
    "## İade süresi",
    "Satın aldığınız ürünleri teslim tarihinden itibaren 14 gün içinde iade edebilirsiniz.",
@@ -25,21 +25,8 @@
    "İade onaylandıktan sonra ücret, ödeme yaptığınız yönteme 3-7 iş günü içinde iade edilir."
   ]
  },
- "kullanim-kosullari": {
-  "title": "Kullanım Koşulları",
-  "blocks": [
-   "## Genel",
-   "Bu siteyi kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız. Site, ticari amaç taşımayan bir eğitim projesidir.",
-   "## Hesap güvenliği",
-   "Hesabınızın şifresini korumak sizin sorumluluğunuzdadır. Şüpheli bir işlem fark ederseniz şifrenizi hemen değiştirin.",
-   "## Fiyatlar ve stok",
-   "Sitedeki ürünler, fiyatlar ve stok bilgileri örnek veridir; gerçek bir satış yapılmaz.",
-   "## Fikri haklar",
-   "Sitedeki görseller yer tutucu veya yapay zeka ile üretilmiş örneklerdir."
-  ]
- },
  "satis-sozlesmesi": {
-  "title": "Mesafeli Satış Sözleşmesi",
+  "title": "Satış Sözleşmesi",
   "blocks": [
    "## Taraflar",
    "Bu sözleşme, siteden sipariş veren alıcı ile satıcı arasında elektronik ortamda kurulur.",
@@ -71,7 +58,7 @@
   ]
  },
  "banka-hesap-bilgileri": {
-  "title": "Banka Hesaplarımız",
+  "title": "Banka Hesap Bilgileri",
   "blocks": [
    "## Havale / EFT ile ödeme",
    "Havale veya EFT ile ödeme seçtiğiniz siparişlerde, sipariş numaranızı açıklama alanına yazarak aşağıdaki hesaplardan birine ödeme yapabilirsiniz. Ödemeniz hesabımıza geçtikten sonra siparişiniz hazırlanmaya başlar.",
