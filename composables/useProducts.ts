@@ -44,15 +44,15 @@ export function useProducts(base: MaybeRefOrGetter<Pick<ProductQuery, 'category'
     }
   })
 
+  // Anahtar reaktif: sorgu değişince yeni anahtarla otomatik yeniden istek atılır (Nuxt 3.17+)
   const key = computed(() => `products:${JSON.stringify(query.value)}`)
-  const { data, status, error, refresh } = useAsyncData(
-    key.value,
-    async () => {
-      const res = await api.get<ProductSummary[]>('/products', { ...query.value })
-      return { items: res.data, meta: res.meta as PaginationMeta }
-    },
-    { watch: [query] },
-  )
+  const request = useAsyncData(key, async () => {
+    const res = await api.get<ProductSummary[]>('/products', { ...query.value })
+    return { items: res.data, meta: res.meta as PaginationMeta }
+  })
+  const { data, status, error, refresh } = request
+  /** Sayfalar SSR'da veriyi beklemek için `await listing.ready()` çağırır */
+  const ready = async () => { await request }
 
   /** URL sorgusunu günceller; filtre değişince sayfa 1'e döner */
   function update(patch: Record<string, string | undefined>, keepPage = false) {
@@ -73,7 +73,7 @@ export function useProducts(base: MaybeRefOrGetter<Pick<ProductQuery, 'category'
   const clearFilters = () => update({ beden: undefined, fiyat: undefined })
 
   return {
-    data, status, error, refresh,
+    data, status, error, refresh, ready,
     sizes, price, sort, perPage, page,
     toggleSize, setPrice, setSort, setPerPage, goToPage, clearFilters,
   }
