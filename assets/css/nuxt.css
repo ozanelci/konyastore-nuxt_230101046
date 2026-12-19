@@ -74,7 +74,7 @@
 .product-card__quick { position: absolute; top: 48px; right: 15px; width: 24px; height: 24px; display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
 .product-card:hover .product-card__quick, .product-card__quick:focus-visible { opacity: 1; }
 .product-card.is-out .product-card__thumb img { opacity: .6; }
-@media (hover: none) { .product-card__wish, .product-card__quick { opacity: 1; } }
+@media (hover: none) { .product-card__wish { opacity: 1; } .product-card__quick { display: none; } } /* dokunmatikte hızlı önizleme yok (eski projedeki kart görünümü) */
 .size-btn__swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 50%; vertical-align: -1px; }
 .variant { margin-bottom: 14px; }
 

@@ -64,7 +64,7 @@ catalogRouter.get('/home', (_req, res) => {
 catalogRouter.get('/search/suggestions', (req, res) => {
   const raw = typeof req.query.q === 'string' ? req.query.q : ''
   const term = normalize(raw)
-  const popular = ['Forma', 'Şort', 'Sweatshirt', 'Atkı']
+  const popular = ['Forma', 'Şort'] // eski projedeki popüler aramalar
   if (term.length < 2) {
     const empty: SearchSuggestion = { products: [], categories: [], popular }
     return ok(res, empty)
