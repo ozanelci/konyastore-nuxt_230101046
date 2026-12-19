@@ -10,7 +10,7 @@ const { values, errors, validate } = useFormValidation(
     email: [rules.required('E-posta adresi gereklidir.'), rules.email()],
     phone: [rules.required('Telefon gereklidir.'), rules.phoneTR()],
     password: [rules.required('Şifre gereklidir.'), rules.password()],
-    password2: [rules.required('Şifreyi tekrar girin.'), rules.sameAs(() => values.password)],
+    password2: [rules.required('Şifreyi tekrar girin.'), rules.sameAs((): string => values.password)],
     terms: [rules.checked('Üyelik sözleşmesini kabul etmelisiniz.')],
   },
 )

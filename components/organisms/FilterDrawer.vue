@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Sabit, şablonda kullanıldığı için açıkça içe aktarılır (Nuxt otomatik içe aktarma taraması bu sabiti yakalamadı)
+import { PRICE_RANGES } from '~/composables/useProducts'
 import type { Category } from '~/types'
 
 // Mobil/tablet filtre paneli (çekmece): kategori, beden ve fiyat filtreleri
