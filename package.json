@@ -16,7 +16,8 @@
     "data": "tsx scripts/generate-data.ts && tsx scripts/generate-placeholders.ts",
     "seed": "node --env-file=.env --import tsx scripts/seed-firebase.ts",
     "emulators": "npx --yes firebase-tools@14 emulators:start --project demo-konyastore",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test": "vitest run"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -39,6 +40,7 @@
     "concurrently": "^10.1.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.4.3"
   }
 }
