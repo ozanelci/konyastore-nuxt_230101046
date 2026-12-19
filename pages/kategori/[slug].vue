@@ -7,7 +7,7 @@ const api = useApi()
 const slug = computed(() => String(route.params.slug))
 
 const { data: category, error } = await useAsyncData(() => `category:${slug.value}`, () => api.getData<Category>(`/categories/${slug.value}`))
-if (error.value?.statusCode === 404) throw createError({ statusCode: 404, statusMessage: 'Kategori bulunamadı', fatal: true })
+if (error.value) throw pageError(error.value, 'Kategori bulunamadı')
 
 const listing = useProducts(() => ({ category: slug.value }))
 await listing.ready()

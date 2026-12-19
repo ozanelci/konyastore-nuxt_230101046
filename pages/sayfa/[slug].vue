@@ -8,9 +8,7 @@ const api = useApi()
 const slug = computed(() => String(route.params.slug))
 
 const { data: page, error } = await useAsyncData(() => `page:${slug.value}`, () => api.getData<InfoPage>(`/pages/${slug.value}`))
-if (error.value) {
-  throw createError({ statusCode: error.value.statusCode ?? 500, statusMessage: error.value.statusCode === 404 ? 'Sayfa bulunamadı' : error.value.statusMessage, fatal: true })
-}
+if (error.value) throw pageError(error.value, 'Sayfa bulunamadı')
 
 usePageSeo(() => ({
   title: page.value?.title ?? 'Bilgi',

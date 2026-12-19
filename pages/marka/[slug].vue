@@ -7,9 +7,7 @@ const api = useApi()
 const slug = computed(() => String(route.params.slug))
 
 const { data: brand, error } = await useAsyncData(() => `brand:${slug.value}`, () => api.getData<Brand>(`/brands/${slug.value}`))
-if (error.value) {
-  throw createError({ statusCode: error.value.statusCode ?? 500, statusMessage: error.value.statusCode === 404 ? 'Marka bulunamadı' : error.value.statusMessage, fatal: true })
-}
+if (error.value) throw pageError(error.value, 'Marka bulunamadı')
 
 const listing = useProducts(() => ({ brand: slug.value }))
 await listing.ready()

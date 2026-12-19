@@ -7,9 +7,7 @@ const api = useApi()
 const slug = computed(() => String(route.params.slug))
 
 const { data: campaign, error } = await useAsyncData(() => `campaign:${slug.value}`, () => api.getData<Campaign>(`/campaigns/${slug.value}`))
-if (error.value) {
-  throw createError({ statusCode: error.value.statusCode ?? 500, statusMessage: error.value.statusCode === 404 ? 'Kampanya bulunamadı' : error.value.statusMessage, fatal: true })
-}
+if (error.value) throw pageError(error.value, 'Kampanya bulunamadı')
 
 const listing = useProducts(() => ({ campaign: slug.value }))
 await listing.ready()

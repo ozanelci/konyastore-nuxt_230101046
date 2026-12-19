@@ -8,13 +8,7 @@ const catalog = useCatalogStore()
 const slug = computed(() => String(route.params.slug))
 
 const { data: product, error } = await useAsyncData(() => `product:${slug.value}`, () => api.getData<Product>(`/products/${slug.value}`))
-if (error.value) {
-  throw createError({
-    statusCode: error.value.statusCode ?? 500,
-    statusMessage: error.value.statusCode === 404 ? 'Ürün bulunamadı' : error.value.statusMessage,
-    fatal: true,
-  })
-}
+if (error.value) throw pageError(error.value, 'Ürün bulunamadı')
 
 // Alt bölümler sayfanın ilk çizimini bekletmez (lazy): kendi yükleme/hata durumları var
 const { data: related, status: relatedStatus } = useAsyncData(
