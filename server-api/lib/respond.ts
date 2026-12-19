@@ -25,4 +25,22 @@ export function toInt(value: unknown, { min, max }: { min: number; max: number }
   return n
 }
 
+/**
+ * Genel sayfalama yardımcısı: ?page & ?limit doğrulanır, liste dilimlenir ve meta üretilir.
+ * Parametre hatalıysa null döner (çağıran 400 yanıtı verir).
+ */
+export function paginate<T>(list: T[], query: Record<string, unknown>, defaultLimit: number): { items: T[]; meta: PaginationMeta } | { errors: Record<string, string> } {
+  const page = toInt(query.page, { min: 1, max: 10000 })
+  const limit = toInt(query.limit, { min: 1, max: 100 })
+  const errors: Record<string, string> = {}
+  if (page === null) errors.page = 'page 1 veya daha büyük bir tam sayı olmalı'
+  if (limit === null) errors.limit = 'limit 1-100 arasında olmalı'
+  if (Object.keys(errors).length) return { errors }
+  const per = limit ?? defaultLimit
+  const total = list.length
+  const totalPages = Math.max(1, Math.ceil(total / per))
+  const current = Math.min(page ?? 1, totalPages)
+  return { items: list.slice((current - 1) * per, current * per), meta: { page: current, limit: per, total, totalPages } }
+}
+
 export const normalize = (s: string) => s.toLocaleLowerCase('tr-TR').normalize('NFC').trim()

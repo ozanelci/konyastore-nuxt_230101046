@@ -1,7 +1,7 @@
 import { Router } from 'express'
-import type { HomeTabs, SearchSuggestion } from '../../types'
+import type { Brand, Campaign, HomeTabs, SearchSuggestion } from '../../types'
 import { banners, brands, campaigns, categoryIndex, categoryTree, jerseyTemplates, menu, products, toSummary } from '../lib/data'
-import { fail, normalize, ok } from '../lib/respond'
+import { fail, normalize, ok, paginate } from '../lib/respond'
 
 export const catalogRouter = Router()
 
@@ -18,8 +18,24 @@ catalogRouter.get('/categories/:slug', (req, res) => {
 /** GET /api/menu — header ve mobil menü için gezinme ağacı */
 catalogRouter.get('/menu', (_req, res) => ok(res, menu))
 
-/** GET /api/brands — tüm markalar */
-catalogRouter.get('/brands', (_req, res) => ok(res, brands))
+const BRAND_SORTS = {
+  name: (a: Brand, b: Brand) => a.name.localeCompare(b.name, 'tr'),
+  products: (a: Brand, b: Brand) => b.productCount - a.productCount,
+} as const
+
+/**
+ * GET /api/brands — markalar: filtre (?q=ad), sıralama (?sort=name|products) ve sayfalama (?page&limit)
+ * Parametresiz çağrıda tüm markalar ada göre sıralı döner.
+ */
+catalogRouter.get('/brands', (req, res) => {
+  const sort = (req.query.sort ?? 'name') as string
+  if (!(sort in BRAND_SORTS)) return fail(res, 400, 'Geçersiz sorgu parametresi', { sort: 'sort şunlardan biri olmalı: name, products' })
+  const term = typeof req.query.q === 'string' ? normalize(req.query.q) : ''
+  const list = brands.filter((b) => !term || normalize(b.name).includes(term)).sort(BRAND_SORTS[sort as keyof typeof BRAND_SORTS])
+  const result = paginate(list, req.query, 100)
+  if ('errors' in result) return fail(res, 400, 'Geçersiz sorgu parametresi', result.errors)
+  ok(res, result.items, result.meta)
+})
 
 /** GET /api/brands/:slug — marka detayı */
 catalogRouter.get('/brands/:slug', (req, res) => {
@@ -28,11 +44,25 @@ catalogRouter.get('/brands/:slug', (req, res) => {
   ok(res, brand)
 })
 
-/** GET /api/campaigns?active=true — kampanyalar */
+const CAMPAIGN_SORTS = {
+  'ends-soon': (a: Campaign, b: Campaign) => a.endsAt.localeCompare(b.endsAt),
+  discount: (a: Campaign, b: Campaign) => b.discountRate - a.discountRate,
+  newest: (a: Campaign, b: Campaign) => b.startsAt.localeCompare(a.startsAt),
+} as const
+
+/**
+ * GET /api/campaigns — kampanyalar: filtre (?active=true), sıralama (?sort=ends-soon|discount|newest)
+ * ve sayfalama (?page&limit). Varsayılan: veri dosyasındaki sıra.
+ */
 catalogRouter.get('/campaigns', (req, res) => {
+  const sort = typeof req.query.sort === 'string' ? req.query.sort : ''
+  if (sort && !(sort in CAMPAIGN_SORTS)) return fail(res, 400, 'Geçersiz sorgu parametresi', { sort: 'sort şunlardan biri olmalı: ends-soon, discount, newest' })
   const today = new Date().toISOString().slice(0, 10)
-  const list = req.query.active === 'true' ? campaigns.filter((c) => c.startsAt <= today && c.endsAt >= today) : campaigns
-  ok(res, list)
+  let list = req.query.active === 'true' ? campaigns.filter((c) => c.startsAt <= today && c.endsAt >= today) : [...campaigns]
+  if (sort) list = list.sort(CAMPAIGN_SORTS[sort as keyof typeof CAMPAIGN_SORTS])
+  const result = paginate(list, req.query, 100)
+  if ('errors' in result) return fail(res, 400, 'Geçersiz sorgu parametresi', result.errors)
+  ok(res, result.items, result.meta)
 })
 
 /** GET /api/campaigns/:slug — kampanya detayı */
