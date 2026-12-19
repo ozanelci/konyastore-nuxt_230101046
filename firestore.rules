@@ -11,6 +11,8 @@ service cloud.firestore {
     // Yeni yazılan belgede uid alanı oturumdaki kullanıcıya eşit olmalı (başkası adına kayıt açılamaz)
     function createsOwn() { return signedIn() && request.resource.data.uid == request.auth.uid; }
     function ownsExisting() { return signedIn() && resource.data.uid == request.auth.uid; }
+    // Olmayan belgeyi okumak (ör. yanlış sipariş numarası) hata yerine "bulunamadı" sonucu versin
+    function readsOwnOrMissing() { return signedIn() && (resource == null || resource.data.uid == request.auth.uid); }
 
     // users/{uid}: profil (ad, soyad, telefon, e-posta)
     match /users/{uid} {
@@ -27,14 +29,15 @@ service cloud.firestore {
 
     // addresses/{id}: uid alanıyla sahibine bağlı adresler
     match /addresses/{id} {
-      allow read, delete: if ownsExisting();
+      allow read: if readsOwnOrMissing();
+      allow delete: if ownsExisting();
       allow create: if createsOwn();
       allow update: if ownsExisting() && request.resource.data.uid == resource.data.uid;
     }
 
     // orders/{id}: sipariş oluşturulur ve okunur; yalnızca "hazırlanıyor" durumundaki sipariş iptal edilebilir, silinemez
     match /orders/{id} {
-      allow read: if ownsExisting();
+      allow read: if readsOwnOrMissing();
       allow create: if createsOwn() && request.resource.data.status == 'hazirlaniyor';
       allow update: if ownsExisting()
         && resource.data.status == 'hazirlaniyor'
