@@ -25,6 +25,19 @@
    "İade onaylandıktan sonra ücret, ödeme yaptığınız yönteme 3-7 iş günü içinde iade edilir."
   ]
  },
+ "kullanim-kosullari": {
+  "title": "Kullanım Koşulları",
+  "blocks": [
+   "## Genel",
+   "Bu siteyi kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız. Site, ticari amaç taşımayan bir eğitim projesidir.",
+   "## Hesap güvenliği",
+   "Hesabınızın şifresini korumak sizin sorumluluğunuzdadır. Şüpheli bir işlem fark ederseniz şifrenizi hemen değiştirin.",
+   "## Fiyatlar ve stok",
+   "Sitedeki ürünler, fiyatlar ve stok bilgileri örnek veridir; gerçek bir satış yapılmaz.",
+   "## Fikri haklar",
+   "Sitedeki görseller yer tutucu veya yapay zeka ile üretilmiş örneklerdir."
+  ]
+ },
  "satis-sozlesmesi": {
   "title": "Satış Sözleşmesi",
   "blocks": [

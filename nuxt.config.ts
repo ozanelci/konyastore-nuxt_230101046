@@ -92,7 +92,7 @@ export default defineNuxtConfig({
     prerender: {
       // Statik bilgi sayfaları da build sırasında üretilir (dinamik rota olduğu için tek tek yazıldı)
       routes: [
-        '/sayfa/gizlilik-politikasi', '/sayfa/iptal-iade-degisim',
+        '/sayfa/gizlilik-politikasi', '/sayfa/iptal-iade-degisim', '/sayfa/kullanim-kosullari',
         '/sayfa/satis-sozlesmesi', '/sayfa/uyelik-sozlesmesi', '/sayfa/guvenli-alisveris',
         '/sayfa/banka-hesap-bilgileri', '/sayfa/yurt-disi-kargo-gonderimi', '/sayfa/insan-kaynaklari',
       ],
