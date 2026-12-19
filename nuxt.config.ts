@@ -44,6 +44,8 @@ export default defineNuxtConfig({
         storageBucket: '',
         messagingSenderId: '',
         appId: '',
+        /** "true" ise yerel Firebase Emulator'a bağlanılır (npm run emulators); gerçek proje gerekmez */
+        useEmulator: '',
       },
     },
   },

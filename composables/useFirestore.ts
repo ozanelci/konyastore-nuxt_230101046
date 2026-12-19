@@ -22,7 +22,11 @@ export function useFirestore() {
   function load() {
     const app = $firebase.app
     if (!app) return Promise.reject(Object.assign(new Error('Firebase yapılandırılmadı'), { code: 'not-configured' }))
-    loaded ??= import('firebase/firestore').then((f) => ({ f, db: f.getFirestore(app) }))
+    loaded ??= import('firebase/firestore').then((f) => {
+      const db = f.getFirestore(app)
+      if ($firebase.emulator) f.connectFirestoreEmulator(db, '127.0.0.1', 8080)
+      return { f, db }
+    })
     return loaded
   }
   const withId = <T>(id: string, data: DocumentData) => ({ id, ...data }) as T
