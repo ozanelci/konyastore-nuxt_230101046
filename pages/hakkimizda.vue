@@ -23,7 +23,7 @@ usePageSeo({
 <template>
   <div>
     <PageHeader title="Hakkımızda" home-label="Anasayfa" :show-title="false" />
-    <DataState :pending="status === 'pending'" :error="error" class="container" @retry="refresh()">
+    <DataState :pending="status === 'pending'" :error="error" @retry="refresh()">
       <template v-if="about">
         <div class="container about">
           <section class="about__hero">

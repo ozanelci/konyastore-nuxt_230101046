@@ -49,7 +49,7 @@ usePageSeo({
 <template>
   <div>
     <PageHeader title="Formanı Kişiselleştir" :crumbs="[{ label: 'Formanı Kişiselleştir' }]" home-label="Anasayfa" :show-title="false" />
-    <DataState :pending="status === 'pending'" :error="error" :empty="!templates.length" empty-title="Şu anda kişiselleştirilebilir forma bulunmuyor." class="container" @retry="refresh()">
+    <DataState :pending="status === 'pending'" :error="error" :empty="!templates.length" empty-title="Şu anda kişiselleştirilebilir forma bulunmuyor." @retry="refresh()">
       <section v-if="template" class="container wjc-wrapper">
         <div class="wjc-col-left">
           <div class="wjc-preview">

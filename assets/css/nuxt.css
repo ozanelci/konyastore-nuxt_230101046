@@ -1,0 +1,242 @@
+/* =====================================================================
+   nuxt.css — Nuxt sürümünde eklenen bileşen ve sayfaların stilleri.
+   Eski projenin 4 CSS dosyası (base, layout, components, pages) aynen korunur;
+   yeni sınıflar yalnızca burada tanımlanır ve aynı renk/yazı değişkenlerini kullanır.
+   Kırılımlar eski projeyle aynı: ≤575 · ≤767 (mobil) · 768–1200 (tablet) · ≥1201 (masaüstü)
+   ===================================================================== */
+
+/* ---------- Genel yardımcılar ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.mt-6 { margin-top: 6px; } .mt-10 { margin-top: 10px; } .mt-20 { margin-top: 20px; }
+.layout { min-height: 100vh; display: flex; flex-direction: column; }
+.page-container { flex: 1; }
+.narrow-form { max-width: 560px; }
+.center { text-align: center; }
+
+/* Sayfa geçişi (app.pageTransition: page) ve genel fade */
+.page-enter-active, .page-leave-active { transition: opacity .18s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+.fade-enter-active, .fade-leave-active { transition: opacity .2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active, .page-leave-active, .fade-enter-active, .fade-leave-active, .toast-enter-active, .toast-leave-active { transition: none; }
+}
+
+/* ---------- Atomlar ---------- */
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; font: 600 11px/22px var(--font-heading); letter-spacing: .02em; color: #fff; background: var(--sale); }
+.badge--primary { background: var(--primary); }
+.badge--dark { background: #000; }
+.badge--muted { background: var(--bg-soft); color: var(--text-light); }
+
+.spinner { display: inline-block; width: 22px; height: 22px; border: 2px solid rgba(0, 0, 0, .15); border-top-color: var(--primary); border-radius: 50%; animation: ks-spin .7s linear infinite; vertical-align: middle; }
+.spinner--sm { width: 14px; height: 14px; }
+.spinner--lg { width: 40px; height: 40px; border-width: 3px; }
+.spinner--inverse { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
+@keyframes ks-spin { to { transform: rotate(360deg); } }
+
+.skeleton { display: block; background: linear-gradient(90deg, #eee 25%, #f6f6f6 37%, #eee 63%); background-size: 400% 100%; animation: ks-shimmer 1.4s ease infinite; }
+.skeleton--rounded { border-radius: 6px; }
+@keyframes ks-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+.close-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+.close-btn:hover { color: var(--primary); }
+
+.price--old { display: inline; color: var(--text-light); text-decoration: line-through; margin-right: 8px; font-size: 13px; }
+.product-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
+.product-price .price { display: inline; }
+
+/* ---------- Durum ekranları (yükleme / hata / boş) ---------- */
+.data-state { display: grid; justify-items: center; gap: 10px; padding: 60px 16px; text-align: center; }
+.data-state--error svg { color: var(--danger); }
+.data-state__spinner { padding: 40px 0; }
+.empty-state { display: grid; justify-items: center; gap: 12px; padding: 70px 16px; text-align: center; }
+.empty-state svg { color: var(--text-light); }
+.empty-state__title { font: 600 22px/30px var(--font-title); }
+.is-refreshing { opacity: .55; transition: opacity .2s; pointer-events: none; }
+
+/* ---------- Bildirim (toast) yığını ---------- */
+.toast-stack { position: fixed; left: 0; right: 0; bottom: 0; z-index: 130; display: grid; }
+.toast-stack .toast { position: relative; inset: auto; }
+.toast--error { background: #fdecee; color: #a00014; }
+.toast__close { display: inline-flex; margin-left: 8px; opacity: .7; }
+.toast__close:hover { opacity: 1; }
+.toast-enter-active, .toast-leave-active { transition: transform .25s ease, opacity .25s ease; }
+.toast-enter-from, .toast-leave-to { transform: translateY(100%); opacity: 0; }
+
+/* ---------- Modal ---------- */
+.modal__box--wide { max-width: 760px; }
+.quick-view { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.quick-view .summary { padding: 0; }
+@media (max-width: 767px) { .quick-view { grid-template-columns: 1fr; } }
+
+/* ---------- Ürün kartı ek öğeleri ---------- */
+.product-card__badge { position: absolute; top: 15px; left: 15px; z-index: 1; }
+.product-card__quick { position: absolute; top: 48px; right: 15px; width: 24px; height: 24px; display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
+.product-card:hover .product-card__quick, .product-card__quick:focus-visible { opacity: 1; }
+.product-card.is-out .product-card__thumb img { opacity: .6; }
+@media (hover: none) { .product-card__wish, .product-card__quick { opacity: 1; } }
+.size-btn__swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 50%; vertical-align: -1px; }
+.variant { margin-bottom: 14px; }
+.gallery--single { grid-template-columns: 1fr; max-width: 640px; }
+
+/* ---------- Listeleme ---------- */
+.filter-clear { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; color: var(--sale); }
+.listing__count { margin: 0 auto 0 0; }
+
+/* ---------- Arama önerileri ---------- */
+.search__cat { display: block; padding: 6px 8px; font-size: 13px; }
+.search__cat:hover { background: var(--bg-soft); }
+.search__loading { display: flex; align-items: center; gap: 8px; padding: 12px; font-size: 13px; color: var(--text-light); }
+
+/* ---------- Ana sayfa ---------- */
+.cat-banner { position: relative; }
+.cat-banner__title { position: absolute; left: 30px; bottom: 30px; color: #fff; font: 600 42px/1 var(--font-title); text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.banner-slider__slide { position: relative; }
+.banner-slider__caption { position: absolute; left: 6%; bottom: 12%; max-width: 560px; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
+.banner-slider__caption h2, .banner-slider__caption b { display: block; font: 600 clamp(26px, 4vw, 64px)/1.05 var(--font-title); text-transform: uppercase; }
+.banner-slider__caption p { margin-top: 10px; font-size: clamp(13px, 1.2vw, 18px); }
+.campaign-popup__text { padding: 18px 18px 22px; color: #fff; font-size: 13px; line-height: 20px; }
+.campaign-popup__text b { display: block; font: 600 20px/26px var(--font-title); }
+.campaign-popup__link { display: block; }
+.closing__inner { max-width: 1100px; }
+@media (max-width: 767px) { .cat-banner__title { font-size: 30px; left: 20px; bottom: 20px; } }
+
+/* ---------- Footer ---------- */
+.footer-info__crest { display: inline-flex; color: #fff; opacity: .9; }
+.payments { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; opacity: .85; }
+
+/* ---------- Kimlik (auth) layout'u ---------- */
+.layout--auth { background: var(--bg-soft); }
+.auth-header { display: flex; justify-content: center; padding: 30px 16px 10px; }
+.auth-main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 20px 16px 60px; }
+.auth-card { width: 100%; max-width: 480px; background: #fff; padding: 40px; box-shadow: 0 4px 24px rgba(0, 0, 0, .06); }
+.auth-card__title { font: 600 28px/36px var(--font-title); margin-bottom: 20px; text-align: center; }
+.auth-card__switch { margin-top: 24px; text-align: center; font-size: 14px; }
+.auth-form .btn { min-width: 160px; }
+.auth-footer { padding: 20px 16px 30px; text-align: center; }
+.auth-footer a:hover { color: var(--primary); }
+@media (max-width: 575px) { .auth-card { padding: 28px 20px; } }
+
+/* ---------- Ödeme (checkout) layout'u ve adımlar ---------- */
+.checkout-header { border-bottom: 1px solid var(--border); background: #fff; }
+.checkout-header__inner { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 8px; }
+.checkout-header__secure { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--primary); }
+.checkout-main { flex: 1; }
+.checkout-layout > .checkout-step { min-width: 0; }
+.steps { display: flex; gap: 0; margin: 10px 0 18px; counter-reset: step; }
+.steps__item { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font-heading); color: var(--text-light); }
+.steps__item + .steps__item::before { content: ''; position: absolute; left: -50%; right: 50%; top: 15px; height: 2px; background: var(--border); z-index: 0; margin: 0 22px; }
+.steps__item.is-done + .steps__item::before, .steps__item.is-current::before { background: var(--primary); }
+.steps__link { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; background: #fff; padding: 0 8px; text-align: center; }
+.steps__num { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--border); border-radius: 50%; background: #fff; font-weight: 600; }
+.steps__item.is-current { color: #000; }
+.steps__item.is-current .steps__num { border-color: var(--primary); color: var(--primary); }
+.steps__item.is-done { color: var(--primary); }
+.steps__item.is-done .steps__num { border-color: var(--primary); background: var(--primary); color: #fff; }
+.checkout-heading { font: 600 22px/30px var(--font-title); margin: 10px 0 20px; }
+.checkout-actions { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.checkout-recap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 16px; margin-bottom: 20px; background: var(--bg-soft); font-size: 13px; }
+.delivery-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.delivery-card__price { font-weight: 600; font-size: 14px; }
+.payment-methods { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); }
+.payment-methods .check span { display: inline-flex; align-items: center; gap: 8px; }
+.card-form { margin: 18px 0 8px; padding: 20px; border: 1px solid var(--border); background: #fafafa; }
+.order-review__table { width: 100%; }
+@media (max-width: 991px) {
+  .checkout-layout { grid-template-columns: 1fr; gap: 30px; }
+  .order-review { position: static; }
+}
+@media (max-width: 767px) {
+  .delivery-options { grid-template-columns: 1fr; }
+  .steps__item { font-size: 12px; }
+  .checkout-actions .btn { flex: 1; }
+}
+
+/* ---------- Sipariş ---------- */
+.order-detail__title { font: 600 18px/26px var(--font-title); margin: 30px 0 12px; }
+.order-detail__address { font-style: normal; line-height: 24px; }
+.order-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 40px 0 80px; }
+.order-cancel { margin-top: 30px; }
+.order-cancel .notice { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.orders-table { width: 100%; }
+@media (max-width: 767px) {
+  .orders-table thead { display: none; }
+  .orders-table tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .orders-table td { border: 0; padding: 4px 0; }
+  .orders-table td[data-label]::before { content: attr(data-label) ': '; font-weight: 600; }
+}
+
+/* ---------- Hesap alanı ---------- */
+.account-nav__hello { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.account-nav a, .account-nav button { display: flex; align-items: center; gap: 10px; }
+.account-nav a:hover, .account-nav button:hover { color: var(--primary); }
+.account-nav a.active { color: var(--primary); }
+.account-content { min-width: 0; }
+.account-title { font: 600 26px/34px var(--font-title); margin-bottom: 20px; }
+.account-subtitle { font: 600 18px/26px var(--font-title); margin: 10px 0 8px; }
+.account-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.account-head .account-title { margin: 0; }
+@media (max-width: 991px) {
+  .account-layout { grid-template-columns: 1fr; gap: 24px; }
+  .account-nav { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; border: 0; gap: 18px; border-bottom: 1px solid var(--border); }
+  .account-nav__hello { display: none; }
+  .account-nav a, .account-nav button { border: 0; white-space: nowrap; }
+}
+
+/* ---------- Adres kartları ---------- */
+.address-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.address-card { display: grid; gap: 10px; height: 100%; padding: 18px; border: 1px solid var(--border); font-size: 13px; line-height: 21px; background: #fff; }
+.address-card__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.address-card__actions { display: flex; gap: 16px; margin-top: auto; }
+.address-card__actions button { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.address-card__actions button:hover { color: var(--primary); }
+.address-card.is-selectable { cursor: pointer; }
+.address-card.is-selectable:hover { border-color: #000; }
+.address-card.is-selected { border: 2px solid var(--primary); background: #f2faf6; padding: 17px; }
+.address-form .form-row { align-items: flex-start; }
+
+/* ---------- Yorumlar ---------- */
+.review-item { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.reviews__title { font: 600 20px/28px var(--font-title); margin-bottom: 14px; }
+
+/* ---------- Marka ve kampanya sayfaları ---------- */
+.brand-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 20px 0 80px; }
+.brand-tile { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 170px; padding: 20px; border: 1px solid var(--border); text-align: center; transition: border-color .2s, box-shadow .2s; }
+.brand-tile:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
+.brand-tile__name { font: 600 24px/1.1 var(--font-title); text-transform: uppercase; color: var(--primary); }
+.brand-tile__count { font-size: 13px; color: var(--text-light); }
+.brand-hero { padding: 26px 30px; margin: 10px 0 20px; background: var(--bg-soft); }
+.brand-hero__name { font: 600 36px/1.1 var(--font-title); text-transform: uppercase; color: var(--primary); }
+.brand-hero__text { max-width: 760px; margin: 8px 0 4px; }
+.campaign-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 20px 0 80px; }
+.campaign-card { display: grid; border: 1px solid var(--border); overflow: hidden; }
+.campaign-card img { width: 100%; transition: transform .6s; }
+.campaign-card:hover img { transform: scale(1.03); }
+.campaign-card__body { padding: 18px 20px; }
+.campaign-card__title { font: 600 24px/30px var(--font-title); text-transform: uppercase; }
+.campaign-hero { margin: 10px 0 20px; }
+.campaign-hero img { width: 100%; }
+.campaign-hero__text { padding: 14px 0; }
+.campaign-hero__subtitle { font: 600 20px/28px var(--font-title); color: var(--sale); }
+@media (max-width: 1200px) { .brand-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) {
+  .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .brand-tile { min-height: 120px; }
+  .brand-tile__name { font-size: 18px; }
+  .campaign-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Forma tasarla ---------- */
+.wjc-col-right .field { margin-bottom: 0; }
+.wjc-preview-inner img { object-fit: contain; }
+
+/* ---------- İletişim / mağazalar / harita ---------- */
+.form-row--3 > * { flex: 1; }
+.map-placeholder { display: grid; place-items: center; align-content: center; gap: 10px; min-height: 300px; padding: 20px; background: var(--bg-soft); text-align: center; color: var(--text-light); }
+.map-placeholder p { color: #000; font-weight: 500; }
+.map-placeholder__actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.store__info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: -10px 0 16px; }
+
+/* ---------- Hata sayfası ---------- */
+.not-found__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.not-found__search { max-width: 460px; margin: 30px auto 0; }
