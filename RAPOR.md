@@ -7,7 +7,7 @@
 Daha önce React ile yaptığım aynı sitenin klonu, gereksinim belgesine göre baştan Nuxt 3 + strict TypeScript ile yazıldı.
 Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 24 molecule / 36 organism, 6 Pinia store, 7 composable, 4 middleware,
 24 uçlu Express API (108 kurgusal ürün, 8 marka), 6 Firestore koleksiyonu ve güvenlik kuralları, SSR 9 · SSG 13 · CSR 10 rota,
-28 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması yapıldı.
+32 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması yapıldı.
 
 ## 2. Karşılaşılan zorluklar
 
@@ -22,7 +22,7 @@ Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 24 molecule / 36 organism, 6 Pini
 4. **Görsel karşılaştırmanın elle yapılamayacak kadar büyük olması.** 20'den fazla sayfa × 3 genişlik. Tarayıcı otomasyonuyla iki siteden
    tam sayfa görüntü alınıp yan yana birleştirildi; yükseklik farkı büyük olan sayfalardan başlanarak farklar kapatıldı.
 5. **Performans.** İlk ölçümde Lighthouse performansı 55-63'tü. Sorunun JS'den çok sıkıştırılmamış dosyalar ve her sayfaya gömülen
-   CSS olduğu ölçülerek bulundu; iki ayarla 80-85'e çıktı.
+   CSS olduğu ölçülerek bulundu; iki ayarla 90-98'e çıktı (yer tutucu görsellerle; gerçek fotoğraflar eklenince yeniden ölçülmeli).
 
 ## 3. Yapay zekanın katkısı
 
