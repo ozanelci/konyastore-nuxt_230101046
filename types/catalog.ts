@@ -38,6 +38,8 @@ export interface Product {
   salesCount: number
   createdAt: string
   campaignIds: string[]
+  /** Görsel yoksa hangi yer tutucu siluetin gösterileceği (forma, tisort, ev ...) */
+  imageKind: string
 }
 
 /** Liste/kart görünümü için hafif ürün özeti */

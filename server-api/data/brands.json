@@ -1,0 +1,58 @@
+[
+ {
+  "slug": "ks-originals",
+  "name": "KS Originals",
+  "logo": "/img/marka/ks-originals.webp",
+  "banner": "/img/marka/ks-originals-banner.webp",
+  "description": "Mağazanın kendi tasarım ekibinin hazırladığı lisanslı taraftar koleksiyonu."
+ },
+ {
+  "slug": "kartal-sport",
+  "name": "Kartal Sport",
+  "logo": "/img/marka/kartal-sport.webp",
+  "banner": "/img/marka/kartal-sport-banner.webp",
+  "description": "Maç ve antrenman ürünlerinde teknik kumaş uzmanı resmi tedarikçi."
+ },
+ {
+  "slug": "tribun",
+  "name": "Tribün",
+  "logo": "/img/marka/tribun.webp",
+  "banner": "/img/marka/tribun-banner.webp",
+  "description": "Tribün kültüründen ilham alan sokak giyimi serisi."
+ },
+ {
+  "slug": "anadolu-wear",
+  "name": "Anadolu Wear",
+  "logo": "/img/marka/anadolu-wear.webp",
+  "banner": "/img/marka/anadolu-wear-banner.webp",
+  "description": "Günlük kullanım için rahat kesimli pamuklu ürünler."
+ },
+ {
+  "slug": "minik-taraftar",
+  "name": "Minik Taraftar",
+  "logo": "/img/marka/minik-taraftar.webp",
+  "banner": "/img/marka/minik-taraftar-banner.webp",
+  "description": "Bebek ve çocuklar için yumuşak dokulu taraftar koleksiyonu."
+ },
+ {
+  "slug": "selcuklu-home",
+  "name": "Selçuklu Home",
+  "logo": "/img/marka/selcuklu-home.webp",
+  "banner": "/img/marka/selcuklu-home-banner.webp",
+  "description": "Ev tekstili, kupa ve ofis ürünlerinde yeşil-beyaz dokunuşlar."
+ },
+ {
+  "slug": "atlas-outdoor",
+  "name": "Atlas Outdoor",
+  "logo": "/img/marka/atlas-outdoor.webp",
+  "banner": "/img/marka/atlas-outdoor-banner.webp",
+  "description": "Yağmurluk, mont ve yelekte dış hava koşullarına dayanıklı seri."
+ },
+ {
+  "slug": "gol-aksesuar",
+  "name": "Gol Aksesuar",
+  "logo": "/img/marka/gol-aksesuar.webp",
+  "banner": "/img/marka/gol-aksesuar-banner.webp",
+  "description": "Atkı, bere, anahtarlık ve hediyelik aksesuarlar."
+ }
+]
