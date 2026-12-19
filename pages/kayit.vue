@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Kayıt (CSR, auth layout): Firebase Auth hesabı + Firestore users/{uid} profil belgesi oluşturulur
+// Kayıt (CSR, auth layout): giriş sayfasıyla aynı iki sütun, kayıt formuna odaklı.
+// Kayıtta Firebase Auth hesabı + Firestore users/{uid} profil belgesi oluşturulur
 definePageMeta({ layout: 'auth', middleware: ['guest'] })
 
 const route = useRoute()
@@ -12,9 +13,8 @@ useSeoMeta({ title: 'Üye Ol', description: 'Konya Store’a üye olun; sipariş
 </script>
 
 <template>
-  <section>
-    <h1 class="auth-card__title">Üye Ol</h1>
-    <RegisterForm />
-    <p class="auth-card__switch">Zaten üye misiniz? <NuxtLink :to="{ path: '/giris', query: route.query }" class="link-underline">Giriş yapın</NuxtLink></p>
-  </section>
+  <div>
+    <p v-if="route.query.yonlendir" class="notice auth-notice">Devam etmek için lütfen giriş yapın veya üye olun.</p>
+    <AuthPanels focus="register" />
+  </div>
 </template>

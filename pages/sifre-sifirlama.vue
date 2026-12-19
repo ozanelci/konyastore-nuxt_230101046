@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Şifre sıfırlama (CSR, auth layout): Firebase sıfırlama e-postası gönderir
+// Parola sıfırlama (CSR, auth layout; eski projedeki lost-password görünümü): Firebase sıfırlama e-postası gönderir
 definePageMeta({ layout: 'auth', middleware: ['guest'] })
 
 const auth = useAuthStore()
@@ -27,24 +27,23 @@ async function submit() {
   }
 }
 
-useSeoMeta({ title: 'Şifremi Unuttum', robots: 'noindex' })
+useSeoMeta({ title: 'Parolamı Unuttum', robots: 'noindex' })
 </script>
 
 <template>
-  <section>
-    <h1 class="auth-card__title">Şifremi Unuttum</h1>
+  <div class="account-narrow">
     <div v-if="sent" class="notice notice--success" role="status">
-      Bu e-posta adresiyle kayıtlı bir hesap varsa şifre sıfırlama bağlantısı gönderildi. Gelen kutunuzu (ve istenmeyen klasörünü) kontrol edin.
+      Bu e-posta adresiyle kayıtlı bir hesap varsa parola sıfırlama bağlantısı gönderildi. Gelen kutunuzu (ve istenmeyen klasörünü) kontrol edin.
     </div>
-    <form v-else class="auth-form" novalidate @submit.prevent="submit">
-      <p>Şifrenizi mi unuttunuz? E-posta adresinizi girin; yeni şifre oluşturmanız için bir bağlantı göndereceğiz.</p>
+    <form v-else class="auth-form narrow-form" novalidate @submit.prevent="submit">
+      <p>Parolanızı mı unuttunuz? Lütfen e-posta adresinizi girin. Yeni bir parola oluşturmak için e-posta aracılığıyla bir bağlantı alacaksınız.</p>
       <div v-if="!auth.configured && auth.ready" class="notice notice--error">Firebase yapılandırılmadı: bu işlem için <code>.env</code> dosyasını doldurun.</div>
       <div v-if="formError" class="notice notice--error" role="alert">{{ formError }}</div>
       <FormField v-slot="f" label="E-posta adresi" required :error="errors.email">
         <AppInput :id="f.id" v-model="values.email" type="email" autocomplete="email" :invalid="f.invalid" :described-by="f.describedBy" />
       </FormField>
-      <AppButton type="submit" :loading="busy" block>Şifreyi sıfırla</AppButton>
+      <AppButton type="submit" :loading="busy">Parolayı sıfırla</AppButton>
     </form>
-    <p class="auth-card__switch"><NuxtLink to="/giris" class="link-underline">← Giriş sayfasına dön</NuxtLink></p>
-  </section>
+    <p class="auth-back"><NuxtLink to="/giris" class="link-underline">← Giriş sayfasına dön</NuxtLink></p>
+  </div>
 </template>

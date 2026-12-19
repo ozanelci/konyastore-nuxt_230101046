@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Giriş (CSR, auth layout): Firebase e-posta/şifre girişi. Girişliyse guest middleware'i hesabım sayfasına yönlendirir.
+// Giriş (CSR, auth layout): solda giriş, sağda üye ol formu (eski projedeki Hesabım misafir görünümü). Girişliyse guest middleware'i hesabım sayfasına yönlendirir.
 definePageMeta({ layout: 'auth', middleware: ['guest'] })
 
 const route = useRoute()
@@ -12,10 +12,8 @@ useSeoMeta({ title: 'Giriş Yap', description: 'Konya Store hesabınıza giriş 
 </script>
 
 <template>
-  <section>
-    <h1 class="auth-card__title">Giriş Yap</h1>
-    <p v-if="route.query.yonlendir" class="notice">Devam etmek için lütfen giriş yapın.</p>
-    <LoginForm />
-    <p class="auth-card__switch">Hesabınız yok mu? <NuxtLink :to="{ path: '/kayit', query: route.query }" class="link-underline">Üye olun</NuxtLink></p>
-  </section>
+  <div>
+    <p v-if="route.query.yonlendir" class="notice auth-notice">Devam etmek için lütfen giriş yapın veya üye olun.</p>
+    <AuthPanels focus="login" />
+  </div>
 </template>
