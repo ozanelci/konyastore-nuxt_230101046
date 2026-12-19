@@ -18,7 +18,9 @@ export function useApi() {
       const err = e as FetchError<ApiErrorBody>
       throw createError({
         statusCode: err.statusCode ?? 503,
-        statusMessage: err.data?.error?.message ?? 'Katalog servisine ulaşılamadı. API çalışıyor mu? (npm run api)',
+        // HTTP durum satırı kısa ve ASCII kalır (h3 uyarısı vermesin); Türkçe açıklama message alanında
+        statusMessage: err.statusCode ? 'API Error' : 'API Unavailable',
+        message: err.data?.error?.message ?? 'Katalog servisine ulaşılamadı. API çalışıyor mu? (npm run api)',
       })
     }
   }

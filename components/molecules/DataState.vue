@@ -17,7 +17,7 @@ const emit = defineEmits<{ retry: [] }>()
   <div v-else-if="props.error" class="data-state data-state--error" role="alert">
     <AppIcon name="alert" :size="40" :stroke-width="1.2" />
     <p><b>Veriler yüklenemedi.</b></p>
-    <p class="muted">{{ props.error.statusMessage || props.error.message }}</p>
+    <p class="muted">{{ props.error.message || props.error.statusMessage }}</p>
     <AppButton variant="outline" size="small" @click="emit('retry')">Tekrar dene</AppButton>
   </div>
   <EmptyState v-else-if="props.empty" :title="props.emptyTitle" :text="props.emptyText">

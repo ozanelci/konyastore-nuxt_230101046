@@ -179,6 +179,7 @@
 .kit-fields .field input:not([type='checkbox']), .kit-fields .field select { height: 52px; padding: 10px 12px; line-height: 30px; background-color: #f3f3f3; margin-bottom: 10px; }
 .kit-fields .field select { padding-right: 32px; }
 .kit-fields .kit-field:last-child select { margin-bottom: 0; }
+@media (max-width: 1200px) { .kit-fields { margin-top: -8px; } } /* ürün kodu boşluğu burada 20px; etikete 12px kalsın */
 .summary__sizes { position: relative; margin-bottom: 36px; }
 .size-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .size-btn { min-width: 44px; height: 34px; padding: 0 12px; background: var(--bg-soft); border: 1px solid var(--bg-soft); font: 400 14px/20px var(--font-heading); }
@@ -255,8 +256,8 @@
 
 /* ===== Sepet ===== */
 /* Referans boş sepet: ortalı Oswald başlık + ortalı buton, altta geniş boşluk */
-.cart-empty { text-align: center; padding: 76px 0 310px; }
-.cart-empty__msg { font: 600 32px/40px var(--font-title); margin-bottom: 20px; }
+.cart-empty { text-align: center; padding: 66px 0 311px; } /* 1440 yeniden ölçüldü: mesaj y391 30/42, buton y453 */
+.cart-empty__msg { font: 600 30px/42px var(--font-title); margin-bottom: 20px; }
 /* Ölçüm 768: başlık → mesaj 61, mesaj 35/42, düğme 14px, düğme → footer 441 */
 @media (min-width: 768px) and (max-width: 991px) { .cart-empty { padding: 37px 0 441px; } .cart-empty__msg { font-size: 35px; line-height: 42px; } .cart-empty .btn { font-size: 14px; } }
 @media (max-width: 767px) { .cart-empty { padding: 40px 0 232px; } .cart-empty__msg { font-size: 24px; line-height: 30px; margin-bottom: 26px; } .cart-empty .btn { font-size: 14px; padding: 7px 20px; } }
@@ -393,6 +394,13 @@
 .faq-page .accordion__title { padding: 15px; font: 700 14px/14px var(--font-body); text-transform: none; }
 .faq-page .accordion__body { padding: 0 15px; }
 .faq-page .accordion__body p { margin-bottom: 20px; line-height: 24px; }
+/* 390'da ölçüldü: başlık 24/24 (y194), satırlar 12px iç boşluk (39px) */
+@media (max-width: 767px) {
+  .faq-page { padding-top: 48px; }
+  .faq-page .accent-title { font-size: 24px; line-height: 24px; margin-bottom: 24px; }
+  .faq-page .accordion__title { padding: 12px; }
+  .faq-page .accordion__body { padding: 0 12px; }
+}
 .contact-form-wrap { max-width: calc(1100px + var(--gutter) * 2); padding-bottom: 100px; }
 .contact-form-wrap .accent-title { margin-bottom: 30px; font-size: 40px; }
 .contact-form-wrap .field__label { font-size: 12px; margin-bottom: 6px; }
