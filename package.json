@@ -17,7 +17,9 @@
     "seed": "node --env-file=.env --import tsx scripts/seed-firebase.ts",
     "emulators": "npx --yes firebase-tools@14 emulators:start --project demo-konyastore",
     "postinstall": "nuxt prepare",
-    "test": "vitest run"
+    "test": "vitest run",
+    "gorsel-listesi": "tsx scripts/gorsel-listesi.ts",
+    "gorseller": "tsx scripts/gorselleri-isle.ts"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -38,6 +40,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "concurrently": "^10.1.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",

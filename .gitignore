@@ -15,3 +15,6 @@ dist
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# Yapay zekâ ile üretilen ham görseller (npm run gorseller bunları public/img altına .webp yapar)
+gorseller-ham/
