@@ -34,7 +34,6 @@ export const SITE = {
   ] as Array<{ title: string; links: Array<[string, string]> }>,
 } as const
 
-/** Kişiselleştirilebilir formalar (Formanı Tasarla sayfası) */
 /** Forma tasarla beden seçenekleri (bebek, çocuk ve yetişkin) */
 export const JERSEY_SIZES = [
   '3-6 AYLIK', '6-9 AYLIK', '9-12 AYLIK', '12-18 AYLIK', '18-24 AYLIK', '104', '116', '128', '140', '152', '164',
