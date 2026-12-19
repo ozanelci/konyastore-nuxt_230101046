@@ -20,3 +20,24 @@ export function resolveImage(path: string, placeholder: string): string {
 }
 
 export const placeholder = (kind: string) => `/img/placeholder/${kind}.svg`
+
+/** Ürün yer tutucusu: ürün türü + renk (ör. forma-beyaz.svg) — fotoğraf gelene kadar bile renk doğru görünür. */
+export const productPlaceholder = (kind: string, color?: string) => {
+  const file = color ? `${kind}-${color}` : kind
+  return existsSync(resolve(PUBLIC_DIR, `img/placeholder/${file}.svg`)) ? placeholder(file) : placeholder(kind)
+}
+
+/**
+ * Ürün galerisi: ana görsel + diskte bulunan ek görseller (<slug>-2, <slug>-3 ... <slug>-6).
+ * Ek görseller isteğe bağlıdır; eklenmemişse galeri yalnızca ana görselden oluşur.
+ */
+export function resolveGallery(main: string, fallback: string): string[] {
+  const list = [resolveImage(main, fallback)]
+  const base = main.replace(/\.[a-z]+$/i, '')
+  for (let i = 2; i <= 6; i++) {
+    const extra = resolveImage(`${base}-${i}.webp`, '')
+    if (!extra) break
+    list.push(extra)
+  }
+  return list
+}

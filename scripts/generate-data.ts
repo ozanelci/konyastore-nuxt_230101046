@@ -117,16 +117,18 @@ const TEMPLATES: Template[] = [
   { name: 'Futbol Topu', cats: ['aksesuar', 'diger'], sizes: 'none', price: [500, 750], brands: ['kartal-sport'], colors: 1, kind: 'aksesuar', desc: '5 numara, dikişli maç topu.' },
 ]
 
+// Her şablonun kaç renkte satılacağı. Her ürünün KENDİ görseli olduğu için (renk uyumsuz fotoğraf olmasın)
+// toplam ürün sayısı görsel bütçesine göre ~108 tutuldu (gereksinim: en az 100 ürün).
 const COLORWAYS: Record<string, string[]> = {
-  forma: ['yesil', 'beyaz', 'siyah'],
-  tisort: ['yesil', 'beyaz', 'siyah', 'gri'],
-  ust: ['yesil', 'siyah', 'gri', 'lacivert'],
-  alt: ['siyah', 'antrasit', 'yesil'],
-  dis: ['siyah', 'yesil', 'antrasit', 'bordo'],
+  forma: ['yesil', 'beyaz'],
+  tisort: ['yesil', 'beyaz', 'siyah'],
+  ust: ['yesil', 'gri'],
+  alt: ['siyah', 'yesil'],
+  dis: ['siyah', 'yesil', 'antrasit'],
   bebek: ['yesil', 'beyaz'],
   ev: ['yesil', 'beyaz'],
   atki: ['yesil', 'beyaz'],
-  aksesuar: ['yesil', 'siyah'],
+  aksesuar: ['yesil'],
 }
 
 function sizeList(kind: Template['sizes']): ProductSize[] {
@@ -161,9 +163,10 @@ for (const tpl of TEMPLATES) {
       categories: ['urunler', ...cats],
       primaryCategory: tpl.cats[tpl.cats.length > 2 ? 2 : tpl.cats.length - 1] ?? tpl.cats[0] ?? 'urunler',
       brand: pick(tpl.brands),
-      // Görsel bütçesi için aynı şablonun renkleri tek görseli paylaşır (bkz. GORSEL-LISTESI.md)
-      image: `/img/urunler/${slugify(tpl.name)}.webp`,
-      gallery: [`/img/urunler/${slugify(tpl.name)}.webp`],
+      // Her ürünün kendi görseli var (dosya adı = ürün slug'ı, renk dahil). Ek galeri görselleri
+      // (<slug>-2.webp, <slug>-3.webp...) dosya olarak eklenirse API onları otomatik galeriye katar.
+      image: `/img/urunler/${slug}.webp`,
+      gallery: [`/img/urunler/${slug}.webp`],
       type: sizes.length ? 'variable' : 'simple',
       sizes,
       colors: [color],

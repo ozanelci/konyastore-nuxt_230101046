@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import type {
   AboutContent, Banner, Brand, Campaign, Category, FaqItem, InfoPage, MenuItem, Product, ProductSummary, JerseyTemplate, ShippingMethod, StoreLocation,
 } from '../../types'
-import { placeholder, resolveImage } from './images'
+import { placeholder, productPlaceholder, resolveGallery, resolveImage } from './images'
 
 const DATA_DIR = resolve(import.meta.dirname, '../data')
 const load = <T>(file: string): T => JSON.parse(readFileSync(resolve(DATA_DIR, file), 'utf8')) as T
@@ -11,11 +11,10 @@ const load = <T>(file: string): T => JSON.parse(readFileSync(resolve(DATA_DIR, f
 interface RawCategory { slug: string; name: string; icon: string | null; highlight?: boolean; children?: RawCategory[] }
 
 // ---- Ürünler ----
-export const products: Product[] = load<Product[]>('products.json').map((p) => ({
-  ...p,
-  image: resolveImage(p.image, placeholder(p.imageKind)),
-  gallery: p.gallery.map((g) => resolveImage(g, placeholder(p.imageKind))),
-}))
+export const products: Product[] = load<Product[]>('products.json').map((p) => {
+  const fallback = productPlaceholder(p.imageKind, p.colors[0]?.value)
+  return { ...p, image: resolveImage(p.image, fallback), gallery: resolveGallery(p.gallery[0] ?? p.image, fallback) }
+})
 
 export const toSummary = (p: Product): ProductSummary => ({
   id: p.id, slug: p.slug, name: p.name, sku: p.sku, price: p.price, oldPrice: p.oldPrice, image: p.image,
