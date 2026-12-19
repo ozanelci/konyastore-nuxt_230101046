@@ -1,8 +1,8 @@
-import {
-  addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where, writeBatch,
-  type DocumentData, type Firestore,
-} from 'firebase/firestore'
+import type { DocumentData, Firestore } from 'firebase/firestore'
 import type { Address, AddressInput, CartItem, Order, Review, UserProfile } from '~/types'
+
+type FirestoreModule = typeof import('firebase/firestore')
+let loaded: Promise<{ f: FirestoreModule; db: Firestore }> | null = null
 
 /**
  * Firestore koleksiyonları (güvenlik kuralları: firestore.rules):
@@ -12,85 +12,123 @@ import type { Address, AddressInput, CartItem, Order, Review, UserProfile } from
  *   addresses/{id}       adresler (uid alanı ile sahiplik)
  *   orders/{id}          siparişler (uid alanı ile sahiplik)
  *   reviews/{id}         ürün yorumları (herkes okur, yalnızca sahibi yazar)
+ * Firestore SDK'sı büyük olduğu için ilk kullanıldığı anda dinamik olarak yüklenir (ana pakete girmez).
  * Sorgularda orderBy kullanılmaz (bileşik indeks gerektirmesin diye); sıralama istemcide yapılır.
  */
 export function useFirestore() {
   const { $firebase } = useNuxtApp()
 
-  function db(): Firestore {
-    if (!$firebase.db) throw Object.assign(new Error('Firebase yapılandırılmadı'), { code: 'not-configured' })
-    return $firebase.db
+  /** firebase/firestore modülünü ilk çağrıda yükler ve aynı örneği yeniden kullanır */
+  function load() {
+    const app = $firebase.app
+    if (!app) return Promise.reject(Object.assign(new Error('Firebase yapılandırılmadı'), { code: 'not-configured' }))
+    loaded ??= import('firebase/firestore').then((f) => ({ f, db: f.getFirestore(app) }))
+    return loaded
   }
   const withId = <T>(id: string, data: DocumentData) => ({ id, ...data }) as T
   const byDateDesc = <T extends { createdAt: string }>(a: T, b: T) => b.createdAt.localeCompare(a.createdAt)
 
+  // ---- users ----
+  async function getProfile(uid: string): Promise<UserProfile | null> {
+    const { f, db } = await load()
+    const snap = await f.getDoc(f.doc(db, 'users', uid))
+    return snap.exists() ? ({ uid, ...snap.data() } as UserProfile) : null
+  }
+  async function saveProfile(profile: UserProfile): Promise<void> {
+    const { f, db } = await load()
+    await f.setDoc(f.doc(db, 'users', profile.uid), { ...profile, updatedAt: f.serverTimestamp() }, { merge: true })
+  }
+
+  // ---- carts ----
+  async function getCart(uid: string): Promise<CartItem[]> {
+    const { f, db } = await load()
+    const snap = await f.getDoc(f.doc(db, 'carts', uid))
+    return snap.exists() ? ((snap.data().items ?? []) as CartItem[]) : []
+  }
+  async function saveCart(uid: string, items: CartItem[]): Promise<void> {
+    const { f, db } = await load()
+    await f.setDoc(f.doc(db, 'carts', uid), { uid, items, updatedAt: f.serverTimestamp() })
+  }
+
+  // ---- favorites ----
+  async function getFavorites(uid: string): Promise<number[]> {
+    const { f, db } = await load()
+    const snap = await f.getDoc(f.doc(db, 'favorites', uid))
+    return snap.exists() ? ((snap.data().productIds ?? []) as number[]) : []
+  }
+  async function saveFavorites(uid: string, productIds: number[]): Promise<void> {
+    const { f, db } = await load()
+    await f.setDoc(f.doc(db, 'favorites', uid), { uid, productIds, updatedAt: f.serverTimestamp() })
+  }
+
+  // ---- addresses ----
+  async function listAddresses(uid: string): Promise<Address[]> {
+    const { f, db } = await load()
+    const snap = await f.getDocs(f.query(f.collection(db, 'addresses'), f.where('uid', '==', uid)))
+    return snap.docs.map((d) => withId<Address>(d.id, d.data())).sort((a, b) => Number(b.isDefault) - Number(a.isDefault))
+  }
+  async function saveAddress(uid: string, input: AddressInput, id?: string): Promise<string> {
+    const { f, db } = await load()
+    const all = input.isDefault ? await listAddresses(uid) : []
+    const batch = f.writeBatch(db)
+    // Tek bir varsayılan adres olabilir
+    for (const a of all) if (a.isDefault && a.id !== id) batch.update(f.doc(db, 'addresses', a.id), { isDefault: false })
+    const ref = id ? f.doc(db, 'addresses', id) : f.doc(f.collection(db, 'addresses'))
+    batch.set(ref, { ...input, uid })
+    await batch.commit()
+    return ref.id
+  }
+  async function deleteAddress(id: string): Promise<void> {
+    const { f, db } = await load()
+    await f.deleteDoc(f.doc(db, 'addresses', id))
+  }
+
+  // ---- orders ----
+  async function listOrders(uid: string): Promise<Order[]> {
+    const { f, db } = await load()
+    const snap = await f.getDocs(f.query(f.collection(db, 'orders'), f.where('uid', '==', uid)))
+    return snap.docs.map((d) => withId<Order>(d.id, d.data())).sort(byDateDesc)
+  }
+  async function getOrder(id: string): Promise<Order | null> {
+    const { f, db } = await load()
+    const snap = await f.getDoc(f.doc(db, 'orders', id))
+    return snap.exists() ? withId<Order>(snap.id, snap.data()) : null
+  }
+  async function createOrder(order: Omit<Order, 'id'>): Promise<string> {
+    const { f, db } = await load()
+    const ref = await f.addDoc(f.collection(db, 'orders'), order)
+    return ref.id
+  }
+  async function cancelOrder(id: string): Promise<void> {
+    const { f, db } = await load()
+    await f.updateDoc(f.doc(db, 'orders', id), { status: 'iptal' })
+  }
+
+  // ---- reviews ----
+  async function listReviewsByProduct(productId: number): Promise<Review[]> {
+    const { f, db } = await load()
+    const snap = await f.getDocs(f.query(f.collection(db, 'reviews'), f.where('productId', '==', productId)))
+    return snap.docs.map((d) => withId<Review>(d.id, d.data())).sort(byDateDesc)
+  }
+  async function listReviewsByUser(uid: string): Promise<Review[]> {
+    const { f, db } = await load()
+    const snap = await f.getDocs(f.query(f.collection(db, 'reviews'), f.where('uid', '==', uid)))
+    return snap.docs.map((d) => withId<Review>(d.id, d.data())).sort(byDateDesc)
+  }
+  async function addReview(review: Omit<Review, 'id'>): Promise<string> {
+    const { f, db } = await load()
+    const ref = await f.addDoc(f.collection(db, 'reviews'), review)
+    return ref.id
+  }
+  async function deleteReview(id: string): Promise<void> {
+    const { f, db } = await load()
+    await f.deleteDoc(f.doc(db, 'reviews', id))
+  }
+
   return {
-    // ---- users ----
-    async getProfile(uid: string): Promise<UserProfile | null> {
-      const snap = await getDoc(doc(db(), 'users', uid))
-      return snap.exists() ? ({ uid, ...snap.data() } as UserProfile) : null
-    },
-    saveProfile: (profile: UserProfile) => setDoc(doc(db(), 'users', profile.uid), { ...profile, updatedAt: serverTimestamp() }, { merge: true }),
-
-    // ---- carts ----
-    async getCart(uid: string): Promise<CartItem[]> {
-      const snap = await getDoc(doc(db(), 'carts', uid))
-      return snap.exists() ? ((snap.data().items ?? []) as CartItem[]) : []
-    },
-    saveCart: (uid: string, items: CartItem[]) => setDoc(doc(db(), 'carts', uid), { uid, items, updatedAt: serverTimestamp() }),
-
-    // ---- favorites ----
-    async getFavorites(uid: string): Promise<number[]> {
-      const snap = await getDoc(doc(db(), 'favorites', uid))
-      return snap.exists() ? ((snap.data().productIds ?? []) as number[]) : []
-    },
-    saveFavorites: (uid: string, productIds: number[]) => setDoc(doc(db(), 'favorites', uid), { uid, productIds, updatedAt: serverTimestamp() }),
-
-    // ---- addresses ----
-    async listAddresses(uid: string): Promise<Address[]> {
-      const snap = await getDocs(query(collection(db(), 'addresses'), where('uid', '==', uid)))
-      return snap.docs.map((d) => withId<Address>(d.id, d.data())).sort((a, b) => Number(b.isDefault) - Number(a.isDefault))
-    },
-    async saveAddress(uid: string, input: AddressInput, id?: string): Promise<string> {
-      const all = input.isDefault ? await this.listAddresses(uid) : []
-      const batch = writeBatch(db())
-      // Tek bir varsayılan adres olabilir
-      for (const a of all) if (a.isDefault && a.id !== id) batch.update(doc(db(), 'addresses', a.id), { isDefault: false })
-      const ref = id ? doc(db(), 'addresses', id) : doc(collection(db(), 'addresses'))
-      batch.set(ref, { ...input, uid })
-      await batch.commit()
-      return ref.id
-    },
-    deleteAddress: (id: string) => deleteDoc(doc(db(), 'addresses', id)),
-
-    // ---- orders ----
-    async listOrders(uid: string): Promise<Order[]> {
-      const snap = await getDocs(query(collection(db(), 'orders'), where('uid', '==', uid)))
-      return snap.docs.map((d) => withId<Order>(d.id, d.data())).sort(byDateDesc)
-    },
-    async getOrder(id: string): Promise<Order | null> {
-      const snap = await getDoc(doc(db(), 'orders', id))
-      return snap.exists() ? withId<Order>(snap.id, snap.data()) : null
-    },
-    async createOrder(order: Omit<Order, 'id'>): Promise<string> {
-      const ref = await addDoc(collection(db(), 'orders'), order)
-      return ref.id
-    },
-    cancelOrder: (id: string) => updateDoc(doc(db(), 'orders', id), { status: 'iptal' }),
-
-    // ---- reviews ----
-    async listReviewsByProduct(productId: number): Promise<Review[]> {
-      const snap = await getDocs(query(collection(db(), 'reviews'), where('productId', '==', productId)))
-      return snap.docs.map((d) => withId<Review>(d.id, d.data())).sort(byDateDesc)
-    },
-    async listReviewsByUser(uid: string): Promise<Review[]> {
-      const snap = await getDocs(query(collection(db(), 'reviews'), where('uid', '==', uid)))
-      return snap.docs.map((d) => withId<Review>(d.id, d.data())).sort(byDateDesc)
-    },
-    async addReview(review: Omit<Review, 'id'>): Promise<string> {
-      const ref = await addDoc(collection(db(), 'reviews'), review)
-      return ref.id
-    },
-    deleteReview: (id: string) => deleteDoc(doc(db(), 'reviews', id)),
+    getProfile, saveProfile, getCart, saveCart, getFavorites, saveFavorites,
+    listAddresses, saveAddress, deleteAddress,
+    listOrders, getOrder, createOrder, cancelOrder,
+    listReviewsByProduct, listReviewsByUser, addReview, deleteReview,
   }
 }

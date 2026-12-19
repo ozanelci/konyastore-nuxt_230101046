@@ -1,11 +1,10 @@
-import { getApps, initializeApp } from 'firebase/app'
+import { getApps, initializeApp, type FirebaseApp } from 'firebase/app'
 import { getAuth, type Auth } from 'firebase/auth'
-import { getFirestore, type Firestore } from 'firebase/firestore'
 
 export interface FirebaseServices {
   configured: boolean
+  app: FirebaseApp | null
   auth: Auth | null
-  db: Firestore | null
 }
 
 /**
@@ -18,11 +17,11 @@ export default defineNuxtPlugin({
   setup() {
     const cfg = useRuntimeConfig().public.firebase
     const configured = Boolean(cfg.apiKey && cfg.projectId && cfg.appId)
-    const services: FirebaseServices = { configured, auth: null, db: null }
+    const services: FirebaseServices = { configured, app: null, auth: null }
     if (configured) {
-      const app = getApps()[0] ?? initializeApp({ ...cfg })
-      services.auth = getAuth(app)
-      services.db = getFirestore(app)
+      services.app = getApps()[0] ?? initializeApp({ ...cfg })
+      services.auth = getAuth(services.app)
+      // Firestore burada başlatılmaz: useFirestore() ilk kullanımda modülü dinamik yükler
     }
     return { provide: { firebase: services } }
   },
