@@ -108,32 +108,32 @@
    "value": 20,
    "prefix": "+",
    "suffix": "",
-   "image": "/img/magaza/stadyum-store.webp",
-   "imageAlt": "Stadyum Store mağaza içi"
+   "image": "/img/hakkimizda/istatistik-deneyim.webp",
+   "imageAlt": "Çimenlerin üzerinde krem rengi kapüşonlu sweatshirt"
   },
   {
    "label": "Mağaza ve Online Satış Ağı",
    "value": 3,
    "prefix": "",
    "suffix": "",
-   "image": "/img/magaza/kent-plaza-store.webp",
-   "imageAlt": "Kent Plaza Store vitrini"
+   "image": "/img/hakkimizda/istatistik-magaza.webp",
+   "imageAlt": "Fıskiyelerle sulanan stadyum çimi ve yeşil-beyaz tribünler"
   },
   {
    "label": "Çeşit Lisanslı Ürün",
    "value": 2000,
    "prefix": "+",
    "suffix": "",
-   "image": "/img/magaza/sport-shop.webp",
-   "imageAlt": "Sport Shop raf düzeni"
+   "image": "/img/hakkimizda/istatistik-urun.webp",
+   "imageAlt": "Soyunma odasında bank üzerinde siyah spor çanta"
   },
   {
    "label": "Taraftar Memnuniyeti",
    "value": 100,
    "prefix": "%",
    "suffix": "",
-   "image": "/img/hakkimizda/tribun.webp",
-   "imageAlt": "Tribünde taraftarlar"
+   "image": "/img/hakkimizda/istatistik-memnuniyet.webp",
+   "imageAlt": "Saha çizgisini çeken boya makinesi ve beyaz çizgi"
   }
  ]
 }
