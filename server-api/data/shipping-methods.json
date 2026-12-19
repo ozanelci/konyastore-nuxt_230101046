@@ -1,0 +1,26 @@
+[
+ {
+  "id": "kargo",
+  "name": "Standart Kargo",
+  "description": "1-3 iş günü içinde teslim",
+  "price": 150,
+  "freeOver": 2000,
+  "estimatedDays": "1-3 iş günü"
+ },
+ {
+  "id": "hizli-kargo",
+  "name": "Hızlı Kargo",
+  "description": "Ertesi iş günü teslim (büyükşehirler)",
+  "price": 250,
+  "freeOver": null,
+  "estimatedDays": "1 iş günü"
+ },
+ {
+  "id": "magaza",
+  "name": "Mağazadan Teslim Al",
+  "description": "Stadyum Store'dan ücretsiz teslim alın",
+  "price": 0,
+  "freeOver": null,
+  "estimatedDays": "Aynı gün"
+ }
+]

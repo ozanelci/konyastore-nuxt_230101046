@@ -1,0 +1,73 @@
+{
+ "gizlilik-politikasi": {
+  "title": "Gizlilik Politikası",
+  "blocks": [
+   "## Kişisel verilerin işlenmesi",
+   "Bu site bir üniversite dersi kapsamında hazırlanmış eğitim projesidir. Hesap oluştururken verdiğiniz ad, e-posta ve adres bilgileri yalnızca siparişlerinizi göstermek amacıyla Firebase üzerinde saklanır.",
+   "## Çerezler",
+   "Sepetiniz ve tercihleriniz tarayıcınızın yerel deposunda tutulur. Reklam veya takip amaçlı çerez kullanılmaz.",
+   "## Verilerin paylaşımı",
+   "Bilgileriniz üçüncü taraflarla paylaşılmaz. Ödeme adımı simülasyondur, kart bilgisi istenmez ve saklanmaz.",
+   "## İletişim",
+   "Verilerinizin silinmesini istiyorsanız Hesabım sayfasından hesabınızı kapatabilir veya iletişim sayfasından bize yazabilirsiniz."
+  ]
+ },
+ "iade-ve-degisim": {
+  "title": "İade ve Değişim Koşulları",
+  "blocks": [
+   "## İade süresi",
+   "Satın aldığınız ürünleri teslim tarihinden itibaren 14 gün içinde iade edebilirsiniz.",
+   "## İade şartları",
+   "Ürünün kullanılmamış, yıkanmamış ve etiketinin üzerinde olması gerekir. Kişiselleştirilmiş (isim/numara baskılı) ürünler ve iç giyim ürünleri iade edilemez.",
+   "## Değişim",
+   "Beden veya renk değişimini mağazalarımızdan ya da kargo ile yapabilirsiniz. Stokta bulunmayan ürünlerde ücret iadesi yapılır.",
+   "## Ücret iadesi",
+   "İade onaylandıktan sonra ücret, ödeme yaptığınız yönteme 3-7 iş günü içinde iade edilir."
+  ]
+ },
+ "kullanim-kosullari": {
+  "title": "Kullanım Koşulları",
+  "blocks": [
+   "## Genel",
+   "Bu siteyi kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız. Site, ticari amaç taşımayan bir eğitim projesidir.",
+   "## Hesap güvenliği",
+   "Hesabınızın şifresini korumak sizin sorumluluğunuzdadır. Şüpheli bir işlem fark ederseniz şifrenizi hemen değiştirin.",
+   "## Fiyatlar ve stok",
+   "Sitedeki ürünler, fiyatlar ve stok bilgileri örnek veridir; gerçek bir satış yapılmaz.",
+   "## Fikri haklar",
+   "Sitedeki görseller yer tutucu veya yapay zeka ile üretilmiş örneklerdir."
+  ]
+ },
+ "satis-sozlesmesi": {
+  "title": "Mesafeli Satış Sözleşmesi",
+  "blocks": [
+   "## Taraflar",
+   "Bu sözleşme, siteden sipariş veren alıcı ile satıcı arasında elektronik ortamda kurulur.",
+   "## Konu",
+   "Sözleşmenin konusu, alıcının siteden sipariş verdiği ürünlerin satışı ve teslimidir.",
+   "## Cayma hakkı",
+   "Alıcı, teslimden itibaren 14 gün içinde gerekçe göstermeden cayma hakkını kullanabilir.",
+   "Not: Bu metin eğitim amaçlı örnek bir sözleşmedir."
+  ]
+ },
+ "uyelik-sozlesmesi": {
+  "title": "Üyelik Sözleşmesi",
+  "blocks": [
+   "## Üyelik",
+   "Üye olmak için geçerli bir e-posta adresi ve en az 8 karakterli bir şifre gerekir.",
+   "## Üyenin yükümlülükleri",
+   "Üye, verdiği bilgilerin doğru olduğunu kabul eder ve hesabını başkalarıyla paylaşmaz.",
+   "## Sona erme",
+   "Üye dilediği zaman hesabını kapatabilir."
+  ]
+ },
+ "guvenli-alisveris": {
+  "title": "Güvenli Alışveriş",
+  "blocks": [
+   "## Güvenli bağlantı",
+   "Kimlik doğrulama işlemleri Firebase Authentication üzerinden şifreli bağlantıyla yapılır.",
+   "## Ödeme",
+   "Projede gerçek ödeme alınmaz; ödeme adımı tamamen simülasyondur."
+  ]
+ }
+}

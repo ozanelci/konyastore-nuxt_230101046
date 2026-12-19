@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hero-1",
+  "placement": "hero",
+  "image": "/img/banner/hero.webp",
+  "title": "KONYA STORE",
+  "subtitle": "Takımının ürünlerine tek adresten, hızlıca ulaş.",
+  "link": "/kategori/urunler"
+ },
+ {
+  "id": "strip-erkek",
+  "placement": "category-strip",
+  "image": "/img/banner/kategori-erkek.webp",
+  "title": "Erkek",
+  "subtitle": "",
+  "link": "/kategori/erkek"
+ },
+ {
+  "id": "strip-kadin",
+  "placement": "category-strip",
+  "image": "/img/banner/kategori-kadin.webp",
+  "title": "Kadın",
+  "subtitle": "",
+  "link": "/kategori/kadin"
+ },
+ {
+  "id": "strip-cocuk",
+  "placement": "category-strip",
+  "image": "/img/banner/kategori-cocuk.webp",
+  "title": "Çocuk & Bebek",
+  "subtitle": "",
+  "link": "/kategori/cocuk"
+ },
+ {
+  "id": "slide-1",
+  "placement": "slider",
+  "image": "/img/banner/slider-nevresim.webp",
+  "title": "Ev Tekstilinde Yeşil-Beyaz",
+  "subtitle": "Nevresim ve battaniyeler",
+  "link": "/kategori/ev-tekstili"
+ },
+ {
+  "id": "slide-2",
+  "placement": "slider",
+  "image": "/img/banner/slider-seremoni.webp",
+  "title": "Seremoni Ceketi",
+  "subtitle": "Sahaya çıkışın ceketi",
+  "link": "/kategori/ceket"
+ },
+ {
+  "id": "slide-3",
+  "placement": "slider",
+  "image": "/img/banner/slider-kis.webp",
+  "title": "Kış Koleksiyonu",
+  "subtitle": "Mont, yelek, polar",
+  "link": "/kampanya/kis-koleksiyonu"
+ },
+ {
+  "id": "popup-1",
+  "placement": "popup",
+  "image": "/img/banner/popup-1-alana-1-bedava.webp",
+  "title": "1 Alana 1 Bedava",
+  "subtitle": "Seçili tişörtlerde",
+  "link": "/kampanya/1-alana-1-bedava"
+ },
+ {
+  "id": "closing-1",
+  "placement": "closing",
+  "image": "/img/banner/kenetlenme.webp",
+  "title": "KENETLENME ZAMANI",
+  "subtitle": "TAKİP ET, DESTEK OL!",
+  "link": "/kategori/urunler"
+ }
+]

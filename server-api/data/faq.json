@@ -1,0 +1,53 @@
+[
+ {
+  "question": "Siparişim ne zaman elime ulaşır?",
+  "answer": [
+   "Siparişleriniz anlaşmalı kargo firmamızla gönderilir. Şehir merkezlerine teslimat genellikle 1-3 iş günü, ilçe ve beldelere 2-4 iş günü sürer.",
+   "Resmi tatiller ve olağanüstü durumlar bu sürelere dahil değildir."
+  ]
+ },
+ {
+  "question": "Kargo ücreti ne kadar?",
+  "answer": [
+   "2.000 TL ve üzeri alışverişlerde standart kargo ücretsizdir. Bu tutarın altındaki siparişlerde kargo ücreti 150 TL'dir."
+  ]
+ },
+ {
+  "question": "Yurt dışına gönderim yapıyor musunuz?",
+  "answer": [
+   "Yurt dışı siparişleri site üzerinden değil, müşteri hizmetlerimiz aracılığıyla alıyoruz. İletişim sayfasındaki e-posta adresine ürünleri ve teslimat adresini yazmanız yeterli."
+  ]
+ },
+ {
+  "question": "Ürünü nasıl iade edebilirim?",
+  "answer": [
+   "Hesabım > Siparişlerim sayfasından ilgili siparişi seçerek iade talebi oluşturabilirsiniz. Ürün, teslim tarihinden itibaren 14 gün içinde, kullanılmamış ve etiketi üzerinde olmalıdır."
+  ]
+ },
+ {
+  "question": "Formama isim ve numara yazdırabilir miyim?",
+  "answer": [
+   "Evet. Formanı Tasarla sayfasından isim ve numaranızı girerek kişiselleştirilmiş forma sipariş edebilirsiniz. Baskı ücreti sepette ayrıca gösterilir.",
+   "Kişiselleştirilmiş ürünlerde iade yapılamaz."
+  ]
+ },
+ {
+  "question": "Siparişlerimi birleştirebilir miyim?",
+  "answer": [
+   "Her sipariş kendi sipariş numarasıyla ayrı paketlenip gönderildiği için birleştirme yapılamamaktadır."
+  ]
+ },
+ {
+  "question": "Beden değişimi yapabilir miyim?",
+  "answer": [
+   "Beden değişimini mağazalarımızdan veya kargo ile yapabilirsiniz. Kargo ile değişimde gönderim ücreti alıcıya, yeni ürünün gönderimi ise firmamıza aittir."
+  ]
+ },
+ {
+  "question": "İndirim kuponumu nasıl kullanırım?",
+  "answer": [
+   "Sepet sayfasındaki Kupon kodu alanına kodunuzu yazıp Kuponu uygula butonuna basmanız yeterlidir. Bir siparişte en fazla bir kupon kullanılabilir.",
+   "Deneme için TARAFTAR10 ve OKUL15 kodlarını kullanabilirsiniz."
+  ]
+ }
+]

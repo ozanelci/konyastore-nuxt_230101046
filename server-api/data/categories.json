@@ -1,0 +1,279 @@
+{
+ "menu": [
+  {
+   "slug": "formalar",
+   "name": "Maç Grubu",
+   "icon": "/img/kategori/mac-grubu.webp",
+   "children": [
+    {
+     "slug": "yeni-sezon",
+     "name": "Yeni Sezon",
+     "icon": null,
+     "children": [
+      {
+       "slug": "yeni-sezon-forma",
+       "name": "Yeni Sezon Forma",
+       "icon": null
+      },
+      {
+       "slug": "isinma-tisort",
+       "name": "Isınma Tişörtleri",
+       "icon": null
+      },
+      {
+       "slug": "sort",
+       "name": "Şort",
+       "icon": null
+      }
+     ]
+    },
+    {
+     "slug": "eski-sezon",
+     "name": "Eski Sezon",
+     "icon": null,
+     "children": [
+      {
+       "slug": "eski-sezon",
+       "name": "Eski Sezon Ürünler",
+       "icon": null
+      }
+     ]
+    },
+    {
+     "slug": "antrenman-kamp-urunleri",
+     "name": "Antrenman/Kamp Ürünleri",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "erkek",
+   "name": "Erkek",
+   "icon": "/img/kategori/erkek.webp",
+   "children": [
+    {
+     "slug": "kaban-mont",
+     "name": "Kaban/Mont",
+     "icon": null
+    },
+    {
+     "slug": "kapri",
+     "name": "Kapri",
+     "icon": null
+    },
+    {
+     "slug": "yagmurluk",
+     "name": "Yağmurluk",
+     "icon": null
+    },
+    {
+     "slug": "yelek",
+     "name": "Yelek",
+     "icon": null
+    },
+    {
+     "slug": "sweatshirt",
+     "name": "Sweatshirt",
+     "icon": null
+    },
+    {
+     "slug": "0-yaka-tisort",
+     "name": "0 Yaka T-shirt",
+     "icon": null
+    },
+    {
+     "slug": "polo-yaka-tisort",
+     "name": "Polo Yaka T-shirt",
+     "icon": null
+    },
+    {
+     "slug": "ceket",
+     "name": "Ceket",
+     "icon": null
+    },
+    {
+     "slug": "esofman-alti",
+     "name": "Eşofman Altı",
+     "icon": null
+    },
+    {
+     "slug": "polar",
+     "name": "Polar",
+     "icon": null
+    },
+    {
+     "slug": "esofman-takimi",
+     "name": "Eşofman Takımı",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "kadin",
+   "name": "Kadın",
+   "icon": "/img/kategori/kadin.webp",
+   "children": [
+    {
+     "slug": "kadin-sweatshirt",
+     "name": "Sweatshirt",
+     "icon": null
+    },
+    {
+     "slug": "0-yaka-tisort",
+     "name": "0 Yaka T-shirt",
+     "icon": null
+    },
+    {
+     "slug": "polar-ceket",
+     "name": "Polar Ceket",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "cocuk",
+   "name": "Çocuk & Bebek",
+   "icon": "/img/kategori/cocuk.webp",
+   "children": [
+    {
+     "slug": "polo-yaka-tisort",
+     "name": "Polo Yaka T-shirt",
+     "icon": null
+    },
+    {
+     "slug": "0-yaka-tisort",
+     "name": "0 Yaka T-shirt",
+     "icon": null
+    },
+    {
+     "slug": "cocuk-sweatshirt",
+     "name": "Sweatshirt",
+     "icon": null
+    },
+    {
+     "slug": "yeni-dogan",
+     "name": "Yeni Doğan",
+     "icon": null
+    },
+    {
+     "slug": "cocuk-takim",
+     "name": "Çocuk Takım",
+     "icon": null
+    },
+    {
+     "slug": "esofman-takimi",
+     "name": "Eşofman Takımı",
+     "icon": null
+    },
+    {
+     "slug": "kaban-mont",
+     "name": "Kaban/Mont",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "evofis",
+   "name": "Ev & Ofis",
+   "icon": "/img/kategori/ev-ofis.webp",
+   "children": [
+    {
+     "slug": "semsiye",
+     "name": "Şemsiye",
+     "icon": null
+    },
+    {
+     "slug": "kalemlik",
+     "name": "Kalemlik",
+     "icon": null
+    },
+    {
+     "slug": "ofis",
+     "name": "Ofis",
+     "icon": null
+    },
+    {
+     "slug": "ev-tekstili",
+     "name": "Ev Tekstil",
+     "icon": null
+    },
+    {
+     "slug": "arac-aksesuar",
+     "name": "Araç Aksesuar",
+     "icon": null
+    },
+    {
+     "slug": "cakmak",
+     "name": "Çakmak",
+     "icon": null
+    },
+    {
+     "slug": "kupa",
+     "name": "Kupa",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "aksesuar",
+   "name": "Aksesuar",
+   "icon": "/img/kategori/aksesuar.webp",
+   "children": [
+    {
+     "slug": "atki-sal",
+     "name": "Atkı/Şal",
+     "icon": null
+    },
+    {
+     "slug": "cuzdan",
+     "name": "Cüzdan",
+     "icon": null
+    },
+    {
+     "slug": "anahtarlik",
+     "name": "Anahtarlık",
+     "icon": null
+    },
+    {
+     "slug": "diger",
+     "name": "Diğer",
+     "icon": null
+    },
+    {
+     "slug": "eldiven",
+     "name": "Eldiven",
+     "icon": null
+    },
+    {
+     "slug": "sapka-bere",
+     "name": "Şapka/Bere",
+     "icon": null
+    },
+    {
+     "slug": "oyuncak",
+     "name": "Oyuncak",
+     "icon": null
+    },
+    {
+     "slug": "canta",
+     "name": "Çanta",
+     "icon": null
+    },
+    {
+     "slug": "bayrak-flama",
+     "name": "Bayrak/Flama",
+     "icon": null
+    }
+   ]
+  },
+  {
+   "slug": "indirimli-urunler",
+   "name": "İndirimli Ürünler",
+   "icon": "/img/kategori/indirimli-urunler.webp",
+   "highlight": true
+  }
+ ],
+ "extraNames": {
+  "urunler": "Tüm Ürünler"
+ }
+}
