@@ -7,6 +7,6 @@ const props = withDefaults(defineProps<{ before?: string; accent: string; after?
 
 <template>
   <component :is="props.tag" class="accent-title" :class="props.extraClass">
-    {{ props.before }} <span class="accent">{{ props.accent }}</span><template v-if="props.after"> {{ props.after }}</template>
+    {{ props.before }} <span class="accent">{{ props.accent }}</span><template v-if="props.after">{{ " " + props.after }}</template>
   </component>
 </template>
