@@ -83,9 +83,12 @@ export const infoPages: InfoPage[] = Object.entries(rawPages).map(([slug, p]) =>
   slug, title: p.title, blocks: p.blocks, updatedAt: '2026-12-19',
 }))
 
-export const jerseyTemplates: JerseyTemplate[] = load<JerseyTemplate[]>('jersey-templates.json').map((t) => ({
-  ...t, image: resolveImage(t.image, placeholder('forma')), back: resolveImage(t.back, placeholder('forma')),
-}))
+// Forma şablonlarının görseli yoksa gösterilecek renkli yer tutucu (şablon id → forma rengi)
+const TEMPLATE_COLORS: Record<number, string> = { 9001: 'yesil', 9002: 'beyaz', 9003: 'yesil' }
+export const jerseyTemplates: JerseyTemplate[] = load<JerseyTemplate[]>('jersey-templates.json').map((t) => {
+  const fallback = productPlaceholder('forma', TEMPLATE_COLORS[t.id])
+  return { ...t, image: resolveImage(t.image, fallback), back: resolveImage(t.back, fallback) }
+})
 
 const rawAbout = load<AboutContent>('about.json')
 export const about: AboutContent = {

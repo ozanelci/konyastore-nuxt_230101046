@@ -1,5 +1,5 @@
 [
-  { "id": 9001, "name": "İç Saha Forması", "image": "/img/urunler/ic-saha-mac-formasi.webp", "back": "/img/forma/ic-saha-arka.webp", "basePrice": 2750, "printFee": 200 },
-  { "id": 9002, "name": "Deplasman Forması", "image": "/img/urunler/deplasman-mac-formasi.webp", "back": "/img/forma/deplasman-arka.webp", "basePrice": 2750, "printFee": 200 },
-  { "id": 9003, "name": "Üçüncü Forma", "image": "/img/urunler/ucuncu-forma.webp", "back": "/img/forma/ucuncu-forma-arka.webp", "basePrice": 2500, "printFee": 200 }
+  { "id": 9001, "name": "İç Saha Forması", "image": "/img/forma/ic-saha-on.webp", "back": "/img/forma/ic-saha-arka.webp", "basePrice": 2750, "printFee": 200 },
+  { "id": 9002, "name": "Deplasman Forması", "image": "/img/forma/deplasman-on.webp", "back": "/img/forma/deplasman-arka.webp", "basePrice": 2750, "printFee": 200 },
+  { "id": 9003, "name": "Üçüncü Forma", "image": "/img/forma/ucuncu-forma-on.webp", "back": "/img/forma/ucuncu-forma-arka.webp", "basePrice": 2500, "printFee": 200 }
 ]
