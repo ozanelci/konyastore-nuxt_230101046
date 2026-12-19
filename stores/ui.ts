@@ -12,6 +12,8 @@ export const useUiStore = defineStore('ui', () => {
   const quickViewSlug = ref<string | null>(null)
   const editingAddress = ref<Address | null>(null)
   const toasts = ref<Toast[]>([])
+  /** Adres kaydedilince artar; adres listeleri bunu izleyip yeniden yüklenir */
+  const addressesVersion = ref(0)
   let toastId = 0
 
   const anyOverlayOpen = computed(() => miniCartOpen.value || mobileMenuOpen.value || filterDrawerOpen.value || activeModal.value !== null)
@@ -39,7 +41,7 @@ export const useUiStore = defineStore('ui', () => {
   function dismissToast(id: number) { toasts.value = toasts.value.filter((t) => t.id !== id) }
 
   return {
-    miniCartOpen, mobileMenuOpen, searchOpen, filterDrawerOpen, announcementOpen, activeModal, quickViewSlug, editingAddress, toasts,
+    miniCartOpen, mobileMenuOpen, searchOpen, filterDrawerOpen, announcementOpen, activeModal, quickViewSlug, editingAddress, toasts, addressesVersion,
     anyOverlayOpen, closeAll, openMiniCart, toggleMobileMenu, openSearch, openModal, openQuickView, openAddressModal, closeModal,
     pushToast, dismissToast,
   }

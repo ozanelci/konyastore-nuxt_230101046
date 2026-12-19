@@ -2,7 +2,6 @@
 import type { AddressInput } from '~/types'
 
 // Adres ekle / düzenle penceresi: Firestore addresses koleksiyonuna kaydeder
-const emit = defineEmits<{ saved: [] }>()
 const ui = useUiStore()
 const auth = useAuthStore()
 const toast = useToast()
@@ -21,7 +20,7 @@ async function save(address: AddressInput) {
     await useFirestore().saveAddress(auth.user.uid, address, ui.editingAddress?.id)
     toast.success(ui.editingAddress ? 'Adres güncellendi.' : 'Adres eklendi.')
     ui.closeModal()
-    emit('saved')
+    ui.addressesVersion++
   } catch (e) {
     toast.error(firebaseMessage(e))
   } finally {
