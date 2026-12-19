@@ -13,7 +13,7 @@
     "preview": "nuxt preview",
     "preview:all": "concurrently -k -n api,web -c green,blue \"npm:api\" \"nuxt preview\"",
     "typecheck": "nuxt typecheck",
-    "data": "tsx scripts/generate-data.ts",
+    "data": "tsx scripts/generate-data.ts && tsx scripts/generate-placeholders.ts",
     "seed": "node --env-file=.env --import tsx scripts/seed-firebase.ts",
     "emulators": "npx --yes firebase-tools@14 emulators:start --project demo-konyastore",
     "postinstall": "nuxt prepare"
