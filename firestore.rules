@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Konya Store — Cloud Firestore güvenlik kuralları
+// İlke: kullanıcı yalnızca kendi verisini okur/yazar. Yorumlar herkese açık okunur, yalnızca sahibi yazar/siler.
+// Yayınlamak için: Firebase konsolu → Firestore → Kurallar sekmesine yapıştırın veya `firebase deploy --only firestore:rules`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // Yeni yazılan belgede uid alanı oturumdaki kullanıcıya eşit olmalı (başkası adına kayıt açılamaz)
+    function createsOwn() { return signedIn() && request.resource.data.uid == request.auth.uid; }
+    function ownsExisting() { return signedIn() && resource.data.uid == request.auth.uid; }
+
+    // users/{uid}: profil (ad, soyad, telefon, e-posta)
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // carts/{uid} ve favorites/{uid}: kullanıcı başına tek belge
+    match /carts/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+    match /favorites/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // addresses/{id}: uid alanıyla sahibine bağlı adresler
+    match /addresses/{id} {
+      allow read, delete: if ownsExisting();
+      allow create: if createsOwn();
+      allow update: if ownsExisting() && request.resource.data.uid == resource.data.uid;
+    }
+
+    // orders/{id}: sipariş oluşturulur ve okunur; yalnızca "hazırlanıyor" durumundaki sipariş iptal edilebilir, silinemez
+    match /orders/{id} {
+      allow read: if ownsExisting();
+      allow create: if createsOwn() && request.resource.data.status == 'hazirlaniyor';
+      allow update: if ownsExisting()
+        && resource.data.status == 'hazirlaniyor'
+        && request.resource.data.status == 'iptal'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
+    }
+
+    // reviews/{id}: herkes okur; giriş yapan kullanıcı kendi adına 1-5 puanlı, 10-1000 karakterlik yorum yazar
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if createsOwn()
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 10 && request.resource.data.text.size() <= 1000;
+      allow delete: if ownsExisting();
+      allow update: if false;
+    }
+
+    // Tanımlanmayan tüm koleksiyonlar kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
