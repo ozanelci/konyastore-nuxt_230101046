@@ -36,4 +36,13 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   fail(res, 500, 'Sunucu hatası')
 })
 
-app.listen(PORT, () => console.log(`[api] KonyaStore API http://localhost:${PORT}/api adresinde çalışıyor`))
+const server = app.listen(PORT, (err?: Error) => {
+  if (err) return // hata aşağıdaki 'error' dinleyicisinde açıklanır
+  console.log(`[api] KonyaStore API http://localhost:${PORT}/api adresinde çalışıyor`)
+})
+server.on('error', (err: NodeJS.ErrnoException) => {
+  console.error(err.code === 'EADDRINUSE'
+    ? `[api] ${PORT} portu kullanımda: API zaten çalışıyor olabilir (ya da API_PORT ile başka bir port seçin).`
+    : `[api] sunucu başlatılamadı: ${err.message}`)
+  process.exit(1)
+})
