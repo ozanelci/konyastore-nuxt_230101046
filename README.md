@@ -20,8 +20,8 @@ Nuxt 3 · Vue 3 · TypeScript · Pinia · SSR/SSG · Firebase · Express · Atom
 
 **Etik kurallar (Bölüm 3):** Hedef sitenin logosu, ürün fotoğrafları ve metinleri kopyalanmadı.
 Logo yazı logosu olarak çizildi, ürünler/markalar/kampanyalar `scripts/generate-data.ts` ile kurgusal üretildi,
-metinler yeniden yazıldı. Görseller yapay zekayla üretilecek; üretilene kadar ürün türü ve rengine uygun
-SVG yer tutucular gösterilir. Hedef sitenin API'lerine hiç istek atılmadı (scraping yok).
+metinler yeniden yazıldı. Fotoğraflar yapay zekayla üretilecek (136 görselin listesi ve prompt'ları `GORSEL-LISTESI.md`);
+üretilene kadar ürün türü ve rengine uygun SVG yer tutucular gösterilir. Kategori ikonları ve arma projeye özgü SVG çizimlerdir. Hedef sitenin API'lerine hiç istek atılmadı (scraping yok).
 
 ## 2. Kurulum ve çalıştırma
 
@@ -80,9 +80,11 @@ npm run seed           # test kullanıcısı ve örnek veriler
 | `npm run build` | Üretim derlemesi. API çalışmıyorsa geçici başlatır (SSG sayfaları build sırasında API'den veri alır). |
 | `npm run generate` | Statik çıktı (`.output/public`): SSG sayfaları HTML olarak üretilir. |
 | `npm run preview:all` | API + derlenmiş site (`npm run build` sonrası). |
-| `npm run test` | Vitest birim testleri (28 test: yardımcılar + Express API). |
+| `npm run test` | Vitest birim testleri (32 test: yardımcılar, Express API, görsel listesi). |
 | `npm run typecheck` | `vue-tsc` ile tip denetimi (strict). |
 | `npm run data` | Örnek katalog verisini ve renkli yer tutucuları yeniden üretir. |
+| `npm run gorsel-listesi` | `GORSEL-LISTESI.md` dosyasını (her görsel için dosya adı + GPT/Gemini prompt'u) yeniden üretir. |
+| `npm run gorseller` | `gorseller-ham/` klasörüne atılan yapay zeka görsellerini doğru klasöre, doğru boyutta `.webp` olarak yerleştirir; eksikleri listeler. |
 | `npm run seed` | Firebase'e test kullanıcısı ve örnek veriler yazar. |
 
 ## 3. Klasör yapısı
@@ -191,7 +193,8 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
 
 ## 7. Testler ve doğrulama
 
-- `npm run test` — 28 Vitest testi (biçimlendirme, form kuralları, kargo ücreti, Express API: filtre, sıralama, sayfalama, 400/404).
+- `npm run test` — 32 Vitest testi (biçimlendirme, form kuralları, kargo ücreti, Express API: filtre, sıralama, sayfalama, 400/404;
+  görsel listesi: her ürünün ve verideki her fotoğraf yolunun prompt'u var, dosya adları benzersiz).
 - `npm run typecheck` — strict TypeScript, 0 hata; kodda açık `any` yok.
 - `npm run build` ve `npm run generate` hatasız; production modunda SSR sayfalarında hidrasyon uyarısı ve konsol hatası yok.
 - Lighthouse (mobil, production): performans 80-85, erişilebilirlik 91-100, en iyi uygulamalar 96-100, SEO 100.
@@ -199,8 +202,9 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
 
 ## 8. Bilinen eksikler
 
-- **Görseller:** Ürün, banner, kategori, mağaza ve Hakkımızda görselleri henüz yer tutucu. Yapay zekayla üretilen görseller
-  `public/img/...` altına doğru adla konduğunda API yeniden başlatılınca kendiliğinden görünür (bkz. `GORSEL-LISTESI.md`).
+- **Görseller:** Ürün, banner, kampanya, mağaza ve Hakkımızda fotoğrafları henüz yer tutucu (136 zorunlu görsel). Prompt'lar
+  `GORSEL-LISTESI.md`'de; üretilen dosyalar `gorseller-ham/` klasörüne atılıp `npm run gorseller` çalıştırılınca
+  API yeniden başlatıldığında kendiliğinden görünür.
 - **Misafir ödeme yok:** Siparişler Firestore'da kullanıcıya bağlı tutulduğu için ödeme adımları giriş ister (hedef sitede misafir ödeme var).
 - **Google ile giriş** (isteğe bağlı madde) eklenmedi; yalnızca e-posta/şifre.
 - Ödeme, kargo takibi, parola sıfırlama e-postası dışındaki e-postalar, iletişim / insan kaynakları formlarının gönderimi simülasyondur.

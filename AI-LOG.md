@@ -118,3 +118,14 @@ Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / 
 - **Çıktı:** 28 test; API testi için Express uygulaması `app.ts`'e ayrıldı, testte rastgele portta açılıyor.
 - **Değerlendirme:** Ajanın ilk yazdığı bir arama testi `|| true` ile her zaman geçiyordu (anlamsız test) — gözden geçirmede yakalandı,
   büyük/küçük harf ve "İ" harfiyle gerçek karşılaştırma yapan teste çevrildi.
+
+### 17. Görsel listesi ve yapay zekâ prompt'ları
+- **İstem:** "Görselleri yarısını GPT yarısını Gemini ile üreteceğim. Kafana göre ekleme, eski projedeki fotoğraflar gibi olsun, gereksinimlere uygun olsun."
+- **Çıktı:** `scripts/gorseller/liste.ts` (tek kaynak) → `GORSEL-LISTESI.md` (136 zorunlu + 6 isteğe bağlı görsel, GPT 68 / Gemini 68),
+  sabit stil satırları, renk varyantları için "aynı sohbette düzenle" kısa yolu; `npm run gorseller` ile ham dosyaların
+  sharp ile kırpılıp `.webp` yapılması.
+- **Değerlendirme:** Ajan önce eski fotoğraflara bakmadan genel prompt'lar yazmaya başlamıştı; eski projedeki ürün, banner,
+  mağaza ve Hakkımızda fotoğrafları tek tek incelendikten sonra prompt'lar o kompozisyonlara göre yeniden yazıldı. İnceleme
+  sırasında iki fark yakalandı: eski projede kategori kutuları fotoğraf değil yeşil çizgi ikondu (SVG olarak çizildi, 7 görsel
+  üretmeye gerek kalmadı) ve "Formanı Kişiselleştir" görselleri siyah fonda ayrı ön/arka çekimlerdi (veri buna göre düzeltildi).
+  Gerçek arma, marka logosu ve yazı her prompt'ta açıkça yasaklandı (PDF Bölüm 9); bunu bir test denetliyor.
