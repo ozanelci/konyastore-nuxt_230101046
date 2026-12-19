@@ -16,8 +16,9 @@ async function load() {
     if (!o || o.uid !== auth.user?.uid) { status.value = 'not-found'; return }
     order.value = o
     status.value = 'success'
-  } catch {
-    status.value = 'error'
+  } catch (e) {
+    // Başkasının siparişi: Firestore kuralı okumayı reddeder → "bulunamadı" gösterilir
+    status.value = (e as { code?: string }).code === 'permission-denied' ? 'not-found' : 'error'
   }
 }
 onMounted(load)
