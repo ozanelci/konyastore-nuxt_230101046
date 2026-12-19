@@ -133,6 +133,7 @@ export interface StoreLocation {
   image: string
   address: string
   phone: string
+  email: string
   hours: string
   mapQuery: string
 }
@@ -174,6 +175,7 @@ export interface AboutContent {
   blocks: Array<{ lines: Array<[string, boolean]>; text: string; image: string | null; imageAlt: string }>
   story: string[]
   values: Array<{ title: string; text: string }>
-  banner: { title: string; subtitle: string; quality: string; text: string }
+  /** quality: [metin, vurgulu mu] parçaları (vurgulu kısım dış hatlı yeşil yazılır) */
+  banner: { title: string; subtitle: string; quality: Array<[string, boolean]>; text: string }
   stats: Array<{ label: string; value: number; prefix: string; suffix: string; image: string; imageAlt: string }>
 }

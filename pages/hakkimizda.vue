@@ -5,6 +5,8 @@ import type { AboutContent } from '~/types'
 // "+2000 lisanslı ürün" bandı · 4×2 dama düzeninde istatistik/görsel ızgarası
 const api = useApi()
 const { data: about, status, error, refresh } = await useAsyncData('about', () => api.getData<AboutContent>('/about'))
+// Sayfa sonundaki Instagram şeridi (eski projedeki gibi); yüklenemezse şerit gösterilmez
+const { data: instagram } = await useAsyncData('instagram', () => api.getData<string[]>('/instagram'), { default: () => [] })
 
 type Cell = { kind: 'stat' | 'img'; stat: AboutContent['stats'][number] }
 const cells = computed<Cell[]>(() => {
@@ -12,7 +14,7 @@ const cells = computed<Cell[]>(() => {
   const order: Array<[Cell['kind'], number]> = [['stat', 0], ['img', 0], ['stat', 1], ['img', 1], ['img', 2], ['stat', 2], ['img', 3], ['stat', 3]]
   return order.filter(([, i]) => s[i]).map(([kind, i]) => ({ kind, stat: s[i]! }))
 })
-const valueIcons = ['refresh', 'shield', 'heart'] as const
+const valueIcons = ['leaf', 'gem', 'award'] as const
 
 usePageSeo({
   title: 'Hakkımızda',
@@ -50,12 +52,15 @@ usePageSeo({
               <p>{{ v.text }}</p>
             </div>
           </section>
+          <div class="about__divider" aria-hidden="true">
+            <span /><AppIcon name="goal" :size="26" :stroke-width="1.2" /><AppIcon name="volleyball" :size="26" :stroke-width="1.2" /><AppIcon name="dribbble" :size="26" :stroke-width="1.2" /><span />
+          </div>
         </div>
         <hr class="sep about__sep">
         <section class="container about__banner">
           <h2 class="accent">{{ about.banner.title }}</h2>
           <h2>{{ about.banner.subtitle }}</h2>
-          <h3>{{ about.banner.quality }}</h3>
+          <h3><template v-for="([t, o], i) in about.banner.quality" :key="i"><span v-if="o" class="accent">{{ t }}</span><template v-else>{{ t }}</template>{{ ' ' }}</template></h3>
           <p>{{ about.banner.text }}</p>
         </section>
         <section class="container about__stats">
@@ -66,6 +71,7 @@ usePageSeo({
             <AppImage v-else :src="c.stat.image" :alt="c.stat.imageAlt" ratio="445 / 322" />
           </template>
         </section>
+        <InstagramStrip v-if="instagram.length" :images="instagram" />
       </template>
     </DataState>
   </div>
