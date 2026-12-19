@@ -1,0 +1,115 @@
+/* Değerler referans sitenin ölçümlerinden (reference-screenshots/metrics-ref.json) ve tema değişkenlerinden (--loobek-*) alınmıştır. */
+/* Referans breakpoint'leri (tema style.css + Elementor):
+   ≥1561 geniş masaüstü · 1201–1560 masaüstü · 992–1200 tablet yatay · 768–991 tablet · ≤767 mobil · ≤374 dar mobil */
+:root {
+  --primary: #13875a;          /* --loobek-primary-color rgba(19,135,90) */
+  --sale: #e30a17;             /* menüdeki "İndirimli Ürünler" */
+  --footer-bg: #0f6f4a;
+  --text: #000;
+  --text-light: #808080;       /* --loobek-text-light-color */
+  --border: #e5e5e5;           /* --loobek-breadcrumb-border-color */
+  --bg-soft: #f5f5f5;          /* --loobek-nav-hover-bg */
+  --input-bg: #f0f0f0;         /* arama kutusu */
+  --filter-bg: #efefef;
+  --danger: #e30a17;
+
+  --font-body: 'Poppins', sans-serif;               /* body: Poppins 14px / 24px */
+  --font-heading: 'Plus Jakarta Sans', sans-serif;  /* --loobek-main-font: menü, başlıklar, butonlar */
+  --font-title: 'Oswald', sans-serif;               /* ürün başlığı */
+
+  --container: 1920px;
+  --gutter: 50px;   /* ölçüm: 1280–1440–1024 → 50px */
+}
+@media (min-width: 1561px) { :root { --gutter: 70px; } }   /* ölçüm: 1920 → 70px */
+@media (max-width: 991px) { :root { --gutter: 20px; } }    /* ölçüm: 768 → 20px */
+@media (max-width: 767px) { :root { --gutter: 10px; } }    /* ölçüm: 430–320 → 10px */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 24px; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--primary); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; }
+p { margin: 0 0 16px; }
+table { border-collapse: collapse; width: 100%; }
+input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+code { font-size: 12px; background: var(--bg-soft); padding: 1px 4px; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.narrow { max-width: 900px; }
+.center { text-align: center; margin-top: 30px; }
+.muted { color: var(--text-light); }
+.small { font-size: 12px; line-height: 18px; }
+.req { color: var(--danger); }
+.skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skip-link:focus { position: fixed; top: 8px; left: 8px; z-index: 999; background: #000; color: #fff; padding: 8px 14px; }
+.link-underline { text-decoration: underline; text-underline-offset: 3px; }
+.link-primary { color: var(--primary); text-decoration: underline; }
+/* Görünürlük yardımcıları: mobil ≤767, tablet ≤1200 (referans header/filtre geçişleri) */
+.show-mobile, .show-tablet, .only-tablet { display: none !important; }
+@media (max-width: 1200px) { .hide-tablet { display: none !important; } .show-tablet { display: flex !important; } }
+@media (min-width: 768px) and (max-width: 1200px) { .only-tablet { display: inline-flex !important; } }
+@media (max-width: 767px) { .hide-mobile { display: none !important; } .show-mobile { display: flex !important; } }
+hr.sep { border: 0; border-top: 1px solid var(--border); margin: 60px 0; }
+hr.sep--bottom { margin: 100px 0; }
+@media (max-width: 1200px) { hr.sep--bottom { margin: 60px 0; } } /* ölçüm 1024: son satırdan footer'a ~121px */
+
+/* Görsel yuvası: dosya yoksa gri kutu + dosya adı */
+.img-slot {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 40px;
+  background: repeating-linear-gradient(45deg, #ececec 0 10px, #e4e4e4 10px 20px); color: #777;
+  font: 500 10px/1.3 var(--font-heading); text-align: center; padding: 6px; overflow: hidden; word-break: break-all;
+}
+
+/* Butonlar (referans: siyah zemin, beyaz yazı; hover yeşil) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 7px 40px;
+  background: #000; color: #fff; border: 1px solid #000; font: 500 16px/30px var(--font-heading); transition: background .3s, border-color .3s, color .3s;
+}
+.btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn:disabled { opacity: .5; }
+.btn--block { width: 100%; }
+.btn--outline { background: #fff; color: #000; }
+.btn--outline:hover { background: #000; border-color: #000; color: #fff; }
+.btn--small { min-height: 34px; padding: 0 22px; font-size: 13px; line-height: 32px; }
+.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.icon-btn:hover { color: var(--primary); }
+
+/* Formlar (referans: 1px siyah kenarlı, 46px yükseklik) */
+.field { margin-bottom: 20px; flex: 1; min-width: 0; }
+.field__label { display: block; font-size: 14px; line-height: 20px; margin-bottom: 10px; }
+.field input:not([type='checkbox']):not([type='radio']), .field select, .field textarea, .coupon input {
+  width: 100%; height: 46px; padding: 7px 20px; border: 1px solid #000; background: #fff; border-radius: 0; font-size: 14px;
+}
+.field textarea { height: auto; min-height: 140px; resize: vertical; }
+.field select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center; padding-right: 36px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+.field input:disabled { background: var(--bg-soft); color: var(--text-light); border-color: var(--border); }
+.field .is-invalid, .field.has-error input:not([type='checkbox']) { border-color: var(--danger); }
+.field__error { display: block; color: var(--danger); font-size: 12px; line-height: 18px; margin-top: 6px; }
+.field__hint { display: block; color: var(--text-light); font-size: 12px; margin-top: 6px; }
+.field--inline { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.field--inline .field__label { margin: 0; }
+.field--inline .field__error { flex-basis: 100%; margin: 0; }
+.form-row { display: flex; gap: 20px; }
+@media (max-width: 575px) { .form-row { flex-direction: column; gap: 0; } }
+.check { display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.check input { margin-top: 5px; width: 14px; height: 14px; flex: none; accent-color: #000; }
+.check.is-disabled { opacity: .5; cursor: not-allowed; }
+.input-with-btn { position: relative; }
+.input-with-btn input { padding-right: 46px !important; }
+.input-with-btn button { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+.static-value { margin: 0; }
+.narrow-form { max-width: 450px; }
+
+.notice { padding: 14px 20px; background: var(--bg-soft); margin-bottom: 20px; font-size: 13px; }
+.notice--error { background: #fdecee; color: #a00014; }
+.notice--success { background: #e7f3ed; color: #0b5e3e; }
+.notice.big { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 20px; }
+.woocommerce-info { padding: 16px 20px; background: var(--bg-soft); margin: 0 0 30px; }
+.demo-banner { margin-bottom: 16px; padding: 10px 16px; border: 1px dashed #c9a400; background: #fffbea; font-size: 13px; }
