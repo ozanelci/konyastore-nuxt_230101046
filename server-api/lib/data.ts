@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type {
-  Banner, Brand, Campaign, Category, FaqItem, InfoPage, MenuItem, Product, ProductSummary, ShippingMethod, StoreLocation,
+  AboutContent, Banner, Brand, Campaign, Category, FaqItem, InfoPage, MenuItem, Product, ProductSummary, JerseyTemplate, ShippingMethod, StoreLocation,
 } from '../../types'
 import { placeholder, resolveImage } from './images'
 
@@ -83,3 +83,14 @@ const rawPages = load<Record<string, { title: string; blocks: string[] }>>('page
 export const infoPages: InfoPage[] = Object.entries(rawPages).map(([slug, p]) => ({
   slug, title: p.title, blocks: p.blocks, updatedAt: '2026-12-19',
 }))
+
+export const jerseyTemplates: JerseyTemplate[] = load<JerseyTemplate[]>('jersey-templates.json').map((t) => ({
+  ...t, image: resolveImage(t.image, placeholder('forma')), back: resolveImage(t.back, placeholder('forma')),
+}))
+
+const rawAbout = load<AboutContent>('about.json')
+export const about: AboutContent = {
+  ...rawAbout,
+  blocks: rawAbout.blocks.map((b) => ({ ...b, image: b.image ? resolveImage(b.image, placeholder('magaza')) : null })),
+  stats: rawAbout.stats.map((s) => ({ ...s, image: resolveImage(s.image, placeholder('magaza')) })),
+}

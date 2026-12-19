@@ -1,6 +1,8 @@
 /** Mağaza kimliği ve iş kuralları — iletişim bilgileri eğitim amaçlı yer tutucudur */
 export const SITE = {
   name: 'Konya Store',
+  /** Logo dosyası yolu. Boşken sitenin adı yazı logosu olarak gösterilir (hedef sitenin logosu kullanılmaz). */
+  logo: '',
   heroTop: 'KONYA',
   heroBottom: 'STORE',
   announcement: '2.000 TL üzeri alışverişinizde ücretsiz kargo imkânı!',
@@ -33,10 +35,10 @@ export const SITE = {
 } as const
 
 /** Kişiselleştirilebilir formalar (Formanı Tasarla sayfası) */
-export const JERSEY_TEMPLATES = [
-  { id: 9001, name: 'İç Saha Forması', image: '/img/urunler/ic-saha-mac-formasi.webp', basePrice: 2750, printFee: 200 },
-  { id: 9002, name: 'Deplasman Forması', image: '/img/urunler/deplasman-mac-formasi.webp', basePrice: 2750, printFee: 200 },
-  { id: 9003, name: 'Üçüncü Forma', image: '/img/urunler/ucuncu-forma.webp', basePrice: 2500, printFee: 200 },
+/** Forma tasarla beden seçenekleri (bebek, çocuk ve yetişkin) */
+export const JERSEY_SIZES = [
+  '3-6 AYLIK', '6-9 AYLIK', '9-12 AYLIK', '12-18 AYLIK', '18-24 AYLIK', '104', '116', '128', '140', '152', '164',
+  'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL',
 ] as const
 
 export const SIZE_CHART = {

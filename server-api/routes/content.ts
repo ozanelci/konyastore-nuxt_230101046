@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { faq, infoPages, shippingMethods, stores } from '../lib/data'
+import { about, faq, infoPages, shippingMethods, stores } from '../lib/data'
 import { fail, ok } from '../lib/respond'
 
 export const contentRouter = Router()
@@ -22,3 +22,6 @@ contentRouter.get('/stores', (_req, res) => ok(res, stores))
 
 /** GET /api/shipping-methods — ödeme adımındaki kargo seçenekleri */
 contentRouter.get('/shipping-methods', (_req, res) => ok(res, shippingMethods))
+
+/** GET /api/about — Hakkımızda sayfası içeriği (metinler + görseller) */
+contentRouter.get('/about', (_req, res) => ok(res, about))

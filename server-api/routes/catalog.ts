@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import type { HomeTabs, SearchSuggestion } from '../../types'
-import { banners, brands, campaigns, categoryIndex, categoryTree, menu, products, toSummary } from '../lib/data'
+import { banners, brands, campaigns, categoryIndex, categoryTree, jerseyTemplates, menu, products, toSummary } from '../lib/data'
 import { fail, normalize, ok } from '../lib/respond'
 
 export const catalogRouter = Router()
@@ -83,3 +83,6 @@ catalogRouter.get('/sizes', (_req, res) => {
   for (const p of products) for (const s of p.sizes) if (!seen.has(s.value)) seen.set(s.value, s.label)
   ok(res, [...seen].map(([value, label]) => ({ value, label })))
 })
+
+/** GET /api/jersey-templates — "Formanı Kişiselleştir" sayfasındaki forma şablonları */
+catalogRouter.get('/jersey-templates', (_req, res) => ok(res, jerseyTemplates))

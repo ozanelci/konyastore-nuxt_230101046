@@ -157,3 +157,23 @@ export interface ShippingMethod {
   freeOver: number | null
   estimatedDays: string
 }
+
+/** Forma tasarla sayfasındaki forma şablonu (ön görsel + isim/numara basılacak arka görsel) */
+export interface JerseyTemplate {
+  id: number
+  name: string
+  image: string
+  back: string
+  basePrice: number
+  printFee: number
+}
+
+/** Hakkımızda sayfası içeriği. lines: [metin, vurgulu mu] — başlıklar satır satır, dolu/dış hatlı yazılır */
+export interface AboutContent {
+  hero: { lines: Array<[string, boolean]>; text: string }
+  blocks: Array<{ lines: Array<[string, boolean]>; text: string; image: string | null; imageAlt: string }>
+  story: string[]
+  values: Array<{ title: string; text: string }>
+  banner: { title: string; subtitle: string; quality: string; text: string }
+  stats: Array<{ label: string; value: number; prefix: string; suffix: string; image: string; imageAlt: string }>
+}

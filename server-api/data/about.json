@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "lines": [["YEŞİL-BEYAZ", false], ["SEVDAYLA DOĞDU,", true], ["TRİBÜNLE", false], ["BÜYÜDÜ", true]],
+    "text": "Konya Store, taraftarın tribünde taşıdığı heyecanı günlük hayata da taşıyabilmesi için kuruldu."
+  },
+  "blocks": [
+    {
+      "lines": [["TRİBÜNDEN İLHAM", true], ["ALIYOR,", false], ["ÖZENLE", true], ["ÜRETİYORUZ", false]],
+      "text": "Koleksiyonlarımızı hazırlarken maç günlerinin renginden, tezahüratların ritminden ve kulüp tarihinin önemli anlarından yola çıkıyoruz. Her tasarım, taraftarımızın gururla giyebileceği bir parça olsun diye defalarca gözden geçiriliyor.",
+      "image": "/img/hakkimizda/tribun.webp",
+      "imageAlt": "Tribünde yeşil-beyaz atkılarla taraftarlar"
+    },
+    {
+      "lines": [["UZUN ÖMÜRLÜ", false], ["ÜRÜNLER İÇİN", true], ["DOĞRU KUMAŞ", false]],
+      "text": "Formadan eşofmana kadar tüm ürünlerimizde nefes alan, yıkamaya dayanıklı kumaşlar seçiyor; dikiş ve baskı kalitesini her partide yeniden kontrol ediyoruz.",
+      "image": "/img/hakkimizda/forma-uretim.webp",
+      "imageAlt": "Askıda sıralanmış yeşil-beyaz formalar"
+    }
+  ],
+  "story": [
+    "Konya Store, kulüp ürünlerini taraftarla buluşturmak amacıyla kurulmuş bir taraftar mağazasıdır. Kuruluşumuzdan bu yana forma, eşofman, atkı ve aksesuar gibi lisanslı ürünleri uygun fiyat ve hızlı teslimatla sunmayı hedefliyoruz.",
+    "Bugün şehir merkezindeki mağazalarımız ve çevrim içi mağazamızla Türkiye'nin her yerine gönderim yapıyoruz. Ürün yelpazemizi taraftarlarımızdan gelen öneriler doğrultusunda her sezon yeniliyor, mağaza ekibimizle satış öncesi ve sonrası her konuda yanınızda oluyoruz.",
+    "Bu sayfadaki metinler eğitim amaçlı bir proje için yazılmış örnek içeriktir."
+  ],
+  "values": [
+    { "title": "GÜNCEL TASARIMLAR", "text": "Modern kesimleri ve sezonun renklerini takip ederken kulüp kimliğinden ödün vermiyoruz." },
+    { "title": "SEÇİLMİŞ MALZEMELER", "text": "Kumaştan baskıya kadar her aşamada kaliteyi önceliyor, uzun süre kullanılacak ürünler üretiyoruz." },
+    { "title": "TARAFTAR İÇİN, TARAFTARLA", "text": "Koleksiyonlarımızı taraftarlarımızın istekleriyle şekillendiriyor, her ürüne tribünün ruhunu katıyoruz." }
+  ],
+  "banner": {
+    "title": "+2000 LİSANSLI ÜRÜN",
+    "subtitle": "TEK ADRESTE!",
+    "quality": "KALİTEYE VE YEŞİL-BEYAZ MİRASA DEĞER VERİYORUZ!",
+    "text": "Ürünlerimizi dayanıklı malzemelerle ve titiz bir üretim süreciyle hazırlıyoruz; her parça hem uzun ömürlü hem de kulüp ruhunu taşıyan bir tasarıma sahip."
+  },
+  "stats": [
+    { "label": "Yıllık Deneyim", "value": 20, "prefix": "+", "suffix": "", "image": "/img/magaza/stadyum-store.webp", "imageAlt": "Stadyum Store mağaza içi" },
+    { "label": "Mağaza ve Online Satış Ağı", "value": 3, "prefix": "", "suffix": "", "image": "/img/magaza/kent-plaza-store.webp", "imageAlt": "Kent Plaza Store vitrini" },
+    { "label": "Çeşit Lisanslı Ürün", "value": 2000, "prefix": "+", "suffix": "", "image": "/img/magaza/sport-shop.webp", "imageAlt": "Sport Shop raf düzeni" },
+    { "label": "Taraftar Memnuniyeti", "value": 100, "prefix": "%", "suffix": "", "image": "/img/hakkimizda/tribun.webp", "imageAlt": "Tribünde taraftarlar" }
+  ]
+}

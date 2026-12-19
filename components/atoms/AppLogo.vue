@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Logo dosyası (public/img/logo.webp) eklenene kadar yazı logosu gösterilir; kutu ölçüsü aynıdır
-const props = withDefaults(defineProps<{ src?: string }>(), { src: '/img/logo.webp' })
-const failed = ref(false)
+// Logo dosyası (SITE.logo) tanımlı değilse veya yüklenemezse aynı kutuda yazı logosu gösterilir; kutu ölçüsü aynıdır
+const props = withDefaults(defineProps<{ src?: string }>(), { src: SITE.logo })
+const failed = ref(!props.src)
 </script>
 
 <template>
