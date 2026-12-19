@@ -6,14 +6,16 @@ const api = useApi()
 const catalog = useCatalogStore()
 
 const { data, status, error, refresh } = await useAsyncData('home', async () => {
-  const [banners, tabs] = await Promise.all([api.getData<Banner[]>('/banners'), api.getData<HomeTabs>('/home')])
-  return { banners, tabs }
+  const [banners, tabs, instagram] = await Promise.all([
+    api.getData<Banner[]>('/banners'), api.getData<HomeTabs>('/home'), api.getData<string[]>('/instagram'),
+  ])
+  return { banners, tabs, instagram }
 })
 const byPlacement = (p: Banner['placement']) => data.value?.banners.filter((b) => b.placement === p) ?? []
 const hero = computed(() => byPlacement('hero')[0] ?? null)
 const closing = computed(() => byPlacement('closing')[0] ?? null)
-// Instagram şeridi: öne çıkan ilk 6 ürünün görseli (gerçek hesap fotoğrafları kullanılmaz)
-const instagram = computed(() => (data.value?.tabs.featured ?? []).slice(0, 6).map((p) => p.image))
+// Instagram şeridi: /api/instagram (gerçek hesabın fotoğrafları kullanılmaz)
+const instagram = computed(() => data.value?.instagram ?? [])
 
 usePageSeo({
   title: 'Anasayfa',
