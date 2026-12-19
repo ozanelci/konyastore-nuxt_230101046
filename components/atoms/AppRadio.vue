@@ -1,6 +1,6 @@
-<script setup lang="ts">
-const model = defineModel<string>({ default: '' })
-const props = withDefaults(defineProps<{ value: string; name: string; disabled?: boolean }>(), { disabled: false })
+<script setup lang="ts" generic="T extends string">
+const model = defineModel<T>({ required: true })
+const props = withDefaults(defineProps<{ value: T; name: string; disabled?: boolean }>(), { disabled: false })
 </script>
 
 <template>
