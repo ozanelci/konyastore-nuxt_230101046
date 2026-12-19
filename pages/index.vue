@@ -12,7 +12,8 @@ const { data, status, error, refresh } = await useAsyncData('home', async () => 
 const byPlacement = (p: Banner['placement']) => data.value?.banners.filter((b) => b.placement === p) ?? []
 const hero = computed(() => byPlacement('hero')[0] ?? null)
 const closing = computed(() => byPlacement('closing')[0] ?? null)
-const instagram = computed(() => [...new Set((data.value?.tabs.featured ?? []).map((p) => p.image))].slice(0, 6))
+// Instagram şeridi: öne çıkan ilk 6 ürünün görseli (gerçek hesap fotoğrafları kullanılmaz)
+const instagram = computed(() => (data.value?.tabs.featured ?? []).slice(0, 6).map((p) => p.image))
 
 usePageSeo({
   title: 'Anasayfa',

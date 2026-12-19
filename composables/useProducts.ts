@@ -7,7 +7,7 @@ export const SORT_OPTIONS: Array<{ key: SortKey; label: string }> = [
   { key: 'price', label: 'Fiyata göre sırala: Düşükten yükseğe' },
   { key: 'price-desc', label: 'Fiyata göre sırala: Yüksekten düşüğe' },
 ]
-export const PER_PAGE_OPTIONS = [24, 48, 72, 96]
+export const PER_PAGE_OPTIONS = [25, 50, 75, 100]
 export const PRICE_RANGES = [
   { key: '0-1000', label: '0₺ - 1.000₺', min: 0, max: 1000 },
   { key: '1000-2000', label: '1.000₺ - 2.000₺', min: 1000, max: 2000 },
@@ -28,7 +28,7 @@ export function useProducts(base: MaybeRefOrGetter<Pick<ProductQuery, 'category'
   const sizes = computed(() => str(route.query.beden).split(',').filter(Boolean))
   const price = computed(() => str(route.query.fiyat))
   const sort = computed<SortKey>(() => (SORT_OPTIONS.some((s) => s.key === route.query.sirala) ? (route.query.sirala as SortKey) : 'date'))
-  const perPage = computed(() => (PER_PAGE_OPTIONS.includes(Number(route.query.goster)) ? Number(route.query.goster) : 24))
+  const perPage = computed(() => (PER_PAGE_OPTIONS.includes(Number(route.query.goster)) ? Number(route.query.goster) : 25))
   const page = computed(() => Math.max(1, Number.parseInt(str(route.query.sayfa) || '1', 10) || 1))
 
   const query = computed<ProductQuery>(() => {

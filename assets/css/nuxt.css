@@ -240,3 +240,6 @@
 /* ---------- Hata sayfası ---------- */
 .not-found__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .not-found__search { max-width: 460px; margin: 30px auto 0; }
+
+/* Eski tasarımda beden kutusunun kapatma düğmesi gösterilmez (.close-btn kuralı bunu ezmesin) */
+.close-btn.size-filter__close { display: none; }

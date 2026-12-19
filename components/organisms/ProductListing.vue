@@ -56,7 +56,6 @@ function goToPage(p: number) {
 
     <div class="listing__toolbar">
       <button class="filter-show show-tablet" @click="ui.filterDrawerOpen = true"><AppIcon name="filter" :size="14" /> Filtreleri göster</button>
-      <p v-if="meta" class="listing__count muted small">{{ meta.total }} ürün</p>
       <SortSelect v-model="sortModel" label="Sırala" :options="SORT_OPTIONS.map((s) => ({ value: s.key, label: s.label }))" />
       <SortSelect v-model="perModel" label="Göster" compact :options="PER_PAGE_OPTIONS.map((n) => ({ value: String(n), label: String(n) }))" />
     </div>

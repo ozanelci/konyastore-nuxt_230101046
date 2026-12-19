@@ -48,7 +48,7 @@ const menu = computed<MenuItem[]>(() => [...catalog.menu, { slug: 'markalar', na
       <nav class="main-menu hide-tablet" aria-label="Ana menü">
         <ul>
           <li v-for="n in menu" :key="n.slug" class="menu-item" :class="{ 'has-sub': n.children, 'menu-item--highlight': n.highlight }">
-            <NuxtLink :to="n.link">{{ n.name }}</NuxtLink>
+            <NuxtLink :to="n.link" active-class="active">{{ n.name }}</NuxtLink>
             <ul v-if="n.children" class="sub-menu">
               <li v-for="c in n.children" :key="c.slug + c.name" :class="{ 'has-flyout': c.children }">
                 <NuxtLink :to="c.link"><span>{{ c.name }}</span><AppIcon v-if="c.children" name="chevron-right" :size="14" /></NuxtLink>

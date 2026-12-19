@@ -26,11 +26,12 @@ export const SITE = {
     { to: '/iletisim', label: 'Bize Sorun' },
     { to: '/hesabim/siparislerim', label: 'Kargom Nerede?' },
   ],
+  // Eski projedeki footer sütunlarıyla aynı sıra ve etiketler
   footerColumns: [
-    { title: 'Kurumsal', links: [['Hakkımızda', '/hakkimizda'], ['Mağazalarımız', '/magazalarimiz'], ['Markalar', '/markalar'], ['İnsan Kaynakları', '/sayfa/insan-kaynaklari'], ['Bize Ulaşın', '/iletisim']] },
+    { title: 'Kurumsal', links: [['Hakkımızda', '/hakkimizda'], ['İnsan Kaynakları', '/sayfa/insan-kaynaklari'], ['Mağazalarımız', '/magazalarimiz'], ['Bize Ulaşın', '/iletisim']] },
     { title: 'Sözleşmeler', links: [['Gizlilik Politikası', '/sayfa/gizlilik-politikasi'], ['Güvenli Alışveriş', '/sayfa/guvenli-alisveris'], ['Satış Sözleşmesi', '/sayfa/satis-sozlesmesi'], ['Üyelik Sözleşmesi', '/sayfa/uyelik-sozlesmesi']] },
     { title: 'Üyelik Hizmetleri', links: [['Üye Ol', '/kayit'], ['Üyelik Girişi', '/giris'], ['Hesabım', '/hesabim'], ['Siparişlerim', '/hesabim/siparislerim']] },
-    { title: 'Müşteri Hizmetleri', links: [['İade ve Değişim Koşulları', '/sayfa/iade-ve-degisim'], ['Kullanım Koşulları', '/sayfa/kullanim-kosullari'], ['Sıkça Sorulan Sorular', '/sikca-sorulan-sorular'], ['Banka Hesaplarımız', '/sayfa/banka-hesap-bilgileri'], ['Yurt Dışı Kargo', '/sayfa/yurt-disi-kargo-gonderimi'], ['Kargom Nerede', '/hesabim/siparislerim']] },
+    { title: 'Müşteri Hizmetleri', links: [['İptal / İade / Değişim Şartları', '/sayfa/iade-ve-degisim'], ['Kargom Nerede', '/hesabim/siparislerim'], ['Banka Hesaplarımız', '/sayfa/banka-hesap-bilgileri'], ['Yurt Dışı Kargo Bilgilendirme', '/sayfa/yurt-disi-kargo-gonderimi']] },
   ] as Array<{ title: string; links: Array<[string, string]> }>,
 } as const
 

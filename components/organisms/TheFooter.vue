@@ -57,6 +57,7 @@ const footerCategories = computed(() => catalog.menu.map((m) => ({ name: m.name,
           <li><NuxtLink to="/sayfa/gizlilik-politikasi">Gizlilik Politikası</NuxtLink></li>
           <li><NuxtLink to="/sayfa/satis-sozlesmesi">Satış Sözleşmesi</NuxtLink></li>
           <li><NuxtLink to="/sayfa/uyelik-sozlesmesi">Üyelik Sözleşmesi</NuxtLink></li>
+          <li><NuxtLink to="/sayfa/kullanim-kosullari">Kullanım Koşulları</NuxtLink></li>
         </ul>
         <ul class="payments" aria-label="Ödeme yöntemleri">
           <li>VISA</li><li>Mastercard</li><li>troy</li><li>Kapıda Ödeme</li>
