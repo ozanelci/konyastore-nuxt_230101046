@@ -129,3 +129,16 @@ Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / 
   sırasında iki fark yakalandı: eski projede kategori kutuları fotoğraf değil yeşil çizgi ikondu (SVG olarak çizildi, 7 görsel
   üretmeye gerek kalmadı) ve "Formanı Kişiselleştir" görselleri siyah fonda ayrı ön/arka çekimlerdi (veri buna göre düzeltildi).
   Gerçek arma, marka logosu ve yazı her prompt'ta açıkça yasaklandı (PDF Bölüm 9); bunu bir test denetliyor.
+
+### 18. Canlı siteyle yan yana ölçüm ve geliştiricinin bilgisayarında test
+- **İstem:** "Önce bak bakalım hem konyastore'un sitesine hem de locale, olmuş mu aynı mı. Sağlam bir test et. Hocanın gereksinimlerini hesaba katıyorsun dimi, asıl mevzu o."
+- **Çıktı:** Canlı site ve yerel site aynı tarayıcıda aynı genişlikte açıldı; başlık, alan, buton ve satırların konum/ölçüleri okunarak
+  karşılaştırıldı. Forma ürün sayfalarına gerçek sitedeki sırt ismi / forma numarası / sponsor seçimi eklendi (`JerseyPrintFields`
+  molecule'ü; sponsor birim fiyata +300 ₺ ekler, baskı bilgisi sepet, ödeme ve sipariş detayında görünür). SSS, Hesabım ve boş sepet
+  ölçüleri sitenin bugünkü hâline eşitlendi. Firebase akışı geliştiricinin kendi bilgisayarında, kendi Firebase projesiyle denendi:
+  kayıt, form hataları, giriş/çıkış, yanlış parola, korumalı sayfa yönlendirmesi, Firestore sepeti, adres, sipariş, siparişlerim ve iptal.
+- **Değerlendirme:** Ajanın ilk yazdığı kişiselleştirme bileşeni tek bir nesneyi `v-model` ile taşıyordu; alanlar art arda
+  değişince bir öncekini eziyordu (isim yazılıp numara girilince isim kayboluyordu). Tarayıcı testinde yakalandı, her alan ayrı
+  `v-model`'e çevrildi. Testte ayrıca API hatası metninin `statusMessage`'a yazıldığı ve konsolda h3 uyarısı ürettiği görüldü;
+  metin `message` alanına taşındı. Canlı sitenin Hakkımızda sayfası ölçüm sırasında düzensiz göründüğü (metinler kenara yapışık,
+  Instagram görselleri alt alta 1080×1350) için kopyalanmadı; tasarlanmış düzen korundu.

@@ -5,9 +5,10 @@
 ## 1. Ne yapıldı
 
 Daha önce React ile yaptığım aynı sitenin klonu, gereksinim belgesine göre baştan Nuxt 3 + strict TypeScript ile yazıldı.
-Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 24 molecule / 36 organism, 6 Pinia store, 7 composable, 4 middleware,
+Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 25 molecule / 36 organism, 6 Pinia store, 7 composable, 4 middleware,
 24 uçlu Express API (108 kurgusal ürün, 8 marka), 6 Firestore koleksiyonu ve güvenlik kuralları, SSR 9 · SSG 13 · CSR 10 rota,
-32 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması yapıldı.
+33 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması,
+ardından canlı konyastore.com.tr ile aynı tarayıcıda yan yana ölçüm yapıldı (bkz. 2.6).
 
 ## 2. Karşılaşılan zorluklar
 
@@ -23,6 +24,10 @@ Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 24 molecule / 36 organism, 6 Pini
    tam sayfa görüntü alınıp yan yana birleştirildi; yükseklik farkı büyük olan sayfalardan başlanarak farklar kapatıldı.
 5. **Performans.** İlk ölçümde Lighthouse performansı 55-63'tü. Sorunun JS'den çok sıkıştırılmamış dosyalar ve her sayfaya gömülen
    CSS olduğu ölçülerek bulundu; iki ayarla 90-98'e çıktı (yer tutucu görsellerle; gerçek fotoğraflar eklenince yeniden ölçülmeli).
+6. **Hedef sitenin değişmiş olması.** Eski proje sitenin önceki hâline göre yapılmıştı. Canlı siteyle aynı tarayıcıda, aynı genişlikte
+   (1440 ve 390 px) öğe konumları ve yazı ölçüleri tek tek okunarak karşılaştırıldı (otomatik istek/scraping yok, sayfalar elle açıldı).
+   Ana sayfa ve kategori 1-7 px içinde çıktı; forma sayfalarındaki kişiselleştirme alanları (sırt ismi, numara, sponsor +300 ₺),
+   SSS'nin tam genişlik düzeni, Hesabım ve boş sepet aralıkları yeni hâle göre güncellendi.
 
 ## 3. Yapay zekanın katkısı
 
