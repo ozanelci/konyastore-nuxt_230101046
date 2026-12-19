@@ -18,7 +18,10 @@ async function logout() {
 <template>
   <nav class="account-nav" aria-label="Hesap sayfaları">
     <p v-if="auth.user" class="account-nav__hello">Merhaba, <b>{{ auth.displayName }}</b></p>
-    <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :exact-active-class="l.to === '/hesabim' ? 'router-link-active' : undefined" :class="{ 'is-exact': l.to === '/hesabim' }">
+    <NuxtLink
+      v-for="l in LINKS" :key="l.to" :to="l.to"
+      :active-class="l.to === '/hesabim' ? 'is-parent' : 'active'" exact-active-class="active"
+    >
       <AppIcon :name="l.icon" :size="15" /> {{ l.label }}
     </NuxtLink>
     <button @click="logout"><AppIcon name="logout" :size="15" /> Çıkış</button>
