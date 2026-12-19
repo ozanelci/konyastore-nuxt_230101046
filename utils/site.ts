@@ -48,3 +48,8 @@ export const SIZE_CHART = {
     ['Uzunluk', 64, 67, 70, 73, 76, 79, 82],
   ],
 } as const
+
+export const CITIES = [
+  'Adana', 'Ankara', 'Antalya', 'Bursa', 'Denizli', 'Diyarbakır', 'Eskişehir', 'Gaziantep', 'İstanbul', 'İzmir',
+  'Kayseri', 'Kocaeli', 'Konya', 'Malatya', 'Mersin', 'Samsun', 'Trabzon',
+] as const
