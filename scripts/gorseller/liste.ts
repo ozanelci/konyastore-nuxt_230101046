@@ -170,22 +170,48 @@ const doldur = (sablon: string, renk: string) => {
   return metin.charAt(0).toUpperCase() + metin.slice(1)
 }
 
-// GPT yarısı: yetişkin giyim (maç grubu, erkek, kadın). Gemini yarısı: çocuk-bebek, ev-ofis, aksesuar.
-const GPT_SON_SABLON = 'Kadın Tişört'
+// Araç dağılımı: Gemini (Google AI Pro) günlük kotası ChatGPT Go'nun kabaca 3-4 katı olduğu için
+// ~100 görsel Gemini'ye, ~48 görsel ChatGPT'ye verilir. ChatGPT'ye baştaki şablonlar (formalar ve
+// yetişkin giyimin bir kısmı) ile Formanı Kişiselleştir ve ana sayfa görseli düşer; geri kalan her şey Gemini'de.
+// Arka görünüm daima ön görünümle aynı araçta ve aynı sohbette üretilir (renk/kumaş tutarlılığı için).
+export const GPT_HEDEF = 48
+const GPT_SABIT = 7 // Formanı Kişiselleştir 6 + ana sayfa üst görseli 1
+
+/** Ürün sayfası galerisinin 2. görseli: forma ürünlerinde arka görünüm (gerçek sitedeki çok fotoğraflı galeri) */
+const arkaHedef = (on: string) => on.replace(/\.webp$/, '-2.webp')
+/** Ön tarifinden göğüsteki amblemi çıkarır (arkadan görünmez) ve ilk harfi küçültür */
+const arkaTarif = (on: string) => {
+  const t = on.replace(/,?\s*(with )?(a )?small (plain )?shield emblem on the (left )?chest/gi, '')
+  return `a ${t.charAt(0).toLowerCase()}${t.slice(1)}`
+}
 
 function urunler(): Gorsel[] {
   const liste = json<UrunJson[]>('products.json')
   const sablonlar = Object.keys(TASARIM)
-  const sinir = sablonlar.indexOf(GPT_SON_SABLON)
+  // Şablon başına üretilecek görsel sayısı (forma ürünlerinde ön + arka)
+  const adet = new Map<string, number>()
+  for (const u of liste) {
+    const t = tasarimAdi(u.name, u.colors[0]?.label ?? '')
+    adet.set(t, (adet.get(t) ?? 0) + (u.imageKind === 'forma' ? 2 : 1))
+  }
+  const gptSablon = new Set<string>()
+  let toplam = 0
+  for (const t of sablonlar) {
+    const n = adet.get(t) ?? 0
+    if (toplam + n > GPT_HEDEF - GPT_SABIT) break
+    gptSablon.add(t)
+    toplam += n
+  }
   const ilkRenk = new Map<string, string>()
-  return liste.map((u) => {
+  return liste.flatMap((u) => {
     const renk = u.colors[0]?.value ?? 'yesil'
     const tasarim = tasarimAdi(u.name, u.colors[0]?.label ?? '')
-    const arac: Arac = sablonlar.indexOf(tasarim) <= sinir ? 'GPT' : 'Gemini'
+    const arac: Arac = gptSablon.has(tasarim) ? 'GPT' : 'Gemini'
+    const oran = arac === 'GPT' ? '1024×1536 (dikey)' : '3:4'
     const ad = u.slug
     const onceki = ilkRenk.get(tasarim)
     if (!onceki) ilkRenk.set(tasarim, ad)
-    return {
+    const on: Gorsel = {
       hedef: u.image.replace(/^\//, ''),
       ad,
       baslik: u.name,
@@ -193,12 +219,26 @@ function urunler(): Gorsel[] {
       genislik: 900,
       yukseklik: 1200,
       arac,
-      oran: arac === 'GPT' ? '1024×1536 (dikey)' : '3:4',
+      oran,
       prompt: `${doldur(TASARIM[tasarim] as string, renk)}. ${STIL_URUN}`,
       varyant: onceki
         ? { kaynak: onceki, komut: `Keep exactly the same product, design, angle, lighting and white background. Only change the colours: main colour ${RENK[renk]}, details ${DETAY[renk]}.` }
         : undefined,
     }
+    if (u.imageKind !== 'forma') return [on]
+    const arka: Gorsel = {
+      hedef: arkaHedef(on.hedef),
+      ad: `${ad}-2`,
+      baslik: `${u.name} — arka`,
+      yer: 'Ürün sayfası galerisinin 2. görseli (arka görünüm)',
+      genislik: 900,
+      yukseklik: 1200,
+      arac,
+      oran,
+      prompt: `Back view of ${arkaTarif(doldur(TASARIM[tasarim] as string, renk))}. The back is completely plain: no name, no number, no emblem. ${STIL_URUN.replace('front view', 'back view')}`,
+      varyant: { kaynak: ad, komut: 'Show this exact same jersey from the back: same colours, same pattern, same lighting, same white background and framing. The back must be completely plain: no name, no number, no emblem, no text.' },
+    }
+    return [on, arka]
   })
 }
 
@@ -312,7 +352,7 @@ function sahneler(): Gorsel[] {
   }))
 }
 
-/** Tüm görseller: önce GPT yarısı, sonra Gemini yarısı */
+/** Tüm görseller: önce ChatGPT bölümü, sonra Gemini bölümü */
 export function gorselListesi(): Gorsel[] {
   const hepsi = [...urunler(), ...formaSablonlari(), ...sahneler()]
   return [...hepsi.filter((g) => g.arac === 'GPT'), ...hepsi.filter((g) => g.arac === 'Gemini')]

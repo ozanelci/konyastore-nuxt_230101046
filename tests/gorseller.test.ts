@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { gorselListesi } from '../scripts/gorseller/liste'
+import { GPT_HEDEF, gorselListesi } from '../scripts/gorseller/liste'
 
 const DATA = resolve(import.meta.dirname, '../server-api/data')
 const liste = gorselListesi()
@@ -23,11 +23,22 @@ describe('görsel listesi (GORSEL-LISTESI.md kaynağı)', () => {
     expect(eksik).toEqual([])
   })
 
-  it('dosya adları benzersiz, GPT ve Gemini yarıları dengeli', () => {
+  it('dosya adları benzersiz, araç dağılımı kotaya göre (ChatGPT 48, kalanı Gemini)', () => {
     expect(new Set(liste.map((g) => g.ad)).size).toBe(liste.length)
-    const gpt = liste.filter((g) => g.arac === 'GPT').length
-    const gemini = liste.filter((g) => g.arac === 'Gemini' && !g.istege).length
-    expect(Math.abs(gpt - gemini)).toBeLessThanOrEqual(4)
+    expect(liste.filter((g) => g.arac === 'GPT').length).toBe(GPT_HEDEF)
+    expect(liste.filter((g) => !g.istege).length).toBe(148)
+  })
+
+  it('her forma ürününün arka görünümü var, ön görünümle aynı araçta ve hemen ardından geliyor', () => {
+    const arkalar = liste.filter((g) => g.hedef.startsWith('img/urunler/') && g.ad.endsWith('-2'))
+    expect(arkalar).toHaveLength(12)
+    for (const a of arkalar) {
+      const i = liste.indexOf(a)
+      const on = liste[i - 1]
+      expect(on?.ad).toBe(a.varyant?.kaynak)
+      expect(on?.arac).toBe(a.arac)
+      expect(a.hedef).toBe(on?.hedef.replace(/\.webp$/, '-2.webp'))
+    }
   })
 
   it('prompt\'lar gerçek logo/yazı istemiyor (etik kuralı)', () => {

@@ -47,10 +47,14 @@ const md = `# Görsel listesi ve yapay zekâ prompt'ları
 Sitede kullanılan bütün fotoğraflar bu listededir: **${zorunlu.length} zorunlu** + ${liste.length - zorunlu.length} isteğe bağlı görsel.
 Kategori ikonları (yeşil çizgi ikonlar), arma ve yer tutucular projede SVG olarak hazırdır; onlar için görsel üretmen gerekmez.
 
-| Yarı | Araç | Görsel sayısı | İçerik |
+| Bölüm | Araç | Görsel sayısı | İçerik |
 | --- | --- | --- | --- |
-| 1. yarı | ChatGPT (GPT görsel) | ${gpt.length} | Maç grubu, erkek ve kadın ürünleri (${gpt.filter((g) => g.hedef.startsWith('img/urunler/')).length}), Formanı Kişiselleştir ön/arka (6), ana sayfa üst görseli (1) |
-| 2. yarı | Gemini | ${gemini.filter((g) => !g.istege).length} (+${gemini.filter((g) => g.istege).length} isteğe bağlı) | Çocuk-bebek, ev-ofis ve aksesuar ürünleri (${gemini.filter((g) => g.hedef.startsWith('img/urunler/')).length}), bannerlar (8), kampanyalar (4), mağazalar (3), Hakkımızda (6), Instagram (isteğe bağlı 6) |
+| 1. bölüm | ChatGPT (GPT görsel) | ${gpt.length} | Maç formaları ön + arka ve yetişkin giyimin ilk kısmı (${gpt.filter((g) => g.hedef.startsWith('img/urunler/')).length}), Formanı Kişiselleştir ön/arka (6), ana sayfa üst görseli (1) |
+| 2. bölüm | Gemini | ${gemini.filter((g) => !g.istege).length} (+${gemini.filter((g) => g.istege).length} isteğe bağlı) | Kalan giyim, çocuk-bebek, ev-ofis ve aksesuar ürünleri (${gemini.filter((g) => g.hedef.startsWith('img/urunler/')).length}), bannerlar (8), kampanyalar (4), mağazalar (3), Hakkımızda (6), Instagram (isteğe bağlı 6) |
+
+**Neden 48 / 100?** Gemini'nin (Google AI Pro) görsel kotası ChatGPT Go'nunkinin kabaca 3-4 katı. OpenAI Go için sayı açıklamıyor; kullanıcılar günde çoğunlukla 20-30 görsel bildiriyor. Google artık sayı yazmıyor, Pro'nun ücretsiz planın 4 katı kullanım verdiğini ve kotanın 5 saatte bir dolduğunu söylüyor (önceki duyurusu Pro için günde 100'e kadardı). Bu oranla ChatGPT kısmı 2 günde, Gemini kısmı 1-2 günde biter. Bir araçta kota dolarsa sıradaki görsellere öbüründe devam edebilirsin; dosya adı aynı kaldığı sürece hangi araçla üretildiği önemli değil.
+
+**Forma arka görünümleri:** Gerçek sitede ürün sayfasında birden çok fotoğraf var. 12 forma ürünü için ön görselin hemen ardından arka görünüm (\`...-2\`) geliyor; ön görseli ürettiğin sohbette "Kısa yol" komutunu yazman yeterli. Site bu dosyayı bulunca ürün sayfası galerisine kendiliğinden ekler.
 
 ## Neden böyle?
 
@@ -81,12 +85,12 @@ Her prompt'un sonunda bu satırlardan biri hazır olarak var (ayrıca eklemene g
 
 ---
 
-## 1. yarı — ChatGPT (${gpt.length} görsel)
+## 1. bölüm — ChatGPT (${gpt.length} görsel)
 
 ${gpt.map((g, i) => kart(g, i + 1)).join('\n')}
 ---
 
-## 2. yarı — Gemini (${gemini.length} görsel${gemini.some((g) => g.istege) ? `, ${gemini.filter((g) => g.istege).length}'sı isteğe bağlı` : ''})
+## 2. bölüm — Gemini (${gemini.length} görsel${gemini.some((g) => g.istege) ? `, ${gemini.filter((g) => g.istege).length}'sı isteğe bağlı` : ''})
 
 ${gemini.map((g, i) => kart(g, gpt.length + i + 1)).join('\n')}`
 
