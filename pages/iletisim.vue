@@ -37,7 +37,8 @@ usePageSeo({
           <h3>Mail Adreslerimiz</h3>
           <p><a :href="`mailto:${SITE.email}`" class="link-underline">{{ SITE.email }}</a></p>
           <dl v-if="data" class="contact__mails">
-            <div v-for="s in data.stores" :key="s.slug"><dt>{{ s.name }}</dt><dd><a :href="`tel:${s.phone.replace(/\s/g, '')}`">{{ s.phone }}</a></dd></div>
+            <!-- Ana mağaza genel adresi kullanır; diğer mağazaların kendi adresleri listelenir (eski projedeki düzen) -->
+            <div v-for="s in data.stores.slice(1)" :key="s.slug"><dt>{{ s.name }}</dt><dd><a :href="`mailto:${s.email}`">{{ s.email }}</a></dd></div>
           </dl>
           <a href="#iletisim-formu" class="btn btn--outline btn--small">İletişim Formu</a>
         </div>

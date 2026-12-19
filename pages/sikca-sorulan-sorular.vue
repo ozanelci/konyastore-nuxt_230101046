@@ -4,7 +4,8 @@ import type { FaqItem } from '~/types'
 // SSS (SSG): sorular API'den build sırasında alınır; akordeon ile açılır
 const api = useApi()
 const { data: faq, status, error, refresh } = await useAsyncData('faq', () => api.getData<FaqItem[]>('/faq'), { default: () => [] })
-const openIndex = ref<number | null>(0)
+// Eski projedeki gibi tüm sorular kapalı başlar
+const openIndex = ref<number | null>(null)
 
 usePageSeo({
   title: 'Sıkça Sorulan Sorular',
