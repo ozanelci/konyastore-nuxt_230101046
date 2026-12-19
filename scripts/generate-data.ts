@@ -161,8 +161,9 @@ for (const tpl of TEMPLATES) {
       categories: ['urunler', ...cats],
       primaryCategory: tpl.cats[tpl.cats.length > 2 ? 2 : tpl.cats.length - 1] ?? tpl.cats[0] ?? 'urunler',
       brand: pick(tpl.brands),
-      image: `/img/urunler/${slug}-1.webp`,
-      gallery: [`/img/urunler/${slug}-1.webp`, `/img/urunler/${slug}-2.webp`],
+      // Görsel bütçesi için aynı şablonun renkleri tek görseli paylaşır (bkz. GORSEL-LISTESI.md)
+      image: `/img/urunler/${slugify(tpl.name)}.webp`,
+      gallery: [`/img/urunler/${slugify(tpl.name)}.webp`],
       type: sizes.length ? 'variable' : 'simple',
       sizes,
       colors: [color],
