@@ -77,7 +77,6 @@
 @media (hover: none) { .product-card__wish, .product-card__quick { opacity: 1; } }
 .size-btn__swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 50%; vertical-align: -1px; }
 .variant { margin-bottom: 14px; }
-.gallery--single { grid-template-columns: 1fr; max-width: 640px; }
 
 /* ---------- Listeleme ---------- */
 .filter-clear { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; color: var(--sale); }
@@ -243,3 +242,9 @@
 
 /* Eski tasarımda beden kutusunun kapatma düğmesi gösterilmez (.close-btn kuralı bunu ezmesin) */
 .close-btn.size-filter__close { display: none; }
+
+/* Ürün detay fiyatı: eski projedeki gibi büyük (32px) blok fiyat */
+.product-price.summary__price { display: block; }
+.summary__price .price { font-size: inherit; line-height: inherit; }
+.summary__price .price--old { font-size: 20px; }
+.summary__price .badge { vertical-align: middle; }

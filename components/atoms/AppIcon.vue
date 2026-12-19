@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Eye, EyeOff, Facebook, Filter, Headphones, HandCoins,
-  Heart, Info, Instagram, Mail, MapPin, Menu, MessageCircle, Minus, Phone, Plus, RefreshCw, Search, ShieldCheck, ShoppingCart,
+  Heart, Info, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Minus, Phone, Plus, RefreshCw, Search, ShieldCheck, ShoppingCart,
   Star, Store, Trash2, Truck, Twitter, User, X, AlertTriangle, CreditCard, Package, Pencil, LogOut,
 } from 'lucide-vue-next'
 
@@ -9,7 +9,7 @@ import {
 const ICONS = {
   check: Check, 'check-circle': CheckCircle2, 'chevron-down': ChevronDown, 'chevron-left': ChevronLeft, 'chevron-right': ChevronRight,
   'chevron-up': ChevronUp, eye: Eye, 'eye-off': EyeOff, facebook: Facebook, filter: Filter, headphones: Headphones, coins: HandCoins,
-  heart: Heart, info: Info, instagram: Instagram, mail: Mail, pin: MapPin, menu: Menu, chat: MessageCircle, minus: Minus, phone: Phone,
+  heart: Heart, info: Info, instagram: Instagram, linkedin: Linkedin, mail: Mail, pin: MapPin, menu: Menu, chat: MessageCircle, minus: Minus, phone: Phone,
   plus: Plus, refresh: RefreshCw, search: Search, shield: ShieldCheck, cart: ShoppingCart, star: Star, store: Store, trash: Trash2,
   truck: Truck, twitter: Twitter, user: User, x: X, alert: AlertTriangle, card: CreditCard, package: Package, edit: Pencil, logout: LogOut,
 } as const

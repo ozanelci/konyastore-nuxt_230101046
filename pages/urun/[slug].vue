@@ -22,6 +22,11 @@ const { data: bestSellers, status: bestStatus } = useAsyncData(
   { lazy: true, default: () => [] },
 )
 
+// Yorum sayısı Firestore'dan gelir (ProductReviews yükleyince bildirir); ürün değişince sıfırlanır
+const reviewCount = ref<number | null>(null)
+watch(slug, () => { reviewCount.value = null })
+const shareUrl = computed(() => `${useRuntimeConfig().public.siteUrl}/urun/${slug.value}`)
+
 const crumbs = computed(() => {
   const p = product.value
   if (!p) return []
@@ -54,9 +59,10 @@ useHead(() => ({
       <AppBreadcrumb :items="crumbs" home-label="Ana Sayfa" />
       <div class="product-layout">
         <ProductGallery :images="product.gallery" :name="product.name" />
-        <ProductBuyBox :key="product.id" :product="product" />
+        <ProductBuyBox :key="product.id" :product="product" :review-count="reviewCount" />
+        <ShareLinks :url="shareUrl" variant="rail" />
       </div>
-      <ProductReviews :product="product" />
+      <ProductReviews :key="product.id" :product="product" @count="reviewCount = $event" />
     </div>
 
     <section class="related container">

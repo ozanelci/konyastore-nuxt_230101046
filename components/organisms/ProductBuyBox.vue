@@ -3,7 +3,8 @@ import type { Product } from '~/types'
 
 // Ürün satın alma kutusu: başlık, puan, kod, fiyat, renk/beden seçimi, adet, sepete ekle, favori, soru sor,
 // paylaşım ve bilgi akordeonları. Ürün sayfası ve hızlı önizleme modalı ortak kullanır.
-const props = withDefaults(defineProps<{ product: Product; compact?: boolean }>(), { compact: false })
+// reviewCount: Firestore'dan yüklenen gerçek yorum sayısı (yüklenene kadar null → sayı gösterilmez)
+const props = withDefaults(defineProps<{ product: Product; compact?: boolean; reviewCount?: number | null }>(), { compact: false, reviewCount: null })
 const emit = defineEmits<{ added: [] }>()
 const cart = useCartStore()
 const favorites = useFavoritesStore()
@@ -20,7 +21,8 @@ watch(() => props.product.id, () => { size.value = ''; qty.value = 1; error.valu
 
 const sizeOptions = computed(() => props.product.sizes.map((s) => ({ value: s.value, label: s.label, disabled: !s.inStock })))
 const colorOptions = computed(() => props.product.colors.map((c) => ({ value: c.value, label: c.label, hex: c.hex })))
-const shareUrl = computed(() => encodeURIComponent(`https://konyastore.example/urun/${props.product.slug}`))
+const siteUrl = useRuntimeConfig().public.siteUrl
+const shareUrl = computed(() => `${siteUrl}/urun/${props.product.slug}`)
 
 function addToCart() {
   const p = props.product
@@ -47,16 +49,16 @@ const toggleSection = (key: string) => { openSection.value = openSection.value =
 <template>
   <div class="summary">
     <component :is="props.compact ? 'h2' : 'h1'" class="product_title">{{ props.product.name }}</component>
-    <div class="summary__reviews">
-      <AppRating :model-value="props.product.rating" :size="13" />
-      <span>{{ props.product.reviewCount }} Yorum</span>
-      <a v-if="!props.compact" href="#reviews">Yorum yap</a>
+    <div v-if="!props.compact" class="summary__reviews">
+      <span v-if="props.reviewCount !== null">{{ props.reviewCount }} Yorum</span>
+      <a href="#reviews">Yorum yap</a>
     </div>
     <div class="summary__sku"><span>Ürün Kodu</span><span>{{ props.product.sku }}</span></div>
     <ProductPrice :price="props.product.price" :old-price="props.product.oldPrice" large />
 
-    <div v-if="props.product.sizes.length || props.product.colors.length" class="summary__sizes">
-      <VariantSelector v-if="colorOptions.length" v-model="color" label="Renk" :options="colorOptions" />
+    <div v-if="props.product.sizes.length || props.product.colors.length > 1" class="summary__sizes">
+      <!-- Tek renkli üründe renk zaten seçili ve adında yazılı: eski projedeki gibi seçici gösterilmez -->
+      <VariantSelector v-if="colorOptions.length > 1" v-model="color" label="Renk" :options="colorOptions" />
       <VariantSelector v-if="sizeOptions.length" v-model="size" label="Beden" :options="sizeOptions" @update:model-value="error = ''" />
       <button v-if="size" class="reset_variations" @click="size = ''">Temizle</button>
       <p v-if="error" class="field__error" role="alert">{{ error }}</p>
@@ -79,11 +81,7 @@ const toggleSection = (key: string) => { openSection.value = openSection.value =
         </button>
         <button @click="askOpen = true"><AppIcon name="mail" :size="13" /> Ürün hakkında soru sor</button>
       </div>
-      <div class="share-row" aria-label="Paylaş">
-        <a :href="`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`" target="_blank" rel="noopener" aria-label="Facebook'ta paylaş" class="is-fb"><AppIcon name="facebook" :size="13" /></a>
-        <a :href="`https://twitter.com/intent/tweet?url=${shareUrl}`" target="_blank" rel="noopener" aria-label="X'te paylaş"><AppIcon name="twitter" :size="13" /></a>
-        <a :href="`https://wa.me/?text=${shareUrl}`" target="_blank" rel="noopener" aria-label="WhatsApp'ta paylaş"><AppIcon name="chat" :size="13" /></a>
-      </div>
+      <ShareLinks :url="shareUrl" variant="row" />
       <div class="summary__accordions">
         <AccordionItem :open="openSection === 'desc'" title="Açıklama" variant="summary" @update:open="toggleSection('desc')"><p>{{ props.product.description }}</p></AccordionItem>
         <AccordionItem :open="openSection === 'info'" title="Ek bilgi" variant="summary" @update:open="toggleSection('info')">

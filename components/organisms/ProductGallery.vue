@@ -13,9 +13,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="gallery" :class="{ 'gallery--single': props.images.length === 1 }">
+  <div class="gallery" >
     <button v-for="(src, i) in props.images" :key="src + i" class="gallery__item" :aria-label="`${props.name} - Görsel ${i + 1}`" @click="open = i">
-      <AppImage :src="src" :alt="i ? `${props.name} - Görsel ${i + 1}` : props.name" ratio="3 / 4" :eager="i === 0" />
+      <AppImage :src="src" :alt="i ? `${props.name} - Görsel ${i + 1}` : props.name" ratio="1 / 1" :eager="i === 0" />
     </button>
     <Teleport to="body">
       <div v-if="open >= 0" class="lightbox" role="dialog" aria-label="Ürün görseli" @click="open = -1">
