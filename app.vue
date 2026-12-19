@@ -2,6 +2,9 @@
 // Tüm layout'larda ortak: bildirimler ve global modallar. Açık bir pencere varken sayfa kaydırması kilitlenir.
 const ui = useUiStore()
 watch(() => ui.anyOverlayOpen, (open) => { if (import.meta.client) document.body.style.overflow = open ? 'hidden' : '' })
+// Başka sayfaya geçilince açık çekmece/menü/modal kapanır (ör. mini sepetten "Sepeti görüntüle")
+const route = useRoute()
+watch(() => route.path, () => ui.closeAll())
 </script>
 
 <template>

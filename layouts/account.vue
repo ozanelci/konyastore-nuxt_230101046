@@ -6,9 +6,11 @@
     <MobileMenu />
     <main id="main" class="page-container">
       <PageHeader title="Hesabım" :show-title="false" />
-      <div class="container account-layout">
-        <AccountSidebar />
-        <div class="account-content"><slot /></div>
+      <div class="container">
+        <div class="account-layout">
+          <AccountSidebar />
+          <div class="account-content"><slot /></div>
+        </div>
       </div>
     </main>
     <TheFooter />

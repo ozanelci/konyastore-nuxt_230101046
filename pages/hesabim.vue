@@ -4,6 +4,9 @@ definePageMeta({ layout: 'account', middleware: ['auth'] })
 useSeoMeta({ title: 'Hesabım', robots: 'noindex' })
 </script>
 
+<!-- Sayfa geçişi tek bir kök öğe bekler; bu yüzden NuxtPage bir div içinde -->
 <template>
-  <NuxtPage />
+  <div class="account-page">
+    <NuxtPage />
+  </div>
 </template>
