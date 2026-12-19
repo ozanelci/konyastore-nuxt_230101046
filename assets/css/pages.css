@@ -416,7 +416,7 @@
 /* ===== Hakkımızda ===== */
 /* #1cf1606: hakkimizda-2.webp (cover, fixed) + linear-gradient(90deg,#025636 0%,transparent 60%), min-height 830/600/450/400, padding 70/50/30 */
 .about__hero { position: relative; min-height: 830px; display: flex; flex-direction: column; justify-content: center; padding: 70px; margin-top: 16px; color: #fff;
-  background: linear-gradient(90deg, #025636 0%, rgba(4, 126, 173, 0) 60%), #2a6a4f url('/images/uploads/2025/10/hakkimizda-2.webp') center / cover no-repeat fixed; }
+  background: linear-gradient(90deg, #025636 0%, rgba(4, 126, 173, 0) 60%), #2a6a4f url('/img/arka-plan/hakkimizda-hero.webp') center / cover no-repeat fixed; }
 @media (max-width: 1366px) { .about__hero { min-height: 600px; padding: 50px; } }
 .about__hero h1 { font: 800 60px/1.1 var(--font-body); max-width: 760px; margin-bottom: 20px; }
 .about h1 .line, .about h2 .line { display: block; }
