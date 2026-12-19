@@ -69,5 +69,39 @@
    "## Ödeme",
    "Projede gerçek ödeme alınmaz; ödeme adımı tamamen simülasyondur."
   ]
+ },
+ "banka-hesap-bilgileri": {
+  "title": "Banka Hesaplarımız",
+  "blocks": [
+   "## Havale / EFT ile ödeme",
+   "Havale veya EFT ile ödeme seçtiğiniz siparişlerde, sipariş numaranızı açıklama alanına yazarak aşağıdaki hesaplardan birine ödeme yapabilirsiniz. Ödemeniz hesabımıza geçtikten sonra siparişiniz hazırlanmaya başlar.",
+   "## Örnek Banka A.Ş.",
+   "Hesap adı: Konya Store Örnek Ticaret Ltd. Şti. · IBAN: TR00 0000 0000 0000 0000 0000 00",
+   "## Deneme Katılım Bankası",
+   "Hesap adı: Konya Store Örnek Ticaret Ltd. Şti. · IBAN: TR00 0000 0000 0000 0000 0000 01",
+   "Bu sayfadaki banka ve IBAN bilgileri eğitim projesi için uydurulmuş örneklerdir; gerçek bir hesaba ait değildir."
+  ]
+ },
+ "yurt-disi-kargo-gonderimi": {
+  "title": "Yurt Dışı Kargo Gönderimi",
+  "blocks": [
+   "## Hangi ülkelere gönderim yapıyoruz?",
+   "Yurt dışındaki taraftarlarımız için Avrupa ülkeleri başta olmak üzere birçok ülkeye gönderim yapıyoruz. Gönderim yapılabilecek ülke listesi için müşteri hizmetlerimizle iletişime geçebilirsiniz.",
+   "## Ücret ve teslim süresi",
+   "Yurt dışı kargo ücreti paketin ağırlığına ve teslimat ülkesine göre hesaplanır. Teslim süresi genellikle 5-10 iş günüdür; gümrük işlemleri bu süreyi uzatabilir.",
+   "## Gümrük vergileri",
+   "Varış ülkesinde uygulanabilecek gümrük vergisi ve harçlar alıcıya aittir. Siparişinizi vermeden önce ülkenizin gümrük kurallarını kontrol etmenizi öneririz.",
+   "## Sipariş için",
+   "Yurt dışı siparişlerinizi destek e-posta adresimize ürün kodları ve teslimat adresiyle birlikte iletebilirsiniz. (Eğitim projesi: gerçek gönderim yapılmaz.)"
+  ]
+ },
+ "insan-kaynaklari": {
+  "title": "İnsan Kaynakları",
+  "blocks": [
+   "## Ekibimize katılın",
+   "Taraftar ruhunu işine yansıtan, müşteri memnuniyetini önemseyen ve takım çalışmasına yatkın çalışma arkadaşları arıyoruz. Mağaza, e-ticaret ve depo ekiplerimiz için başvurularınızı aşağıdaki formdan iletebilirsiniz.",
+   "Başvurunuz değerlendirildikten sonra uygun pozisyon olması durumunda sizinle iletişime geçilir.",
+   "[FORM]"
+  ]
  }
 }

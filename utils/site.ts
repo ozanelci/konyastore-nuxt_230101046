@@ -27,10 +27,10 @@ export const SITE = {
     { to: '/hesabim/siparislerim', label: 'Kargom Nerede?' },
   ],
   footerColumns: [
-    { title: 'Kurumsal', links: [['Hakkımızda', '/hakkimizda'], ['Mağazalarımız', '/magazalarimiz'], ['Markalar', '/markalar'], ['Bize Ulaşın', '/iletisim']] },
+    { title: 'Kurumsal', links: [['Hakkımızda', '/hakkimizda'], ['Mağazalarımız', '/magazalarimiz'], ['Markalar', '/markalar'], ['İnsan Kaynakları', '/sayfa/insan-kaynaklari'], ['Bize Ulaşın', '/iletisim']] },
     { title: 'Sözleşmeler', links: [['Gizlilik Politikası', '/sayfa/gizlilik-politikasi'], ['Güvenli Alışveriş', '/sayfa/guvenli-alisveris'], ['Satış Sözleşmesi', '/sayfa/satis-sozlesmesi'], ['Üyelik Sözleşmesi', '/sayfa/uyelik-sozlesmesi']] },
     { title: 'Üyelik Hizmetleri', links: [['Üye Ol', '/kayit'], ['Üyelik Girişi', '/giris'], ['Hesabım', '/hesabim'], ['Siparişlerim', '/hesabim/siparislerim']] },
-    { title: 'Müşteri Hizmetleri', links: [['İade ve Değişim Koşulları', '/sayfa/iade-ve-degisim'], ['Kullanım Koşulları', '/sayfa/kullanim-kosullari'], ['Sıkça Sorulan Sorular', '/sikca-sorulan-sorular'], ['Kargom Nerede', '/hesabim/siparislerim']] },
+    { title: 'Müşteri Hizmetleri', links: [['İade ve Değişim Koşulları', '/sayfa/iade-ve-degisim'], ['Kullanım Koşulları', '/sayfa/kullanim-kosullari'], ['Sıkça Sorulan Sorular', '/sikca-sorulan-sorular'], ['Banka Hesaplarımız', '/sayfa/banka-hesap-bilgileri'], ['Yurt Dışı Kargo', '/sayfa/yurt-disi-kargo-gonderimi'], ['Kargom Nerede', '/hesabim/siparislerim']] },
   ] as Array<{ title: string; links: Array<[string, string]> }>,
 } as const
 

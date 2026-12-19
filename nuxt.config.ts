@@ -73,8 +73,10 @@ export default defineNuxtConfig({
     '/sayfa/**': { prerender: true },
     // CSR (ssr: false)
     '/sepet': { ssr: false },
+    '/odeme': { ssr: false },
     '/odeme/**': { ssr: false },
     '/siparis-onay/**': { ssr: false },
+    '/hesabim': { ssr: false },
     '/hesabim/**': { ssr: false },
     '/begendiklerim': { ssr: false },
     '/giris': { ssr: false },
@@ -88,6 +90,7 @@ export default defineNuxtConfig({
       routes: [
         '/sayfa/gizlilik-politikasi', '/sayfa/iade-ve-degisim', '/sayfa/kullanim-kosullari',
         '/sayfa/satis-sozlesmesi', '/sayfa/uyelik-sozlesmesi', '/sayfa/guvenli-alisveris',
+        '/sayfa/banka-hesap-bilgileri', '/sayfa/yurt-disi-kargo-gonderimi', '/sayfa/insan-kaynaklari',
       ],
       crawlLinks: false,
     },
