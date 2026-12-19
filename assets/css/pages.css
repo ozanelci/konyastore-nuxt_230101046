@@ -325,6 +325,13 @@
 .auth-columns .field .input-with-btn { max-width: 450px; }
 .auth-form__row { display: flex; align-items: center; gap: 30px; margin: 10px 0 14px; }
 .auth-form__lost { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+/* Hesabım sayfası (gerçek sitede 1440'ta ölçüldü): başlık → ilk etiket 26px, alanlar arası 10px,
+   parola → Giriş Yap 30px, buton 147px, "Beni hatırla" 13/24, buton → "Parolanızı mı unuttunuz?" 10px */
+.auth-columns h2 { margin-bottom: 26px; }
+.auth-columns .auth-form .field { margin-bottom: 10px; }
+.auth-columns .auth-form__row { margin: 30px 0 10px; }
+.auth-columns .auth-form .btn { min-width: 147px; }
+.auth-columns .auth-form__row .check.small { font-size: 13px; line-height: 24px; }
 .auth-form--compact .field { margin-bottom: 14px; }
 .auth-form--compact .auth-form__row { gap: 20px; }
 @media (max-width: 767px) { .auth-columns { grid-template-columns: 1fr; gap: 20px; padding: 20px 0 70px; } } /* son ölçüm 430/390: −65/−80 → +70 */
@@ -376,7 +383,16 @@
 .faq-block { max-width: calc(1100px + var(--gutter) * 2); margin: 0 auto; }
 .faq-block:not(.container) { padding-inline: var(--gutter); } /* İletişim: blok 1100px (ölçüm 1440: x170 w1100) */
 .faq-block .accent-title { margin-bottom: 30px; }
-.faq-page { padding-top: 20px; }
+/* SSS (gerçek sitede 1440'ta ölçüldü): tam genişlik, başlık solda 30/30 600 ve içi boş yeşil kontur;
+   satırlar 45px (15px iç boşluk, 14/14 700, büyük harf yok), ayırıcı #d5d8dc, cevap 14/24 */
+.faq-page { padding: 54px 0 27px; }
+.faq-page .accent-title { font: 600 30px/30px var(--font-body); text-align: left; margin-bottom: 23px; }
+.faq-page .accent-title .accent { color: transparent; -webkit-text-stroke: 1px var(--primary); }
+.faq-page .accordion { border-top: 0; }
+.faq-page .accordion__item { border-bottom: 1px solid #d5d8dc; }
+.faq-page .accordion__title { padding: 15px; font: 700 14px/14px var(--font-body); text-transform: none; }
+.faq-page .accordion__body { padding: 0 15px; }
+.faq-page .accordion__body p { margin-bottom: 20px; line-height: 24px; }
 .contact-form-wrap { max-width: calc(1100px + var(--gutter) * 2); padding-bottom: 100px; }
 .contact-form-wrap .accent-title { margin-bottom: 30px; font-size: 40px; }
 .contact-form-wrap .field__label { font-size: 12px; margin-bottom: 6px; }

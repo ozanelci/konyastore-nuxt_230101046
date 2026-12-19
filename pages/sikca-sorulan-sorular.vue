@@ -26,7 +26,7 @@ useHead(() => ({
 <template>
   <div>
     <PageHeader title="Sıkça Sorulan Sorular" home-label="Anasayfa" :show-title="false" />
-    <div class="container faq-block faq-page">
+    <div class="faq-page">
       <AccentTitle before="Sıkça Sorulan" accent="Sorular" tag="h1" />
       <DataState :pending="status === 'pending'" :error="error" :empty="!faq.length" empty-title="Henüz soru eklenmedi." @retry="refresh()">
         <div class="accordion">
@@ -39,6 +39,5 @@ useHead(() => ({
         </div>
       </DataState>
     </div>
-    <hr class="sep sep--bottom">
   </div>
 </template>
