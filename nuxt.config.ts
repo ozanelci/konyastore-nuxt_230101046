@@ -90,9 +90,12 @@ export default defineNuxtConfig({
 
   // Global CSS her HTML yanıtına gömülmek yerine ayrı (önbelleğe alınabilir, sıkıştırılmış) dosya olarak gelir
   features: { inlineStyles: false },
+  hooks: {
+    // JS/CSS dosyaları build sırasında gzip + brotli olarak da üretilir; sunucu sıkıştırılmış halini gönderir.
+    // (Nuxt'ın nitro tip tanımında bu seçenek görünmediği için hook ile ayarlanır.)
+    'nitro:config'(nitroConfig) { Object.assign(nitroConfig, { compressPublicAssets: true }) },
+  },
   nitro: {
-    // JS/CSS dosyaları build sırasında gzip + brotli olarak da üretilir; sunucu sıkıştırılmış halini gönderir
-    compressPublicAssets: true,
     prerender: {
       // Statik bilgi sayfaları da build sırasında üretilir (dinamik rota olduğu için tek tek yazıldı)
       routes: [
