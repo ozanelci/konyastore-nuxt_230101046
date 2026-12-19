@@ -3,7 +3,7 @@
   {
    "slug": "formalar",
    "name": "Maç Grubu",
-   "icon": "/img/kategori/mac-grubu.webp",
+   "icon": "/img/kategori/mac-grubu.svg",
    "children": [
     {
      "slug": "yeni-sezon",
@@ -49,7 +49,7 @@
   {
    "slug": "erkek",
    "name": "Erkek",
-   "icon": "/img/kategori/erkek.webp",
+   "icon": "/img/kategori/erkek.svg",
    "children": [
     {
      "slug": "kaban-mont",
@@ -111,7 +111,7 @@
   {
    "slug": "kadin",
    "name": "Kadın",
-   "icon": "/img/kategori/kadin.webp",
+   "icon": "/img/kategori/kadin.svg",
    "children": [
     {
      "slug": "kadin-sweatshirt",
@@ -133,7 +133,7 @@
   {
    "slug": "cocuk",
    "name": "Çocuk & Bebek",
-   "icon": "/img/kategori/cocuk.webp",
+   "icon": "/img/kategori/cocuk.svg",
    "children": [
     {
      "slug": "polo-yaka-tisort",
@@ -175,7 +175,7 @@
   {
    "slug": "evofis",
    "name": "Ev & Ofis",
-   "icon": "/img/kategori/ev-ofis.webp",
+   "icon": "/img/kategori/ev-ofis.svg",
    "children": [
     {
      "slug": "semsiye",
@@ -217,7 +217,7 @@
   {
    "slug": "aksesuar",
    "name": "Aksesuar",
-   "icon": "/img/kategori/aksesuar.webp",
+   "icon": "/img/kategori/aksesuar.svg",
    "children": [
     {
      "slug": "atki-sal",
@@ -269,7 +269,7 @@
   {
    "slug": "indirimli-urunler",
    "name": "İndirimli Ürünler",
-   "icon": "/img/kategori/indirimli-urunler.webp",
+   "icon": "/img/kategori/indirimli-urunler.svg",
    "highlight": true
   }
  ],

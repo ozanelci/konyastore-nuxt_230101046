@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const PUBLIC_DIR = resolve(import.meta.dirname, '../../public')
-const EXTENSIONS = ['.webp', '.jpg', '.jpeg', '.png', '.avif']
+const EXTENSIONS = ['.webp', '.jpg', '.jpeg', '.png', '.avif', '.svg']
 
 /**
  * Veride yazan görsel yolu (ör. /img/urunler/x-1.webp) public/ altında varsa onu döndürür.
