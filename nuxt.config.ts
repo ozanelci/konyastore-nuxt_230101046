@@ -88,7 +88,11 @@ export default defineNuxtConfig({
     '/sifre-sifirlama': { ssr: false },
   },
 
+  // Global CSS her HTML yanıtına gömülmek yerine ayrı (önbelleğe alınabilir, sıkıştırılmış) dosya olarak gelir
+  features: { inlineStyles: false },
   nitro: {
+    // JS/CSS dosyaları build sırasında gzip + brotli olarak da üretilir; sunucu sıkıştırılmış halini gönderir
+    compressPublicAssets: true,
     prerender: {
       // Statik bilgi sayfaları da build sırasında üretilir (dinamik rota olduğu için tek tek yazıldı)
       routes: [
