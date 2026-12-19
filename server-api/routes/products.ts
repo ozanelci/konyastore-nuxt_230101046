@@ -50,8 +50,8 @@ productsRouter.get('/', (req, res) => {
     const wanted = q.sizes.split(',').map(normalize)
     list = list.filter((p) => p.sizes.some((s) => s.inStock && wanted.includes(normalize(s.value))))
   }
-  if (minPrice !== undefined) list = list.filter((p) => p.price >= minPrice)
-  if (maxPrice !== undefined) list = list.filter((p) => p.price <= maxPrice)
+  if (minPrice !== undefined && minPrice !== null) list = list.filter((p) => p.price >= minPrice)
+  if (maxPrice !== undefined && maxPrice !== null) list = list.filter((p) => p.price <= maxPrice)
   if (q.inStock === 'true') list = list.filter((p) => p.inStock)
 
   const sorted = [...list].sort(SORTS[sort])
