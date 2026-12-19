@@ -60,6 +60,7 @@ export interface OrderLine {
   quantity: number
   unitPrice: number
   total: number
+  customPrint: CartItem['customPrint']
 }
 
 export interface Order {
@@ -69,6 +70,7 @@ export interface Order {
   status: OrderStatus
   lines: OrderLine[]
   address: AddressInput
+  email: string
   shippingMethod: string
   paymentMethod: PaymentMethod
   coupon: string | null
