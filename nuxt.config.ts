@@ -37,6 +37,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: 'http://localhost:3001/api',
+      /** Sitenin kök adresi: canonical/og:url ve paylaşım bağlantıları için (NUXT_PUBLIC_SITE_URL) */
+      siteUrl: 'http://localhost:3000',
       firebase: {
         apiKey: '',
         authDomain: '',
@@ -90,7 +92,7 @@ export default defineNuxtConfig({
     prerender: {
       // Statik bilgi sayfaları da build sırasında üretilir (dinamik rota olduğu için tek tek yazıldı)
       routes: [
-        '/sayfa/gizlilik-politikasi', '/sayfa/iade-ve-degisim', '/sayfa/kullanim-kosullari',
+        '/sayfa/gizlilik-politikasi', '/sayfa/iptal-iade-degisim',
         '/sayfa/satis-sozlesmesi', '/sayfa/uyelik-sozlesmesi', '/sayfa/guvenli-alisveris',
         '/sayfa/banka-hesap-bilgileri', '/sayfa/yurt-disi-kargo-gonderimi', '/sayfa/insan-kaynaklari',
       ],
