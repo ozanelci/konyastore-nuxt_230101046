@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Product } from '~/types'
+import type { JerseyPrintValue, Product } from '~/types'
 
 // Ürün satın alma kutusu: başlık, puan, kod, fiyat, renk/beden seçimi, adet, sepete ekle, favori, soru sor,
 // paylaşım ve bilgi akordeonları. Ürün sayfası ve hızlı önizleme modalı ortak kullanır.
@@ -17,7 +17,12 @@ const qty = ref(1)
 const error = ref('')
 const askOpen = ref(false)
 const openSection = ref<string | null>(null)
-watch(() => props.product.id, () => { size.value = ''; qty.value = 1; error.value = '' })
+// Maç formalarında (gerçek sitedeki gibi) sırt ismi, numara ve sponsor seçimi; sponsor birim fiyata eklenir
+const SPONSOR_FEE = 300
+const isJersey = computed(() => props.product.imageKind === 'forma' && !props.compact)
+const emptyPrint = (): JerseyPrintValue => ({ name: '', number: '', sponsor: 'yok' })
+const print = ref<JerseyPrintValue>(emptyPrint())
+watch(() => props.product.id, () => { size.value = ''; qty.value = 1; error.value = ''; print.value = emptyPrint() })
 
 const sizeOptions = computed(() => props.product.sizes.map((s) => ({ value: s.value, label: s.label, disabled: !s.inStock })))
 const colorOptions = computed(() => props.product.colors.map((c) => ({ value: c.value, label: c.label, hex: c.hex })))
@@ -29,11 +34,16 @@ function addToCart() {
   if (!p.inStock) return
   if (p.sizes.length && !size.value) { error.value = 'Lütfen sepetinize bu ürünü eklemeden önce beden seçin.'; return }
   error.value = ''
+  const pr = print.value
+  const sponsor = isJersey.value && pr.sponsor === 'var'
+  const name = isJersey.value ? pr.name.trim() : ''
+  const number = isJersey.value && pr.number ? String(Number(pr.number)) : ''
+  const extra = sponsor ? SPONSOR_FEE : 0
   cart.add({
-    productId: p.id, slug: p.slug, name: p.name, image: p.image, unitPrice: p.price, quantity: qty.value,
+    productId: p.id, slug: p.slug, name: p.name, image: p.image, unitPrice: p.price + extra, quantity: qty.value,
     size: p.sizes.find((s) => s.value === size.value)?.label ?? null,
     color: p.colors.find((c) => c.value === color.value)?.label ?? null,
-    customPrint: null,
+    customPrint: name || number || sponsor ? { name, number, extra, sponsor } : null,
   })
   toast.success('Ürün sepetinize eklendi')
   emit('added')
@@ -54,6 +64,7 @@ const toggleSection = (key: string) => { openSection.value = openSection.value =
       <a href="#reviews">Yorum yap</a>
     </div>
     <div class="summary__sku"><span>Ürün Kodu</span><span>{{ props.product.sku }}</span></div>
+    <JerseyPrintFields v-if="isJersey" v-model:name="print.name" v-model:number="print.number" v-model:sponsor="print.sponsor" :sponsor-fee="SPONSOR_FEE" />
     <ProductPrice :price="props.product.price" :old-price="props.product.oldPrice" large />
 
     <div v-if="props.product.sizes.length || props.product.colors.length > 1" class="summary__sizes">

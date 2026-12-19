@@ -11,16 +11,20 @@
 .hero__text { font: 400 20px/24px var(--font-body); margin-bottom: 50px; }
 .hero__btn { display: inline-block; background: #fff; color: #000; border: 1px solid #fff; padding: 10px 40px; font: 400 16px/24px var(--font-body); }
 .hero__btn:hover { background: transparent; color: #fff; }
-/* Ölçülen hero yükseklikleri: >1366 800 · 1201–1366 600 · 992–1200 450 · 768–991 içerik (344) · ≤767 450 */
+/* Ölçülen hero yükseklikleri: >1366 800 · 1201–1366 600 · 992–1200 450 · 768–991 içerik + 60 üst/alt (344) · ≤767 450 */
 @media (max-width: 1366px) { .hero { min-height: 600px; } .hero__title { font-size: 100px; line-height: 100px; } }
-@media (max-width: 1200px) { .hero { min-height: 450px; } .hero__title { font-size: 6.5vw; line-height: 1em; } }
-@media (min-width: 768px) and (max-width: 991px) { .hero { min-height: 0; padding: 47px 0; } }
-@media (max-width: 767px) {
+/* ≤1200: gerçek sitede alt yazı 16/20, buton 14/32 (0 30), başlık-alt yazı arası 20, alt yazı-buton arası 30 (1024'te ölçüldü) */
+@media (max-width: 1200px) {
   .hero { min-height: 450px; }
-  .hero__title { font-size: 40px; line-height: 44px; margin-bottom: 30px; }
-  .hero__outline { -webkit-text-stroke-width: 1px; }
+  .hero__title { font-size: 6.5vw; line-height: 1em; margin-bottom: 20px; }
   .hero__text { font-size: 16px; line-height: 20px; margin-bottom: 30px; }
   .hero__btn { font-size: 14px; line-height: 32px; padding: 0 30px; }
+}
+@media (min-width: 768px) and (max-width: 991px) { .hero { min-height: 0; padding: 60px 0; } .hero__title { font-size: 60px; line-height: 60px; } }
+@media (max-width: 767px) {
+  .hero { min-height: 450px; }
+  .hero__title { font-size: 40px; line-height: 44px; }
+  .hero__outline { -webkit-text-stroke-width: 1px; }
 }
 
 /* Kategori bannerları: 3 eşit kare görsel */
@@ -168,6 +172,13 @@
 .summary__sku span:last-child { font-weight: 500; }
 .summary__price { font: 400 32px/32px var(--font-body); margin: 0 0 30px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
 .summary__label { font-size: 14px; line-height: 20px; margin-bottom: 8px; }
+/* Forma kişiselleştirme alanları (gerçek sitede ölçüldü: etiket 14/24 + 6 boşluk, alan 367×52, arka plan #f3f3f3, alanlar arası 10) */
+.kit-fields { margin: -13px 0 30px; } /* gerçek sitede ürün kodu → ilk etiket 12px, son alan → fiyat 30px */
+.kit-fields .kit-field { margin-bottom: 2px; }
+.kit-fields .field__label { line-height: 24px; padding-bottom: 6px; margin-bottom: 6px; }
+.kit-fields .field input:not([type='checkbox']), .kit-fields .field select { height: 52px; padding: 10px 12px; line-height: 30px; background-color: #f3f3f3; margin-bottom: 10px; }
+.kit-fields .field select { padding-right: 32px; }
+.kit-fields .kit-field:last-child select { margin-bottom: 0; }
 .summary__sizes { position: relative; margin-bottom: 36px; }
 .size-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .size-btn { min-width: 44px; height: 34px; padding: 0 12px; background: var(--bg-soft); border: 1px solid var(--bg-soft); font: 400 14px/20px var(--font-heading); }

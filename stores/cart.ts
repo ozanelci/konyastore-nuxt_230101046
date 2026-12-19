@@ -7,7 +7,7 @@ const MAX_QTY = 10
 export type AddToCartInput = Omit<CartItem, 'key' | 'quantity'> & { quantity?: number }
 
 const lineKey = (i: Pick<CartItem, 'productId' | 'size' | 'color' | 'customPrint'>) =>
-  [i.productId, i.size ?? '-', i.color ?? '-', i.customPrint ? `${i.customPrint.number}-${i.customPrint.name}` : ''].join('|')
+  [i.productId, i.size ?? '-', i.color ?? '-', i.customPrint ? `${i.customPrint.number}-${i.customPrint.name}-${i.customPrint.sponsor ? 's' : ''}` : ''].join('|')
 
 /** Sepet: misafirken localStorage'da, giriş yapınca Firestore carts/{uid} belgesinde tutulur */
 export const useCartStore = defineStore('cart', () => {

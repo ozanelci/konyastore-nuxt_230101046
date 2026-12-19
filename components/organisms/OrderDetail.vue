@@ -8,7 +8,7 @@ const lines = computed(() => props.order.lines.map((l, i) => ({
   name: l.name,
   quantity: l.quantity,
   total: l.total,
-  variant: [l.color, l.size, l.customPrint ? `${l.customPrint.name} ${l.customPrint.number}` : null].filter(Boolean).join(' / ') || null,
+  variant: [l.color, l.size, formatPrint(l.customPrint)].filter(Boolean).join(' / ') || null,
 })))
 const a = computed(() => props.order.address)
 </script>

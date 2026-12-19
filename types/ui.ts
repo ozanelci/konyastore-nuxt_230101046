@@ -22,3 +22,11 @@ export interface BreadcrumbItem {
   label: string
   to?: string
 }
+
+/** Forma ürün sayfasındaki kişiselleştirme alanlarının değeri */
+export interface JerseyPrintValue {
+  name: string
+  number: string
+  /** 'yok' | 'var' (select değeri) */
+  sponsor: string
+}

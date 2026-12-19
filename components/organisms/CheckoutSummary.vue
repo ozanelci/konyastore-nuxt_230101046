@@ -8,7 +8,7 @@ const couponError = ref('')
 function apply() { couponError.value = cart.applyCoupon(code.value); if (!couponError.value) code.value = '' }
 const lines = computed(() => cart.items.map((i) => ({
   key: i.key, name: i.name, quantity: i.quantity, total: i.unitPrice * i.quantity,
-  variant: [i.color, i.size, i.customPrint ? `${i.customPrint.name} ${i.customPrint.number}` : null].filter(Boolean).join(' / ') || null,
+  variant: [i.color, i.size, formatPrint(i.customPrint)].filter(Boolean).join(' / ') || null,
 })))
 </script>
 

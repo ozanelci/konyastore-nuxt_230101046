@@ -36,7 +36,8 @@ export interface CartItem {
   quantity: number
   size: string | null
   color: string | null
-  customPrint: { name: string; number: string; extra: number } | null
+  /** Forma baskısı: sırt ismi, numara, sponsor logosu ve birim fiyata eklenen ücret (eski kayıtlarda sponsor yok) */
+  customPrint: { name: string; number: string; extra: number; sponsor?: boolean } | null
 }
 
 export interface CartTotals {

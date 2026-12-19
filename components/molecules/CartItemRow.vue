@@ -14,7 +14,7 @@ const qty = computed({ get: () => props.item.quantity, set: (v: number) => emit(
     <div class="mini-line__info">
       <NuxtLink :to="url" class="mini-line__name" @click="emit('navigate')">{{ props.item.name }}</NuxtLink>
       <small v-if="props.item.color || props.item.size">{{ [props.item.color, props.item.size].filter(Boolean).join(' / ') }}</small>
-      <small v-if="props.item.customPrint">Baskı: {{ props.item.customPrint.name }} / {{ props.item.customPrint.number }}</small>
+      <small v-if="formatPrint(props.item.customPrint)">{{ formatPrint(props.item.customPrint) }}</small>
       <div class="mini-line__row">
         <QuantitySelector v-model="qty" small />
         <b>{{ formatPrice(props.item.unitPrice * props.item.quantity) }}</b>

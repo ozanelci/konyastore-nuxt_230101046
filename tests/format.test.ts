@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discountRate, formatPrice } from '~/utils/format'
+import { discountRate, formatPrice, formatPrint } from '~/utils/format'
 
 describe('formatPrice', () => {
   it('Türkçe binlik ayırıcı ve ₺ ile biçimler (eski projedeki gibi)', () => {
@@ -19,5 +19,14 @@ describe('discountRate', () => {
   it('indirim yüzdesini yuvarlar', () => {
     expect(discountRate(700, 1000)).toBe(30)
     expect(discountRate(1680, 2400)).toBe(30)
+  })
+})
+
+describe('formatPrint', () => {
+  it('boş ya da eksik baskı bilgisini doğru yazar', () => {
+    expect(formatPrint(null)).toBeNull()
+    expect(formatPrint({ name: '', number: '', sponsor: false })).toBeNull()
+    expect(formatPrint({ name: 'KONYA', number: '42' })).toBe('Baskı: KONYA / 42')
+    expect(formatPrint({ name: '', number: '7', sponsor: true })).toBe('Baskı: 7 / Sponsorlu')
   })
 })

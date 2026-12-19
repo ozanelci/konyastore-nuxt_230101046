@@ -43,7 +43,7 @@ useSeoMeta({ title: 'Sepetim', robots: 'noindex' })
                   <NuxtLink :to="url(item.slug)">{{ item.name }}</NuxtLink>
                   <small v-if="item.color">Renk: {{ item.color }}</small>
                   <small v-if="item.size">Beden: {{ item.size }}</small>
-                  <small v-if="item.customPrint">Baskı: {{ item.customPrint.name }} / {{ item.customPrint.number }}</small>
+                  <small v-if="formatPrint(item.customPrint)">{{ formatPrint(item.customPrint) }}</small>
                 </td>
                 <td data-label="Fiyat">{{ formatPrice(item.unitPrice) }}</td>
                 <td data-label="Adet"><QuantitySelector :model-value="item.quantity" @update:model-value="(q: number) => cart.setQuantity(item.key, q)" /></td>
