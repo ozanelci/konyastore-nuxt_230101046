@@ -32,6 +32,7 @@ useSeoMeta({ title: 'Beğendiklerim', robots: 'noindex' })
   <div>
     <PageHeader title="Beğendiklerim" home-label="Anasayfa" :show-title="false" />
     <div class="container wishlist">
+      <h1 class="sr-only">Beğendiklerim</h1>
       <div v-if="status === 'pending' && favorites.count && !products.length" class="data-state"><AppSpinner /> Yükleniyor…</div>
       <div v-else-if="error" class="data-state">
         <p>Ürünler yüklenemedi.</p>

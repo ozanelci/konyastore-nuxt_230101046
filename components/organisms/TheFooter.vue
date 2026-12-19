@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const catalog = useCatalogStore()
+// Header ile aynı anahtar: istek tekrarlanmaz, ama SSR'da footer da menünün gelmesini bekler (hidrasyon uyuşmazlığı olmaz)
+await useAsyncData('navigation', () => catalog.fetchNavigation().then(() => true))
 const year = new Date().getFullYear()
 const footerCategories = computed(() => catalog.menu.map((m) => ({ name: m.name, link: m.link })))
 </script>

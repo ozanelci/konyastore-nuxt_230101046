@@ -16,6 +16,7 @@ usePageSeo({
   <div>
     <PageHeader title="Mağazalarımız" home-label="Anasayfa" :show-title="false" />
     <div class="container stores">
+      <h1 class="sr-only">Mağazalarımız</h1>
       <DataState :pending="status === 'pending'" :error="error" :empty="!stores.length" empty-title="Mağaza bilgisi bulunamadı." @retry="refresh()">
         <section v-for="s in stores" :key="s.slug" class="store">
           <AccentTitle :before="split(s.name).first" :accent="split(s.name).rest" />
