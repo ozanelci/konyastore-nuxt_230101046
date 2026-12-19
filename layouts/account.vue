@@ -15,5 +15,7 @@
     </main>
     <TheFooter />
     <MiniCart />
+    <CampaignPopup />
+    <FloatingButtons />
   </div>
 </template>
