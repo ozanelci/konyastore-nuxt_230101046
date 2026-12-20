@@ -40,23 +40,30 @@ const json = <T>(file: string): T => JSON.parse(readFileSync(resolve(ROOT, 'serv
 // ---------------------------------------------------------------------------------------------
 // Sabit stil satırları (her prompt'un sonuna eklenir → iki araçta da aynı görünüm)
 // ---------------------------------------------------------------------------------------------
+/** Kulüp arması: Konya'nın simgesi çift başlı kartalın özgün, sade bir çizimi (gerçek kulüp logosu kopyalanmaz) */
+export const ARMA =
+  'The club badge ("eagle badge") is a round white badge with a thin kelly green outer ring and, in the centre, a simple flat original green double-headed eagle silhouette in Seljuk style ' +
+  '(one body, two heads looking left and right, wings spread symmetrically). The badge contains no letters, no numbers and no text. '
+
 export const STIL_URUN =
   'Photorealistic e-commerce catalogue photo for a football club fan store, in the style of a 3D ghost-mannequin studio render: ' +
   'one single product, front view, perfectly centred, on a pure white seamless background (#ffffff) with only a very soft shadow, ' +
   'even soft studio light, crisp fabric texture and stitching. Club colours: kelly green (#13875a) and white. ' +
   'The product fills about 75% of the frame width and is fully visible with clear empty margin above and below (the photo is also shown cropped to a square). ' +
-  'Wherever a badge appears use only a small plain green shield emblem with a thin white inner outline and no letters. ' +
+  ARMA +
+  'Wherever a badge appears use only this eagle badge. ' +
   'No real club crest, no brand logo, no sponsor, no letters, no numbers, no text, no watermark, no people, no hands, no extra props.'
 
 export const STIL_FORMA =
   'Photorealistic 3D ghost-mannequin render of a football jersey, perfectly centred, on a pure black background (#000000), ' +
   'soft frontal studio light, crisp fabric texture, short sleeves spread naturally, the jersey fills about 80% of the frame height. ' +
-  'Only a small plain green shield emblem with a thin white inner outline as badge (front only). ' +
+  ARMA +
+  'Only a small eagle badge on the left chest (front only). ' +
   'No real club crest, no brand logo, no sponsor, no letters, no numbers, no text, no watermark.'
 
 export const STIL_SAHNE =
   'Photorealistic advertising photograph for a football club fan store, green and white colour palette, natural light and skin tones, high detail. ' +
-  'All people are fictional models, not real footballers or celebrities. Clothing has at most a small plain green shield emblem. ' +
+  'All people are fictional models, not real footballers or celebrities. Clothing has at most a small round white badge with a simple green double-headed eagle silhouette (no letters). ' +
   'No real club crest, no brand logo, no sponsor, no letters, no numbers, no text, no watermark.'
 
 // ---------------------------------------------------------------------------------------------
@@ -74,86 +81,86 @@ const DETAY: Record<string, string> = { yesil: 'white', beyaz: 'kelly green', si
 /** Ürün adının renk öncesi kısmı → tasarım tarifi (eski projedeki benzer ürün fotoğrafı parantez içinde not edildi) */
 const TASARIM: Record<string, string> = {
   // eski: 26-27 yeşil forma ön satış görseli
-  'İç Saha Maç Forması': 'short-sleeve football home match jersey in {C} with a subtle tonal wavy pattern woven into the fabric, {A} V-neck collar and {A} sleeve cuffs, small shield emblem on the left chest',
+  'İç Saha Maç Forması': 'short-sleeve football home match jersey in {C} with a subtle tonal wavy pattern woven into the fabric, {A} V-neck collar and {A} sleeve cuffs, small eagle badge on the left chest',
   // eski: Şehr-i Beyaz forma (ince çizgili)
-  'Deplasman Maç Forması': 'short-sleeve away match jersey in {C} with thin vertical {A} pinstripes, {A} V-neck collar and {A} sleeve cuffs, small shield emblem on the left chest',
+  'Deplasman Maç Forması': 'short-sleeve away match jersey in {C} with thin vertical {A} pinstripes, {A} V-neck collar and {A} sleeve cuffs, small eagle badge on the left chest',
   // eski: Payitaht çubuklu forma
-  'Üçüncü Forma': 'short-sleeve third kit jersey with bold vertical stripes of equal width in {C} and {A}, solid {C} polo collar with a short button placket, small shield emblem on the left chest',
-  'Kaleci Forması': 'long-sleeve goalkeeper jersey in {C} with a subtle geometric tonal print, padded elbows, crew neck with {A} trim, small shield emblem on the left chest',
+  'Üçüncü Forma': 'short-sleeve third kit jersey with bold vertical stripes of equal width in {C} and {A}, solid {C} polo collar with a short button placket, small eagle badge on the left chest',
+  'Kaleci Forması': 'long-sleeve goalkeeper jersey in {C} with a subtle geometric tonal print, padded elbows, crew neck with {A} trim, small eagle badge on the left chest',
   // eski: maç önü eşofman üstü (kırık cam desenli)
   'Isınma Tişörtü': 'short-sleeve pre-match warm-up top in {C} with an angular shattered-glass graphic pattern in darker and lighter tones of the same colour, {A} crew neck trim',
   // eski: 26-27 maç şortu
-  'Maç Şortu': 'football match shorts in {C}, elastic waistband with drawcord, {A} side panel on each leg, small shield emblem on the lower left leg',
+  'Maç Şortu': 'football match shorts in {C}, elastic waistband with drawcord, {A} side panel on each leg, small eagle badge on the lower left leg',
   // eski: damalı forma
   'Geçen Sezon Forma': 'short-sleeve previous-season match jersey with a {C} and {A} checkerboard pattern on the front, solid {C} sleeves and crew neck',
-  'Antrenman Tişörtü': 'technical training t-shirt in {C}, crew neck, {A} raglan shoulder panels, breathable mesh side panels, small shield emblem on the left chest',
+  'Antrenman Tişörtü': 'technical training t-shirt in {C}, crew neck, {A} raglan shoulder panels, breathable mesh side panels, small eagle badge on the left chest',
   // eski: antrenman yağmurluk / eşofman üst (yan panelli)
-  'Antrenman Eşofman Üstü': 'full-zip training track jacket in {C} with {A} side panels and {A} under-sleeve inserts, stand-up collar, two zip pockets, small shield emblem on the left chest',
-  'Kamp Eşofman Altı': 'slim tapered training track pants in {C}, full length front view, elastic waistband with drawcord, zip pockets, zipped ankle cuffs, thin {A} piping along the side seams, small shield emblem on the left thigh',
+  'Antrenman Eşofman Üstü': 'full-zip training track jacket in {C} with {A} side panels and {A} under-sleeve inserts, stand-up collar, two zip pockets, small eagle badge on the left chest',
+  'Kamp Eşofman Altı': 'slim tapered training track pants in {C}, full length front view, elastic waistband with drawcord, zip pockets, zipped ankle cuffs, thin {A} piping along the side seams, small eagle badge on the left thigh',
   // eski: premium polo t-shirt
-  'Kamp Polo Tişört': 'pique polo shirt in {C} with a three-button placket, ribbed collar and sleeve cuffs with a thin {A} tipping stripe, small shield emblem on the left chest',
+  'Kamp Polo Tişört': 'pique polo shirt in {C} with a three-button placket, ribbed collar and sleeve cuffs with a thin {A} tipping stripe, small eagle badge on the left chest',
   // eski: seremoni ceketi banner'ındaki fermuarlı ceket
-  'Seremoni Ceketi': 'pre-match anthem ceremony jacket in {C}, full zip, stand-up collar, smooth slightly glossy woven fabric, thin {A} stripe down each sleeve, small shield emblem on the left chest',
+  'Seremoni Ceketi': 'pre-match anthem ceremony jacket in {C}, full zip, stand-up collar, smooth slightly glossy woven fabric, thin {A} stripe down each sleeve, small eagle badge on the left chest',
   // eski: sweatshirt gri / yeşil (kapüşonlu, yan panelli)
-  'Kapüşonlu Sweatshirt': 'pullover hoodie in {C} with a short quarter zip at the neck, kangaroo pocket, {A} contrast side panels, small shield emblem on the left chest',
-  'Arma Baskılı Sweatshirt': 'crew neck sweatshirt in {C} with one large printed shield emblem (plain, no letters) in the centre of the chest, ribbed cuffs and hem',
+  'Kapüşonlu Sweatshirt': 'pullover hoodie in {C} with a short quarter zip at the neck, kangaroo pocket, {A} contrast side panels, small eagle badge on the left chest',
+  'Arma Baskılı Sweatshirt': 'crew neck sweatshirt in {C} with one large printed {A} double-headed eagle with spread wings (no badge ring, no letters) in the centre of the chest, like a vintage college print, ribbed cuffs and hem',
   // eski: grafiti tişört
   'Pamuklu Tişört': 'relaxed-fit cotton crew neck t-shirt in {C} with a bold graffiti-style abstract brush-stroke graphic across the chest in {A} (shapes only, no letters)',
-  'Polo Yaka Tişört': 'classic cotton polo shirt in {C} with {A} collar tipping and {A} sleeve cuff stripes, small embroidered shield emblem on the left chest',
+  'Polo Yaka Tişört': 'classic cotton polo shirt in {C} with {A} collar tipping and {A} sleeve cuff stripes, small embroidered eagle badge on the left chest',
   // eski: Line mont / Dream uzun mont
-  'Şişme Mont': 'hooded quilted puffer jacket in {C}, horizontal quilting, full zip with storm flap, two large flap pockets, small shield emblem on the left chest',
+  'Şişme Mont': 'hooded quilted puffer jacket in {C}, horizontal quilting, full zip with storm flap, two large flap pockets, small eagle badge on the left chest',
   'Yağmurluk': 'lightweight hooded rain jacket in {C} made of smooth water-repellent nylon, {A} shoulder panels, full zip, elastic cuffs',
   // eski: Line şişme yelek
-  'Şişme Yelek': 'quilted puffer vest (sleeveless gilet) in {C}, stand-up collar, full zip, two chest flap pockets, small shield emblem on the left chest',
-  'Polar Ceket': 'soft fleece half-zip pullover in {C}, stand-up collar, {A} zip and {A} zip-garage, small shield emblem on the left chest',
+  'Şişme Yelek': 'quilted puffer vest (sleeveless gilet) in {C}, stand-up collar, full zip, two chest flap pockets, small eagle badge on the left chest',
+  'Polar Ceket': 'soft fleece half-zip pullover in {C}, stand-up collar, {A} zip and {A} zip-garage, small eagle badge on the left chest',
   'Eşofman Takımı': 'two-piece tracksuit set in {C} with {A} piping: zip-up jacket on the upper half and the matching jogger pants on the lower half of the frame, both ghost-mannequin, neatly aligned',
   // eski: kapri short
   'Kapri': 'below-knee capri shorts in {C}, drawcord waist, two side pockets, small woven tab label on the hem',
-  'Kadın Sweatshirt': "women's cropped crew neck sweatshirt in {C}, soft brushed fabric, ribbed hem, fitted female cut, small shield emblem on the left chest",
+  'Kadın Sweatshirt': "women's cropped crew neck sweatshirt in {C}, soft brushed fabric, ribbed hem, fitted female cut, small eagle badge on the left chest",
   // eski: kadın grafiti tişört
   'Kadın Tişört': "women's fitted cotton t-shirt in {C}, female cut, with a graffiti-style abstract brush-stroke graphic across the chest in {A} (shapes only, no letters)",
-  'Çocuk Forması': "kids' size short-sleeve home match jersey in {C} with a subtle tonal wavy pattern, {A} V-neck collar and {A} sleeve cuffs, small shield emblem on the left chest, child proportions",
+  'Çocuk Forması': "kids' size short-sleeve home match jersey in {C} with a subtle tonal wavy pattern, {A} V-neck collar and {A} sleeve cuffs, small eagle badge on the left chest, child proportions",
   'Çocuk Tişört': "kids' cotton t-shirt in {C} with a playful printed cartoon football graphic in {A} (no letters)",
-  'Çocuk Sweatshirt': "kids' hoodie in {C} with soft lining, kangaroo pocket, {A} drawcords, small shield emblem on the left chest",
+  'Çocuk Sweatshirt': "kids' hoodie in {C} with soft lining, kangaroo pocket, {A} drawcords, small eagle badge on the left chest",
   'Çocuk Eşofman Takımı': "kids' two-piece tracksuit set in {C} with {A} side stripes: zip jacket on the upper half and jogger pants on the lower half of the frame, neatly aligned",
   // eski: çocuk mont ceket
-  'Çocuk Mont': "kids' padded hooded winter coat in {C}, full zip with snap placket, {A} ribbed cuffs and hem, small shield emblem on the left chest",
+  'Çocuk Mont': "kids' padded hooded winter coat in {C}, full zip with snap placket, {A} ribbed cuffs and hem, small eagle badge on the left chest",
   // eski: bebek tulum yeşil / beyaz
-  'Bebek Tulum': 'baby long-sleeve romper with legs in {C}, snap buttons down the front, small shield emblem on the chest, laid flat',
-  'Bebek Body Seti': 'set of three short-sleeve baby bodysuits fanned out flat: one in {C}, one in {A}, one with {C} and {A} stripes, small shield emblem on each',
+  'Bebek Tulum': 'baby long-sleeve romper with legs in {C}, snap buttons down the front, small eagle badge on the chest, laid flat',
+  'Bebek Body Seti': 'set of three short-sleeve baby bodysuits fanned out flat: one in {C}, one in {A}, one with {C} and {A} stripes, small eagle badge on each',
   // eski: hastane çıkışı 7'li set
   'Hastane Çıkışı Seti': 'seven-piece newborn going-home set laid flat and neatly arranged: hat, mittens, jacket, pants, bodysuit, bib and a small blanket, all in {C} with a scattered tiny {A} star pattern',
   // eski: pamuklu bebek battaniyesi (damalı)
-  'Bebek Battaniyesi': 'soft double-layer baby blanket with a large {C} and {A} checkerboard pattern, neatly folded with one corner turned, small shield emblem on the corner',
+  'Bebek Battaniyesi': 'soft double-layer baby blanket with a large {C} and {A} checkerboard pattern, neatly folded with one corner turned, small eagle badge on the corner',
   // eski: tek kişilik nevresim beyaz (çapraz çizgili)
-  'Tek Kişilik Nevresim Takımı': 'single duvet cover set seen from above: duvet cover in {C} with three bold diagonal {A} stripes and a large plain shield emblem, matching pillowcase at the top',
-  'Logolu Kupa': 'ceramic coffee mug in {C} with a printed plain shield emblem, handle on the right',
-  'Termos Bardak': 'double-wall stainless steel travel tumbler with a lid, matte {C} finish, small shield emblem',
+  'Tek Kişilik Nevresim Takımı': 'single duvet cover set seen from above: duvet cover in {C} with three bold diagonal {A} stripes and a large eagle badge, matching pillowcase at the top',
+  'Logolu Kupa': 'ceramic coffee mug in {C} with a printed eagle badge, handle on the right',
+  'Termos Bardak': 'double-wall stainless steel travel tumbler with a lid, matte {C} finish, small eagle badge',
   // eski: KS logolu şemsiye
-  'Şemsiye': 'open automatic umbrella in {C} with one {A} panel and a small shield emblem, curved wooden handle, seen slightly from below',
-  'Kalemlik': 'round metal desk pen holder cup in {C} with a {A} vertical stripe band and small shield emblem, a few pens inside',
-  'Duvar Saati': 'round wall clock with a {C} face and {A} rim, simple tick marks without numbers, shield emblem in the centre, black hands',
+  'Şemsiye': 'open automatic umbrella in {C} with one {A} panel and a small eagle badge, curved wooden handle, seen slightly from below',
+  'Kalemlik': 'round metal desk pen holder cup in {C} with a {A} vertical stripe band and small eagle badge, a few pens inside',
+  'Duvar Saati': 'round wall clock with a {C} face and {A} rim, simple tick marks without numbers, eagle badge in the centre, black hands',
   // eski: polo forma oto kokusu
   'Oto Kokusu': 'flat cardboard car air freshener shaped like a small football jersey in {C} with {A} collar, hanging from a thin elastic string',
   // eski: i-lighter çakmak (çizgili)
-  'Çakmak': 'refillable lighter standing upright with {C} and {A} vertical stripes and a small shield emblem, black cap',
+  'Çakmak': 'refillable lighter standing upright with {C} and {A} vertical stripes and a small eagle badge, black cap',
   // eski: KS atkı (çapraz duran)
-  'Taraftar Atkısı': 'knitted fan scarf in {C} with {A} border stripes and short fringed ends, laid diagonally across the frame, small shield emblem at one end',
+  'Taraftar Atkısı': 'knitted fan scarf in {C} with {A} border stripes and short fringed ends, laid diagonally across the frame, small eagle badge at one end',
   // eski: çubuklu şal
   'Çubuklu Şal': 'silky fan shawl with vertical {C} and {A} stripes and fringed ends, folded and loosely draped',
   // eski: KS taraftar bere (çizgili)
-  'Bere': 'knitted cuffed beanie with horizontal {C} and white stripes and a pom-pom on top, small woven shield tab on the cuff',
-  'Şapka': 'baseball cap in {C} with curved brim, embroidered shield emblem on the front panel, three-quarter view',
-  'Cüzdan': 'faux leather bifold wallet in {C}, slightly open to show card slots, small embossed shield emblem',
-  'Anahtarlık': 'metal keyring with a shield-shaped pendant in {C} enamel with a thin white outline, silver ring',
+  'Bere': 'knitted cuffed beanie with horizontal {C} and white stripes and a pom-pom on top, small woven green label on the cuff',
+  'Şapka': 'baseball cap in {C} with curved brim, embroidered eagle badge on the front panel, three-quarter view',
+  'Cüzdan': 'faux leather bifold wallet in {C}, slightly open to show card slots, small embossed eagle badge',
+  'Anahtarlık': 'metal keyring with a round enamel pendant showing the eagle badge, silver ring',
   'Kaleci Eldiveni': 'pair of goalkeeper gloves in {C} with white latex palms and a wrist strap, one glove front and one back',
   'Peluş Oyuncak': 'soft plush teddy bear sitting, wearing a tiny {C} football jersey with {A} collar',
   // eski: okula dönüş sırt çantası
-  'Sırt Çantası': 'backpack in {C} with a wide {A} vertical stripe on the front, front zip pocket, padded straps, small shield emblem',
+  'Sırt Çantası': 'backpack in {C} with a wide {A} vertical stripe on the front, front zip pocket, padded straps, small eagle badge',
   // eski: 100x75 bayrak
-  'Taraftar Bayrağı': 'rectangular fan flag, upper half white and lower half {C} (two horizontal bands), large round plain emblem in the centre, hanging flat with slight fabric waves',
+  'Taraftar Bayrağı': 'rectangular fan flag, upper half white and lower half {C} (two horizontal bands), large eagle badge in the centre, hanging flat with slight fabric waves',
   // eski: yeşil beyaz futbol topu
-  'Futbol Topu': 'size 5 stitched football with {C} and white panels and a small shield emblem on one panel',
+  'Futbol Topu': 'size 5 stitched football with {C} and white panels and a small eagle badge on one panel',
 }
 
 interface UrunJson { slug: string; name: string; image: string; colors: Array<{ value: string; label: string }>; imageKind: string }
@@ -181,7 +188,7 @@ const GPT_SABIT = 7 // Formanı Kişiselleştir 6 + ana sayfa üst görseli 1
 const arkaHedef = (on: string) => on.replace(/\.webp$/, '-2.webp')
 /** Ön tarifinden göğüsteki amblemi çıkarır (arkadan görünmez) ve ilk harfi küçültür */
 const arkaTarif = (on: string) => {
-  const t = on.replace(/,?\s*(with )?(a )?small (plain )?shield emblem on the (left )?chest/gi, '')
+  const t = on.replace(/,?\s*(with )?(a )?small (embroidered )?eagle badge on the (left )?chest/gi, '')
   return `a ${t.charAt(0).toLowerCase()}${t.slice(1)}`
 }
 
@@ -256,7 +263,7 @@ function formaSablonlari(): Gorsel[] {
     {
       hedef: `img/forma/${ad}-on.webp`, ad: `${ad}-on`, baslik: `${baslik} — ön`, yer: 'Formanı Kişiselleştir sayfası (ön görünüm)',
       genislik: 900, yukseklik: 1200, arac: 'GPT' as Arac, oran: '1024×1536 (dikey)',
-      prompt: `Front view of a ${tarif}, small shield emblem on the left chest. ${STIL_FORMA}`,
+      prompt: `Front view of a ${tarif}, small eagle badge on the left chest. ${STIL_FORMA}`,
     },
     {
       hedef: `img/forma/${ad}-arka.webp`, ad: `${ad}-arka`, baslik: `${baslik} — arka`, yer: 'Formanı Kişiselleştir sayfası (isim ve numara bu görselin üstüne yazılır)',
@@ -290,7 +297,7 @@ const SAHNELER: Sahne[] = [
     'Bright minimalist white bedroom with a large window on the left, a single bed on the right covered with a white duvet cover with bold green diagonal stripes and a matching pillow, green framed wall art above the bed (abstract, no letters), a small green plant and a white bedside table. The left half of the image is a calm light wall for a title.'],
   // Eski: seremoni-ceketi.jpg
   ['img/banner/slider-seremoni.webp', 'Slider — Seremoni ceketi', 'Ana sayfa geniş slider (1440×800, sol altta başlık)', 1920, 830, 'Gemini', '21:9',
-    'A young adult male model with arms crossed standing on the right third of the frame, wearing a green full-zip ceremony jacket with a small shield emblem, in front of a dark green abstract background with soft glowing curved light shapes. The left half is darker and calm for a title.'],
+    'A young adult male model with arms crossed standing on the right third of the frame, wearing a green full-zip ceremony jacket with a small eagle badge, in front of a dark green abstract background with soft glowing curved light shapes. The left half is darker and calm for a title.'],
   // Eski: kolej-ceketleri.jpg (iki model, siyah ceketler)
   ['img/banner/slider-kis.webp', 'Slider — Kış koleksiyonu', 'Ana sayfa geniş slider (1440×800, sol altta başlık)', 1920, 830, 'Gemini', '21:9',
     'Two young adult male models on a green studio background with large blurred darker green shapes: one on the left in a black quilted puffer vest over a grey hoodie, one on the right in a black varsity jacket with white sleeves. Calm space in the centre-left for a title.'],
@@ -323,11 +330,11 @@ const SAHNELER: Sahne[] = [
   ['img/hakkimizda/forma-uretim.webp', 'Hakkımızda — Doğru kumaş', 'Hakkımızda 2. blok ("Uzun ömürlü ürünler için doğru kumaş")', 1335, 1050, 'Gemini', '5:4',
     'Textile workshop table in soft daylight: rolls of green and white technical jersey fabric, fabric swatches, scissors, a measuring tape and a finished green football jersey neatly folded.'],
   ['img/hakkimizda/istatistik-deneyim.webp', 'Hakkımızda — "+20 yıllık deneyim" kutusu', 'Hakkımızda istatistik ızgarası', 890, 644, 'Gemini', '4:3',
-    'A cream-coloured hoodie with a small embossed tonal shield emblem lying on fresh green grass, a few dry autumn leaves around it, warm low sunlight, top-down view.'],
+    'A cream-coloured hoodie with a small embossed tonal double-headed eagle badge lying on fresh green grass, a few dry autumn leaves around it, warm low sunlight, top-down view.'],
   ['img/hakkimizda/istatistik-magaza.webp', 'Hakkımızda — "3 mağaza" kutusu', 'Hakkımızda istatistik ızgarası', 890, 644, 'Gemini', '4:3',
     'Low-angle close-up of a football pitch with sprinklers watering the grass, empty stadium with green and white seats in the background, bright daylight.'],
   ['img/hakkimizda/istatistik-urun.webp', 'Hakkımızda — "+2000 çeşit ürün" kutusu', 'Hakkımızda istatistik ızgarası', 890, 644, 'Gemini', '4:3',
-    'A black sports duffel bag with a small green shield emblem standing on a wooden bench in a dark locker room, soft moody light from above, lots of dark negative space.'],
+    'A black sports duffel bag with a small green double-headed eagle badge standing on a wooden bench in a dark locker room, soft moody light from above, lots of dark negative space.'],
   ['img/hakkimizda/istatistik-memnuniyet.webp', 'Hakkımızda — "%100 memnuniyet" kutusu', 'Hakkımızda istatistik ızgarası', 890, 644, 'Gemini', '4:3',
     'Close-up of a red line-marking machine painting a fresh white line on green football grass, sunny day, shallow depth of field.'],
   // İsteğe bağlı: Instagram şeridi (dosya yoksa en beğenilen ürün fotoğrafları gösterilir)
