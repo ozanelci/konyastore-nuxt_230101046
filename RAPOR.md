@@ -7,7 +7,7 @@
 Daha önce React ile yaptığım aynı sitenin klonu, gereksinim belgesine göre baştan Nuxt 3 + strict TypeScript ile yazıldı.
 Sonuç: 33 sayfa dosyası, 4 layout, 16 atom / 25 molecule / 36 organism, 6 Pinia store, 7 composable, 4 middleware,
 24 uçlu Express API (108 kurgusal ürün, 8 marka), 6 Firestore koleksiyonu ve güvenlik kuralları, SSR 9 · SSG 13 · CSR 10 rota,
-33 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması,
+35 birim testi, 100'den fazla commit. Eski projeyle 1440 / 768 / 390 px genişlikte sayfa sayfa ekran görüntüsü karşılaştırması,
 ardından canlı konyastore.com.tr ile aynı tarayıcıda yan yana ölçüm yapıldı (bkz. 2.6).
 
 ## 2. Karşılaşılan zorluklar

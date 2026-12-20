@@ -80,7 +80,7 @@ npm run seed           # test kullanıcısı ve örnek veriler
 | `npm run build` | Üretim derlemesi. API çalışmıyorsa geçici başlatır (SSG sayfaları build sırasında API'den veri alır). |
 | `npm run generate` | Statik çıktı (`.output/public`): SSG sayfaları HTML olarak üretilir. |
 | `npm run preview:all` | API + derlenmiş site (`npm run build` sonrası). |
-| `npm run test` | Vitest birim testleri (33 test: yardımcılar, Express API, görsel listesi). |
+| `npm run test` | Vitest birim testleri (35 test: yardımcılar, Express API, görsel listesi ve srcset). |
 | `npm run typecheck` | `vue-tsc` ile tip denetimi (strict). |
 | `npm run data` | Örnek katalog verisini ve renkli yer tutucuları yeniden üretir. |
 | `npm run gorsel-listesi` | `GORSEL-LISTESI.md` dosyasını (her görsel için dosya adı + GPT/Gemini prompt'u) yeniden üretir. |
