@@ -70,11 +70,11 @@ async function placeOrder() {
       createdAt: new Date().toISOString(),
     }
     const id = await useFirestore().createOrder(order)
-    // Kart alanları bellekten de temizlenir
+    // Önce onay sayfasına geçilir (boşalan form/sepet ekranda görünmesin), sonra kart alanları bellekten de temizlenir
+    await navigateTo(`/siparis-onay/${id}`, { replace: true })
     form.reset()
     cart.clear()
     checkout.reset()
-    await navigateTo(`/siparis-onay/${id}`, { replace: true })
   } catch (e) {
     formError.value = firebaseMessage(e)
   } finally {

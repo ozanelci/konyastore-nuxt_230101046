@@ -27,6 +27,8 @@ export function useFormValidation<T extends Record<string, unknown>>(initial: T,
   function reset(next: Partial<T> = {}): void {
     Object.assign(values, initial, next)
     for (const key of Object.keys(errors) as Array<keyof T>) delete errors[key]
+    // Dokunulmuş bilgisi de sıfırlanır; yoksa izleyici boş değerleri yeniden doğrulayıp hata gösterir
+    for (const key of Object.keys(touched) as Array<keyof T>) delete touched[key]
   }
 
   /** Alan bir kez dokunulduktan sonra her değişiklikte yeniden doğrulanır */
