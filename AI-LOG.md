@@ -167,3 +167,12 @@ Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / 
   4 kart öncelikli. Sonuç: 93 / 96 / 94, kategori LCP 2,0 sn, sayfa ağırlığı 1,2 MB → 755 kB.
 - **Değerlendirme:** Genişlikleri `utils/image.ts`'e elle yazmak listeyle çelişme riski taşıyordu; `tests/gorseller.test.ts`'e
   her görselin srcset genişliğinin `liste.ts`'teki hedef genişlikle aynı olduğunu denetleyen test eklendi (35 test).
+
+### 21. Logoya amblem
+- **İstem:** "Gerçek sitede sol üstte amblem var. Hoca telif maddesi koyduysa aynısını yapma, çok benzer bir çift başlı kartal koy."
+- **Çıktı:** PDF Bölüm 3 hedef sitenin logosunu yasakladığı için gerçek logo kullanılmadı. Görsellerdeki armayla aynı tarifte,
+  projeye özgü yalın bir Selçuklu çift başlı kartal SVG'si çizildi (`public/img/logo-kartal.svg`); `AppLogo` üstte amblem, altta
+  site adı olacak şekilde, hedef sitedeki yerleşime (amblem üstte, yazı altta) benzer kuruldu. Amblem yüklenemezse eski yazı logosuna düşer.
+- **Değerlendirme:** İlk denemede amblemle yazı arası 30 px açıldı ve logo kutusundan taştı: `gap: 4cqh` kapsayıcının kendi
+  özelliği olduğu için kendi boyutuna değil görüntü alanına göre hesaplanıyordu. Boşluk çocuk öğeye (`margin-bottom`) taşındı;
+  1440 / 1024 / 375 px'te header ve footer'da kutunun içinde kaldığı ölçülerek doğrulandı.
