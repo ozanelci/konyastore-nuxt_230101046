@@ -1,8 +1,11 @@
 /** Mağaza kimliği ve iş kuralları — iletişim bilgileri eğitim amaçlı yer tutucudur */
 export const SITE = {
   name: 'Konya Store',
-  /** Logo dosyası yolu. Boşken sitenin adı yazı logosu olarak gösterilir (hedef sitenin logosu kullanılmaz). */
-  logo: '',
+  /**
+   * Logodaki amblem: projeye özgü çift başlı kartal (Konya'nın sembolü). Hedef sitenin logosu telif nedeniyle kullanılmaz
+   * (PDF Bölüm 3). Boşsa veya yüklenemezse yalnız yazı logosu gösterilir.
+   */
+  logo: '/img/logo-kartal.svg',
   heroTop: 'KONYA',
   heroBottom: 'STORE',
   announcement: '2.000 TL üzeri alışverişinizde ücretsiz kargo imkânı!',

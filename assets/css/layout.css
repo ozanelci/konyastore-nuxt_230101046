@@ -24,6 +24,11 @@
 /* Logo dosyası yoksa: sitenin adı, logo kutusunu dolduran yazı logosu (kutu boyutu değişmez) */
 .logo__text { display: flex; align-items: center; justify-content: center; font: 800 32px/1 var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--primary); }
 .site-footer .logo__text { color: #000; }
+/* Amblemli logo: kutu yüksekliğinin ~%64'ü kartal, altında site adı; yazı kutu yüksekliğiyle orantılı (cqh) */
+.logo__brand { container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqh; }
+.logo__mark { display: block; width: auto; height: 64cqh; }
+.logo__word { font: 800 19cqh/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.site-footer .logo__word { color: #000; }
 @media (max-width: 1200px) { .logo__text { font-size: 26px; } }
 @media (max-width: 767px) { .logo__text { font-size: 22px; } }
 .site-header__right { display: flex; align-items: center; gap: 12px; margin-left: auto; }

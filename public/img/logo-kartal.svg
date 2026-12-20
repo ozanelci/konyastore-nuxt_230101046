@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Çift başlı kartal (projeye özgü amblem)">
+  <defs>
+    <path id="yarim" d="M60 22C57 22 55 19 54 15C53 11 51.5 7.5 48 6L49.5 2.5L45.5 5C42.5 4.8 40 6 38 8L32.5 9.5C34 10.5 35 12 34.5 14.5L38 12.5C40 13.5 41.5 16 43 18C45 22 49 26 54 29L44 26L32 20L20 13L10 6L3 3.5L7.5 11.5L2.5 13.5L11.5 19L6.5 22L16.5 26.5L12.5 30L24 32.5L21 37L33 38L31 43L43 42L47 47L52 51L49 54L43 59L48 59L45 64L51 61L54 57L56 60L52 68L46 76L53 73L56 79L60 74Z"/>
+  </defs>
+  <g fill="#13875a">
+    <use href="#yarim"/>
+    <use href="#yarim" transform="translate(120 0) scale(-1 1)"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="42.5" cy="9.5" r="1.4"/>
+    <circle cx="77.5" cy="9.5" r="1.4"/>
+  </g>
+</svg>
