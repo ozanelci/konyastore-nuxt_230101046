@@ -142,3 +142,19 @@ Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / 
   `v-model`'e çevrildi. Testte ayrıca API hatası metninin `statusMessage`'a yazıldığı ve konsolda h3 uyarısı ürettiği görüldü;
   metin `message` alanına taşındı. Canlı sitenin Hakkımızda sayfası ölçüm sırasında düzensiz göründüğü (metinler kenara yapışık,
   Instagram görselleri alt alta 1080×1350) için kopyalanmadı; tasarlanmış düzen korundu.
+
+### 19. 154 görselin üretimi (ChatGPT + Gemini)
+- **İstem:** "Görselleri yapmaya devam edelim, benzesin. Gereken ürünlerde çift başlı kartal motifi kullanabilirsin, Konya'nın sembolü çift başlı kartal." / "GPT erken biterse Gemini ile ikiye böl yine."
+- **Çıktı:** `GORSEL-LISTESI.md`'deki 154 görselin tamamı üretildi (ChatGPT 66, Gemini 88). Arma her yerde aynı özgün tarif:
+  beyaz yuvarlak rozet, ince yeşil halka, ortada Selçuklu tarzı yalın çift başlı kartal silueti, yazısız (gerçek kulüp arması
+  kullanılmadı, PDF Bölüm 9). Komutlar iki tarayıcı sekmesinde sırayla gönderildi, her çıktı dosya adıyla indirildi, temas
+  kâğıdıyla (contact sheet) tek tek kontrol edildi ve `npm run gorseller` ile hedef ölçülere kırpılıp `.webp` yapıldı
+  (ürün 900×1200, slider 1920×830, kampanya 1600×500, mağaza 1320×750, Instagram 1080×1350). Sonuç: "Tüm zorunlu görseller yerinde".
+- **Değerlendirme:** İlk denemede armanın düz kalkan olması geliştiriciye "kötü" geldi; özgün kartal rozetine geçildi ve
+  yeşil sweat üzerindeki yeşil baskı kaybolduğu için baskı rengi kontrast renge çevrildi. Üretim sırasında üç hata yakalandı:
+  (1) ChatGPT arayüzü eski sohbetlerin gizli kopyalarını sayfada tuttuğu için bazı komutlar yanlış sohbete gitti, kaleci formaları
+  üçüncü forma gibi çıktı ve "geçen sezon beyaz" yeşilin aynısı (aynı bayt boyutu) indi; yalnız görünür öğeleri okuyan yardımcılarla
+  düzeltildi ve bu görseller yeniden üretildi. (2) Gemini sıra çalıştırıcısı serbest metin (RAW) komutlarını tanımıyordu, sahne
+  yerine "arkadan göster" komutu gitti ve 3 slider ile popup alakasız lacivert formalar olarak çıktı; temas kâğıdında yakalandı,
+  çalıştırıcı düzeltildi, dördü 21:9 olarak yeniden üretildi. (3) Bağlantı kopmasında yarım kalan iki görsel sayfadan kurtarıldı.
+  Yanlış hiçbir çıktı projeye alınmadı.

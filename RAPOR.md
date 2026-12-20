@@ -14,7 +14,8 @@ ardından canlı konyastore.com.tr ile aynı tarayıcıda yan yana ölçüm yap�
 
 1. **Birebir benzerlik ile telif kuralının çatışması.** Eski projede hedef sitenin gerçek fotoğrafları ve metinleri vardı; yeni projede
    bunlar kullanılamaz. Yerleşimi birebir korurken içeriği kurgusal üretmek gerekti: ürünler bir betikle üretildi, metinler yeniden yazıldı,
-   görseller yapay zekayla üretilecek. Görsel gelene kadar sayfa düzeni bozulmasın diye ürün türüne ve rengine göre yer tutucular yapıldı.
+   görseller yapay zekayla üretildi (154 görsel: ChatGPT 66, Gemini 88; arma her yerde özgün, yazısız çift başlı kartal rozeti).
+   Görseller gelene kadar sayfa düzeni bozulmasın diye ürün türüne ve rengine göre yer tutucular kullanıldı.
 2. **SSR ile tarayıcıya özel verinin birlikte çalışması.** Sepet `localStorage`'da, oturum Firebase'de; ikisi de sunucuda yok. Sunucunun ve
    tarayıcının aynı HTML'i üretmesi için oturumun hidrasyondan sonra başlaması gerekti. Ancak CSR sayfalarında middleware oturumu
    beklediği için bu kez sayfalar boş kaldı. Çözüm, sayfanın nasıl çizildiğine göre oturumu farklı zamanda başlatmak oldu.
