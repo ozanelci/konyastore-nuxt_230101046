@@ -203,9 +203,8 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
 
 ## 8. Bilinen eksikler
 
-- **Görseller:** Ürün, banner, kampanya, mağaza ve Hakkımızda fotoğrafları henüz yer tutucu (136 zorunlu görsel). Prompt'lar
-  `GORSEL-LISTESI.md`'de; üretilen dosyalar `gorseller-ham/` klasörüne atılıp `npm run gorseller` çalıştırılınca
-  API yeniden başlatıldığında kendiliğinden görünür.
+- **Görseller:** 154 görselin tamamı yapay zekâyla üretildi ve eklendi (ChatGPT 66, Gemini 88; bkz. `GORSEL-LISTESI.md`, AI-LOG 19).
+  Hedef sitenin fotoğrafları kullanılmadı. Görseller özgün olduğu için ürünler hedef sitedekilerle birebir aynı görünmez.
 - **Misafir ödeme yok:** Siparişler Firestore'da kullanıcıya bağlı tutulduğu için ödeme adımları giriş ister (hedef sitede misafir ödeme var).
 - **Google ile giriş** (isteğe bağlı madde) eklenmedi; yalnızca e-posta/şifre.
 - Ödeme, kargo takibi, parola sıfırlama e-postası dışındaki e-postalar, iletişim / insan kaynakları formlarının gönderimi simülasyondur.
