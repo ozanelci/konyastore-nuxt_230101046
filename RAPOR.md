@@ -24,7 +24,8 @@ ardından canlı konyastore.com.tr ile aynı tarayıcıda yan yana ölçüm yap�
 4. **Görsel karşılaştırmanın elle yapılamayacak kadar büyük olması.** 20'den fazla sayfa × 3 genişlik. Tarayıcı otomasyonuyla iki siteden
    tam sayfa görüntü alınıp yan yana birleştirildi; yükseklik farkı büyük olan sayfalardan başlanarak farklar kapatıldı.
 5. **Performans.** İlk ölçümde Lighthouse performansı 55-63'tü. Sorunun JS'den çok sıkıştırılmamış dosyalar ve her sayfaya gömülen
-   CSS olduğu ölçülerek bulundu; iki ayarla 90-98'e çıktı (yer tutucu görsellerle; gerçek fotoğraflar eklenince yeniden ölçülmeli).
+   CSS olduğu ölçülerek bulundu; iki ayarla 90-98'e çıktı. Gerçek görseller eklenince 79-92'ye düştü (mobilde 900 px'lik ürün
+   fotoğrafı iniyordu); her görselin yarı boyutlu kopyası ve `srcset` ile 93-96'ya geri çıktı.
 6. **Hedef sitenin değişmiş olması.** Eski proje sitenin önceki hâline göre yapılmıştı. Canlı siteyle aynı tarayıcıda, aynı genişlikte
    (1440 ve 390 px) öğe konumları ve yazı ölçüleri tek tek okunarak karşılaştırıldı (otomatik istek/scraping yok, sayfalar elle açıldı).
    Ana sayfa ve kategori 1-7 px içinde çıktı; forma sayfalarındaki kişiselleştirme alanları (sırt ismi, numara, sponsor +300 ₺),

@@ -158,3 +158,12 @@ Biçim: **İstem (özet)** → **Çıktı** → **Değerlendirme** → **Elle / 
   yerine "arkadan göster" komutu gitti ve 3 slider ile popup alakasız lacivert formalar olarak çıktı; temas kâğıdında yakalandı,
   çalıştırıcı düzeltildi, dördü 21:9 olarak yeniden üretildi. (3) Bağlantı kopmasında yarım kalan iki görsel sayfadan kurtarıldı.
   Yanlış hiçbir çıktı projeye alınmadı.
+
+### 20. Gerçek görsellerle Lighthouse ve srcset
+- **İstem:** "Görseller eklendi, performansı gerçek fotoğraflarla yeniden ölç."
+- **Çıktı:** Ölçüm (mobil, production): ana sayfa 87, kategori 79, ürün 92; kategori LCP 5,1 sn. Sebep: mobilde ~190 px'lik kartlara
+  900×1200 fotoğraf iniyordu ve ilk satırın görselleri `loading="lazy"` idi. `gorselleri-isle` her görselin yarı genişlikte `-k`
+  kopyasını da üretiyor; `AppImage` atomu `srcset`/`sizes` ve `priority` (eager + `fetchpriority="high"`) aldı; listelemede ilk
+  4 kart öncelikli. Sonuç: 93 / 96 / 94, kategori LCP 2,0 sn, sayfa ağırlığı 1,2 MB → 755 kB.
+- **Değerlendirme:** Genişlikleri `utils/image.ts`'e elle yazmak listeyle çelişme riski taşıyordu; `tests/gorseller.test.ts`'e
+  her görselin srcset genişliğinin `liste.ts`'teki hedef genişlikle aynı olduğunu denetleyen test eklendi (35 test).

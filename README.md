@@ -197,7 +197,7 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
   görsel listesi: her ürünün ve verideki her fotoğraf yolunun prompt'u var, dosya adları benzersiz).
 - `npm run typecheck` — strict TypeScript, 0 hata; kodda açık `any` yok.
 - `npm run build` ve `npm run generate` hatasız; production modunda SSR sayfalarında hidrasyon uyarısı ve konsol hatası yok.
-- Lighthouse (mobil, production; ana sayfa / kategori / ürün): performans 96 / 90 / 98, erişilebilirlik 92 / 94 / 100, en iyi uygulamalar 100, SEO 100.
+- Lighthouse (mobil, production, 154 gerçek görselle; ana sayfa / kategori / ürün): performans 93 / 96 / 94, erişilebilirlik 92 / 94 / 100, en iyi uygulamalar 100, SEO 100.
   Ölçüm yer tutucu görsellerle yapıldı; fotoğraflar eklenince yeniden ölçülmeli.
 - Uçtan uca akış (Firebase Emulator ile) elle ve tarayıcı otomasyonuyla denendi: giriş → ürün → sepet → kupon → adres → kargo → ödeme → sipariş onayı → sipariş iptali.
 

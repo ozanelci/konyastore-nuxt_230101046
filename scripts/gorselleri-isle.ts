@@ -2,7 +2,8 @@
  * gorseller-ham/ klasörüne atılan yapay zekâ görsellerini siteye yerleştirir.
  *
  * - Dosya adı GORSEL-LISTESI.md'deki "Dosya adı" ile aynı olmalı (uzantı serbest: png, jpg, jpeg, webp).
- * - Her görsel hedef boyuta ortadan kırpılır (cover), .webp (kalite 80) olarak public/img/... altına yazılır.
+ * - Her görsel hedef boyuta ortadan kırpılır (cover), .webp (kalite 80) olarak public/img/... altına yazılır;
+ *   yanına mobil için yarı genişlikte "-k" kopyası da yazılır (srcset, bkz. utils/image.ts).
  * - Eksik kalan ve listede olmayan (adı yanlış yazılmış) dosyalar raporlanır.
  *
  * Çalıştırma: npm run gorseller   (isteğe bağlı: npm run gorseller -- --kaynak D:/indirilenler)
@@ -36,13 +37,17 @@ for (const dosya of dosyalar) {
   if (!g) { tanimsiz.push(dosya); continue }
   const cikti = resolve(ROOT, 'public', g.hedef)
   mkdirSync(dirname(cikti), { recursive: true })
-  await sharp(resolve(KAYNAK, dosya))
+  const kirpilmis = sharp(resolve(KAYNAK, dosya))
     .rotate()
     .resize(g.genislik, g.yukseklik, { fit: 'cover', position: 'centre' })
-    .webp({ quality: 80 })
-    .toFile(cikti)
+  await kirpilmis.clone().webp({ quality: 80 }).toFile(cikti)
+  // Yarı genişlikte "-k" kopyası: küçük ekranlarda srcset ile bu indirilir (utils/image.ts)
+  await kirpilmis.clone()
+    .resize(Math.round(g.genislik / 2), Math.round(g.yukseklik / 2))
+    .webp({ quality: 78 })
+    .toFile(cikti.replace(/\.webp$/, '-k.webp'))
   islenen++
-  console.log(`✔ ${dosya} → public/${g.hedef}`)
+  console.log(`✔ ${dosya} → public/${g.hedef} (+ -k)`)
 }
 
 const eksik = liste.filter((g) => !g.istege && !existsSync(resolve(ROOT, 'public', g.hedef)))

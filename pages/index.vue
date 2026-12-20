@@ -32,7 +32,7 @@ usePageSeo({
 
       <div class="cat-banners">
         <NuxtLink v-for="b in byPlacement('category-strip')" :key="b.id" :to="b.link" class="cat-banner" :aria-label="b.title">
-          <AppImage :src="b.image" :alt="b.title" ratio="1 / 1" />
+          <AppImage :src="b.image" :alt="b.title" ratio="1 / 1" sizes="(max-width: 767px) 100vw, 33vw" />
           <span class="cat-banner__title">{{ b.title }}</span>
         </NuxtLink>
       </div>

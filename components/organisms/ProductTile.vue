@@ -2,7 +2,7 @@
 import type { ProductSummary } from '~/types'
 
 // ProductCard molekülünü store'lara bağlayan organizma: favori, sepete ekleme ve hızlı önizleme
-const props = withDefaults(defineProps<{ product: ProductSummary; withMeta?: boolean }>(), { withMeta: false })
+const props = withDefaults(defineProps<{ product: ProductSummary; withMeta?: boolean; priority?: boolean }>(), { withMeta: false, priority: false })
 const favorites = useFavoritesStore()
 const cart = useCartStore()
 const ui = useUiStore()
@@ -24,7 +24,7 @@ function addToCart() {
 
 <template>
   <ProductCard
-    :product="props.product" :favorite="favorites.has(props.product.id)" :with-meta="props.withMeta"
+    :product="props.product" :favorite="favorites.has(props.product.id)" :with-meta="props.withMeta" :priority="props.priority"
     @toggle-favorite="toggleFavorite" @add-to-cart="addToCart" @quick-view="ui.openQuickView(props.product.slug)"
   />
 </template>

@@ -34,12 +34,12 @@ usePageSeo({
           </section>
           <section v-for="(b, i) in about.blocks" :key="i" class="about__split" :class="{ 'about__split--rev': i % 2 === 1 }">
             <!-- Çift sıradaki blokta görsel solda, metin sağda (eski tasarımdaki zikzak düzen) -->
-            <AppImage v-if="b.image && i % 2 === 1" :src="b.image" :alt="b.imageAlt" ratio="890 / 700" />
+            <AppImage v-if="b.image && i % 2 === 1" :src="b.image" :alt="b.imageAlt" ratio="890 / 700" sizes="(max-width: 767px) 100vw, 50vw" />
             <div class="about__text">
               <h2><template v-for="([t, o], j) in b.lines" :key="j"><span class="line" :class="{ accent: o }">{{ t }}</span>{{ ' ' }}</template></h2>
               <p>{{ b.text }}</p>
             </div>
-            <AppImage v-if="b.image && i % 2 === 0" :src="b.image" :alt="b.imageAlt" ratio="890 / 700" />
+            <AppImage v-if="b.image && i % 2 === 0" :src="b.image" :alt="b.imageAlt" ratio="890 / 700" sizes="(max-width: 767px) 100vw, 50vw" />
           </section>
           <section class="about__story">
             <h2>HAKKIMIZDA</h2>
@@ -68,7 +68,7 @@ usePageSeo({
             <div v-if="c.kind === 'stat'" class="about__stat-num">
               <b>{{ c.stat.prefix }}{{ c.stat.value.toLocaleString('tr-TR') }}{{ c.stat.suffix }}</b><span>{{ c.stat.label }}</span>
             </div>
-            <AppImage v-else :src="c.stat.image" :alt="c.stat.imageAlt" ratio="445 / 322" />
+            <AppImage v-else :src="c.stat.image" :alt="c.stat.imageAlt" ratio="445 / 322" sizes="(max-width: 767px) 100vw, 33vw" />
           </template>
         </section>
         <InstagramStrip v-if="instagram.length" :images="instagram" />

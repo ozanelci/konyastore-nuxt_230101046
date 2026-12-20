@@ -71,7 +71,7 @@ function goToPage(p: number) {
     >
       <template #loading><ProductGridSkeleton /></template>
       <template #empty><AppButton variant="outline" size="small" @click="L.clearFilters()">Filtreleri temizle</AppButton></template>
-      <ProductGrid :products="items" :class="{ 'is-refreshing': L.status.value === 'pending' }" />
+      <ProductGrid :products="items" :priority-count="4" :class="{ 'is-refreshing': L.status.value === 'pending' }" />
     </DataState>
 
     <AppPagination v-if="meta" :page="meta.page" :total-pages="meta.totalPages" @change="goToPage" />

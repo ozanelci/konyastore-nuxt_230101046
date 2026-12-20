@@ -8,7 +8,7 @@ const props = defineProps<{ images: string[] }>()
     <h2 class="insta__title">Bizi Instagram'da <span>Takip Edin</span></h2>
     <div class="insta__grid">
       <a v-for="(src, i) in props.images" :key="i" :href="SITE.social.instagram" target="_blank" rel="noopener" class="insta__item" :aria-label="`Instagram gönderisi ${i + 1}`">
-        <AppImage :src="src" ratio="4 / 5" />
+        <AppImage :src="src" ratio="4 / 5" sizes="(max-width: 767px) 33vw, 17vw" />
       </a>
     </div>
   </section>

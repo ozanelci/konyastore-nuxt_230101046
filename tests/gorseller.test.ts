@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { GPT_HEDEF, gorselListesi } from '../scripts/gorseller/liste'
+import { imageSrcset, imageWidth } from '../utils/image'
 
 const DATA = resolve(import.meta.dirname, '../server-api/data')
 const liste = gorselListesi()
@@ -43,5 +44,12 @@ describe('görsel listesi (GORSEL-LISTESI.md kaynağı)', () => {
 
   it('prompt\'lar gerçek logo/yazı istemiyor (etik kuralı)', () => {
     for (const g of liste) expect(g.prompt).toMatch(/no brand logo/)
+  })
+
+  it('srcset genişlikleri listedeki hedef genişlikle aynı (küçük "-k" kopyası yarı genişlikte)', () => {
+    for (const g of liste) expect(imageWidth(`/${g.hedef}`), g.hedef).toBe(g.genislik)
+    expect(imageSrcset('/img/urunler/futbol-topu-yesil.webp')).toBe('/img/urunler/futbol-topu-yesil-k.webp 450w, /img/urunler/futbol-topu-yesil.webp 900w')
+    expect(imageSrcset('/img/placeholder/kategori.svg')).toBeUndefined()
+    expect(imageSrcset('/img/arka-plan/footer.webp')).toBeUndefined()
   })
 })

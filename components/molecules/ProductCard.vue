@@ -2,8 +2,8 @@
 import type { ProductSummary } from '~/types'
 
 // Ürün kartı (molecule): store'a erişmez; favori/sepet/önizleme olaylarını yukarı iletir
-const props = withDefaults(defineProps<{ product: ProductSummary; favorite?: boolean; withMeta?: boolean }>(), {
-  favorite: false, withMeta: false,
+const props = withDefaults(defineProps<{ product: ProductSummary; favorite?: boolean; withMeta?: boolean; priority?: boolean }>(), {
+  favorite: false, withMeta: false, priority: false,
 })
 const emit = defineEmits<{ 'toggle-favorite': []; 'add-to-cart': []; 'quick-view': [] }>()
 const url = computed(() => `/urun/${props.product.slug}`)
@@ -13,7 +13,7 @@ const label = computed(() => (props.product.type === 'variable' ? 'Seçenekler' 
 <template>
   <section class="product-card" :class="{ 'product-card--meta': props.withMeta, 'is-out': !props.product.inStock }">
     <div class="product-card__thumb">
-      <NuxtLink :to="url" :aria-label="props.product.name"><AppImage :src="props.product.image" :alt="props.product.name" ratio="3 / 4" /></NuxtLink>
+      <NuxtLink :to="url" :aria-label="props.product.name"><AppImage :src="props.product.image" :alt="props.product.name" ratio="3 / 4" sizes="(max-width: 767px) 50vw, 25vw" :priority="props.priority" /></NuxtLink>
       <AppBadge v-if="props.product.oldPrice" class="product-card__badge">%{{ discountRate(props.product.price, props.product.oldPrice) }}</AppBadge>
       <AppBadge v-else-if="!props.product.inStock" tone="dark" class="product-card__badge">Tükendi</AppBadge>
       <button
