@@ -5,6 +5,8 @@ Nuxt 3 · Vue 3 · TypeScript · Pinia · SSR/SSG · Firebase · Express · Atom
 
 > Eğitim amaçlıdır; yayımlanmaz, ticari kullanılmaz. Gerçek ödeme, kargo ve stok entegrasyonu yoktur (simülasyon).
 
+**Depo:** https://github.com/ozanelci/konyastore-nuxt (gizli depo; yalnızca öğretim üyesiyle paylaşılır)
+
 ## 1. Hedef site ve seçim gerekçesi
 
 **Hedef site:** konyastore.com.tr (Konyaspor'un resmi lisanslı ürün mağazası).
@@ -193,12 +195,11 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
 
 ## 7. Testler ve doğrulama
 
-- `npm run test` — 32 Vitest testi (biçimlendirme, form kuralları, kargo ücreti, Express API: filtre, sıralama, sayfalama, 400/404;
+- `npm run test` — 35 Vitest testi (biçimlendirme, form kuralları, kargo ücreti, Express API: filtre, sıralama, sayfalama, 400/404;
   görsel listesi: her ürünün ve verideki her fotoğraf yolunun prompt'u var, dosya adları benzersiz).
 - `npm run typecheck` — strict TypeScript, 0 hata; kodda açık `any` yok.
 - `npm run build` ve `npm run generate` hatasız; production modunda SSR sayfalarında hidrasyon uyarısı ve konsol hatası yok.
 - Lighthouse (mobil, production, 154 gerçek görselle; ana sayfa / kategori / ürün): performans 93 / 96 / 94, erişilebilirlik 92 / 94 / 100, en iyi uygulamalar 100, SEO 100.
-  Ölçüm yer tutucu görsellerle yapıldı; fotoğraflar eklenince yeniden ölçülmeli.
 - Uçtan uca akış (Firebase Emulator ile) elle ve tarayıcı otomasyonuyla denendi: giriş → ürün → sepet → kupon → adres → kargo → ödeme → sipariş onayı → sipariş iptali.
 
 ## 8. Bilinen eksikler
@@ -209,4 +210,5 @@ Kurallar `firestore.rules` dosyasında; varsayılan her şey kapalı.
 - **Google ile giriş** (isteğe bağlı madde) eklenmedi; yalnızca e-posta/şifre.
 - Ödeme, kargo takibi, parola sıfırlama e-postası dışındaki e-postalar, iletişim / insan kaynakları formlarının gönderimi simülasyondur.
 - `nuxt generate` çıktısında yalnızca SSG sayfaları HTML'dir; SSR sayfaları statik barındırmada istemcide çizilir (asıl dağıtım `npm run build`).
-- Demo videosu ve öğretim üyesi onayı proje sahibi tarafından hazırlanacak.
+- Demo videosu (yaklaşık 8 dakika, sesli anlatım) hazırlandı; dosya boyutu (~90 MB) nedeniyle depoya eklenmedi, ayrıca teslim edilir.
+- Hedef sitenin öğretim üyesi onayı proje sahibi tarafından alınır.
