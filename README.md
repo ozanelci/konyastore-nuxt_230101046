@@ -5,7 +5,7 @@ Nuxt 3 · Vue 3 · TypeScript · Pinia · SSR/SSG · Firebase · Express · Atom
 
 > Eğitim amaçlıdır; yayımlanmaz, ticari kullanılmaz. Gerçek ödeme, kargo ve stok entegrasyonu yoktur (simülasyon).
 
-**Depo:** https://github.com/ozanelci/konyastore-nuxt_230101046 (gizli depo; yalnızca öğretim üyesiyle paylaşılır)
+**Depo:** https://github.com/ozanelci/konyastore-nuxt_230101046 (herkese açık)
 
 ## 1. Hedef site ve seçim gerekçesi
 
